@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Loudcover</title>
+<meta name="claude:search" content="Loudcover es un generador de imágenes de portada en SVG: cada vez que se abre la página dibuja una distinta con ruido, en seis tipos de figuras (papel recortado, olas, corrientes, mosaico, azulejos y puntos) y ocho paletas. Permite elegir figura y colores, ver cuánto tarda y copiar el código o el SVG. También se conoce como generador de fondos o banners aleatorios.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171717);--ink:light-dark(#171717,#f3f3f3);--soft:light-dark(#565656,#b4b4b4);--line:light-dark(#cfcfcf,#474747)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif}
+h1,h2,p{margin:0}h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.025em}h2{font-size:24px;line-height:1.2;letter-spacing:-.01em}
+#tapa{height:clamp(240px,54vh,620px)}
+.in{max-width:1240px;margin:auto;padding:clamp(20px,3vw,36px) 16px 0}
+.top,.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.top{justify-content:space-between}
+button{font:600 16px/1.2 inherit;font-family:inherit;font-size:16px;font-weight:600;min-height:44px;padding:10px 18px;border:1px solid var(--line);border-radius:4px;background:none;color:inherit;cursor:pointer}
+button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid #489fb5;outline-offset:2px}
+#dato{color:var(--soft);font-variant-numeric:tabular-nums;margin-top:10px}
+#figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:14px}
+#figs button{padding:0;border:0;text-align:left;border-radius:0}#figs i{display:block;aspect-ratio:16/9;margin-bottom:7px}
+#figs [aria-pressed=true] i{outline:4px solid var(--ink);outline-offset:2px}
+#pals{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}#pals button{padding:0;display:flex;overflow:hidden;min-height:44px}#pals i{width:22px;height:44px}#pals .t{padding:0 16px;align-items:center}
+#pals [aria-pressed=true]{outline:4px solid var(--ink);outline-offset:2px}
+pre{margin:14px 0;padding:16px;overflow-x:auto;border:1px solid var(--line);font:15px/1.6 ui-monospace,Menlo,Consolas,monospace}
+</style></head><body>
+<div id="tapa" data-loudcover></div>
+<script src="loudcover.js"></script>
+<main>
+<div class="in"><div class="top"><h1>Loudcover</h1><div class="row"><button class="go" id="otra">Otra portada</button><button id="svg">Copiar este SVG</button></div></div>
+<p id="dato" aria-live="polite"></p></div>
+<div class="in"><h2>Figuras</h2><div id="figs"></div></div>
+<div class="in"><h2>Colores</h2><div id="pals"></div></div>
+<div class="in" style="padding-bottom:56px"><h2>Ponla en tu página</h2>
+<p style="margin-top:8px;max-width:66ch">Guarda el código como loudcover.js y pega esto donde va la portada. Cada visita dibuja una distinta. Si elegiste figura o colores arriba, quedan fijos aquí.</p>
+<pre><code id="uso"></code></pre>
+<div class="row"><button class="go" id="js">Copiar loudcover.js</button><button id="html">Copiar el HTML</button><span id="aviso" aria-live="polite"></span></div></div>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),N={papel:'Papel recortado',olas:'Olas',corrientes:'Corrientes',mosaico:'Mosaico',azulejos:'Azulejos',puntos:'Puntos'};
+let fig='',pal='',svg='';
+const medir=(o)=>{const t=performance.now();svg=loudcover(o);$('tapa').innerHTML=svg;const ms=performance.now()-t,u=loudcover.ultima;
+  $('dato').textContent=`${N[u.figura]}, semilla ${u.semilla}. Dibujada en ${ms<.1?'menos de 0,1':ms.toLocaleString('es-CL',{maximumFractionDigits:1})} ms, ${(svg.length/1024).toLocaleString('es-CL',{maximumFractionDigits:0})} KB.`;
+  $('uso').textContent=`<div data-loudcover${fig?` data-figura="${fig}"`:''}${pal!==''?` data-paleta="${pal}"`:''} style="height:60vh"></div>\n<script src="loudcover.js"><\/script>`};
+const minis=()=>{$('figs').innerHTML=['',...loudcover.figuras].map((f,i)=>`<button data-f="${f}" aria-pressed="${f===fig}"><i>${loudcover({figura:f||loudcover.figuras[Math.random()*6|0],paleta:pal===''?i%8:pal})}</i>${f?N[f]:'Todas al azar'}</button>`).join('')};
+const colores=()=>{$('pals').innerHTML=`<button class="t" data-p="" aria-pressed="${pal===''}">Al azar</button>`+loudcover.paletas.map((c,i)=>`<button data-p="${i}" aria-label="Paleta ${i+1}" aria-pressed="${pal===String(i)}">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</button>`).join('')};
+const nueva=()=>medir({figura:fig,paleta:pal});
+$('otra').onclick=nueva;
+$('figs').onclick=e=>{const b=e.target.closest('button');if(b){fig=b.dataset.f;$('figs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));nueva()}};
+$('pals').onclick=e=>{const b=e.target.closest('button');if(b){pal=b.dataset.p;$('pals').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));minis();nueva()}};
+const copia=async(t,m)=>{try{await navigator.clipboard.writeText(await t);$('aviso').textContent=m}catch{$('aviso').textContent='El navegador no permitió copiar. Vuelve a intentarlo.'}};
+$('js').onclick=()=>copia(codigo,'loudcover.js copiado.');
+$('html').onclick=()=>copia($('uso').textContent,'HTML copiado.');
+$('svg').onclick=async()=>{try{await navigator.clipboard.writeText(svg);$('dato').textContent='SVG copiado.'}catch{$('dato').textContent='El navegador no permitió copiar. Vuelve a intentarlo.'}};
+const codigo=fetch('loudcover.js').then(r=>r.text());codigo.catch(()=>{});
+medir(loudcover.ultima);minis();colores();
+}
+</script></body></html>

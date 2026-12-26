@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Paisajes de ruido</title>
+<meta name="claude:search" content="Generador de paisajes: calcula montañas, lagos, bosques, nubes y estrellas con ruido de Perlin, Worley, crestas y ruido blanco, y muestra el resultado como una foto realista en 2D. Debajo de la foto están todos los parámetros en deslizadores, junto a una muestra de cada ruido y un mapa para mover la cámara. También se conoce como generador procedural de terreno o noise landscape generator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a18);--ink:light-dark(#14211f,#e9f0ea);--soft:light-dark(#4c5d58,#a9bab3);--line:light-dark(#c9d3cd,#34443f);--field:light-dark(#dfe9d6,#1b2c27);--deep:#12302b;--red:#d1301c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4.4vw,44px);font-weight:800;line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.1;letter-spacing:-.015em}h3{font-size:19px;font-weight:800;line-height:1.2}
+.band{padding:clamp(16px,2.6vw,36px) max(3.5vw,16px)}.in{max-width:1240px;margin:auto}
+button,select,input[type=text]{font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:9px 16px 7px}
+button{cursor:pointer}:focus-visible{outline:3px solid #ff9c8c;outline-offset:2px}
+/* mesa de la foto */
+#mesa{background:var(--deep);color:#f2f7f0;--line:#4b6a62}
+#mesa .in{max-width:min(1360px,calc(76vh*16/9))}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row.sp{justify-content:space-between}
+#mesa button,#mesa select{background:#1d443d;color:#f2f7f0;border-color:#4b6a62}
+#mesa button.go{background:var(--red);border-color:var(--red);color:#fff}
+#foto{position:relative;aspect-ratio:16/9;margin:16px 0 12px;background:#0a1f1b;overflow:hidden;cursor:crosshair}
+#foto canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .35s}#foto canvas.on{opacity:1}
+#barra{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--red)}
+.seg{display:flex}#mesa .seg button{border-radius:0;margin-left:-1px}#mesa .seg button:first-child{border-radius:6px 0 0 6px;margin:0}#mesa .seg button:last-child{border-radius:0 6px 6px 0}
+#mesa .seg button[aria-pressed=true]{background:#f2f7f0;color:#12302b;border-color:#f2f7f0}
+#datos{color:#c4d6cd;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;gap:2px 20px}
+#lee{min-height:1.5em;margin-top:10px}
+#zonas{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:15px}#zonas span{display:flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}#zonas i{width:16px;height:16px;border-radius:3px}
+#tira{display:flex;gap:8px;overflow-x:auto;margin-top:14px;padding:3px}#mesa #tira button{flex:none;padding:0;width:116px;min-height:0;aspect-ratio:16/9;border-radius:3px;overflow:hidden}#tira img{width:100%;height:100%;display:block;object-fit:cover}
+#pre{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+/* parámetros */
+#grupos{columns:3 300px;column-gap:36px;margin-top:22px}
+.g{break-inside:avoid;padding-bottom:30px}
+.g header{display:grid;grid-template-columns:104px minmax(0,1fr);background:var(--c);color:#10201d;margin-bottom:12px}
+.g header canvas{width:104px;height:104px;display:block}.g header div{padding:10px 12px;align-self:center}.g header p{font-size:15px;line-height:1.35;margin-top:3px}
+.g.night header{color:#fff}
+.g>p{color:var(--soft);font-size:15px;margin-bottom:8px}
+label.p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:3px 0;font-size:16px}
+label.p output{font-weight:800;font-variant-numeric:tabular-nums}
+label.p input{grid-column:1/-1;width:100%;height:32px;margin:0;appearance:none;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--ink) var(--f,50%),var(--line) 0)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}input[type=range]::-moz-range-progress{height:4px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--ink)}
+input[type=range]::-moz-range-thumb{width:17px;height:17px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--ink)}
+#cam{background:var(--field);--bg:light-dark(#dfe9d6,#1b2c27)}
+#cam .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);align-items:start}
+#mapas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}#mapas figure{margin:0}#mapas canvas{width:100%;display:block;aspect-ratio:1;cursor:crosshair}#mapas figcaption{font-size:15px;color:var(--soft);margin-top:5px}
+#luz{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 32px;margin-top:12px}
+#fijos{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 32px;margin:16px 0 0}#fijos dt{color:var(--soft);font-size:15px}#fijos dd{margin:0;font-weight:600}
+#cod{flex:1 1 260px;font-weight:400}#aviso{min-height:1.5em;color:var(--soft);margin-top:8px}
+@media(max-width:760px){#cam .in{grid-template-columns:minmax(0,1fr)}#mesa .sp>.row{flex:1 1 auto}#mesa .go,#sorpresa{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main>
+<section class="band" id="mesa"><div class="in">
+  <div class="row sp"><h1>Paisajes de ruido</h1>
+    <div class="row"><button class="go" id="otra">Otro paisaje</button><button id="sorpresa">Cambiar todo al azar</button></div></div>
+  <div id="foto"><canvas id="c0" class="on" role="img" aria-label="Foto del paisaje generado"></canvas><canvas id="c1"></canvas><canvas id="c2"></canvas><div id="barra"></div></div>
+  <div class="row sp">
+    <div class="seg" role="group" aria-label="Cómo ver la imagen"><button data-v="0" aria-pressed="true">Foto</button><button data-v="1" aria-pressed="false">Zonas</button><button data-v="2" aria-pressed="false">Ruido</button></div>
+    <div class="row"><select id="cal" aria-label="Tamaño de la foto"><option value="960">960 × 540</option><option value="1280">1280 × 720</option><option value="1920">1920 × 1080</option></select><button id="baja" hidden>Descargar foto</button></div>
+  </div>
+  <p id="lee" aria-live="polite">Toca cualquier punto de la foto para saber qué ruido lo pintó.</p>
+  <div id="zonas"></div>
+  <p id="datos" style="margin-top:10px"></p>
+  <div id="pre"></div>
+  <div id="tira" aria-label="Fotos anteriores"></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Cada ruido pinta una parte</h2>
+  <p style="margin-top:8px;max-width:66ch;color:var(--soft)">La muestra gris es el ruido tal como sale de la fórmula. El color es el que recibe esa parte en la vista de zonas. Los deslizadores son los parámetros que usó la foto de arriba.</p>
+  <div id="grupos"></div>
+</div></section>
+
+<section class="band" id="cam"><div class="in">
+  <div><h2>El mapa desde arriba</h2><p style="margin-top:8px">La foto se toma desde dentro de este mapa. Toca un punto para llevar la cámara ahí; siempre mira hacia arriba del mapa.</p>
+    <div id="mapas"><figure><canvas id="m0" width="256" height="256"></canvas><figcaption>Altura en gris</figcaption></figure><figure><canvas id="m1" width="256" height="256"></canvas><figcaption>Coloreado por zonas</figcaption></figure></div></div>
+  <div><h2>Luz y cámara</h2><div id="luz"></div></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>Guardar y repetir</h2>
+  <p style="margin-top:8px;max-width:66ch">Los mismos parámetros dan siempre la misma foto. Copia este texto para guardarla, o pega uno y cárgalo.</p>
+  <div class="row" style="margin-top:14px"><input type="text" id="cod" aria-label="Parámetros en texto" spellcheck="false"><button id="copia">Copiar</button><button id="carga">Cargar</button><button id="base">Volver al inicio</button></div>
+  <p id="aviso" aria-live="polite"></p>
+  <dl id="fijos">
+    <div><dt>Mapa de altura</dt><dd>1024 × 1024 puntos, 12 × 12 km</dd></div>
+    <div><dt>Mapa de sombras</dt><dd>512 × 512 puntos</dd></div>
+    <div><dt>Textura de nubes</dt><dd>64 × 64 × 64, 34 pasos por rayo</dd></div>
+    <div><dt>Muestras por píxel</dt><dd>4 en la foto final</dd></div>
+    <div><dt>Cielo</dt><dd>Dispersión de Rayleigh y Mie</dd></div>
+    <div><dt>Siluetas de plantas</dt><dd>6 coníferas, 5 de hoja ancha, 6 pastos, 6 flores</dd></div>
+  </dl>
+</div></section>
+</main>
+<script src="engine.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),E=Engine,nf=(x,d=0)=>x.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pc=x=>nf(x*100)+' %',km=x=>nf(x,1)+' km',m=x=>nf(x)+' m',n1=x=>nf(x,1),n2=x=>nf(x,2),n0=x=>nf(x);
+const grados=x=>x===0?'de frente':nf(Math.abs(x))+'° '+(x<0?'izq.':'der.');
+const reloj=x=>{const t=Math.round(x*60);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+// clave: [nombre, mín, máx, paso, formato, ¿cambia el relieve?]
+const P={
+ semilla:['Semilla',1,9999,1,x=>String(x),1],montanas:['Altura de las montañas',0,3,.05,km,1],escala:['Tamaño de cada macizo',1.2,7,.1,km,1],octavas:['Octavas',1,10,1,n0,1],lacunaridad:['Lacunaridad',1.6,2.8,.05,n2,1],persistencia:['Persistencia',.25,.7,.01,n2,1],
+ deformacion:['Deformación',0,1.5,.05,n2,1],erosion:['Erosión, miles de gotas',0,400,10,n0,1],valle:['Ancho del valle',.2,4,.1,km,1],
+ lomas:['Altura de las lomas',0,2,.05,n2,1],nivel:['Nivel del agua',-60,120,2,m,1],nieve:['Cota de nieve',0,2600,25,m,0],
+ bosque:['Densidad del bosque',0,1,.01,pc,0],latifolias:['Árboles de hoja ancha',0,1,.01,pc,0],otono:['Otoño',0,1,.01,pc,0],flores:['Flores',0,1,.01,pc,0],
+ nubes:['Cobertura',0,1,.01,pc,0],nubesEscala:['Tamaño de las nubes',.4,2.5,.05,n2,0],nubesAlto:['Espesor',0,1,.01,pc,0],
+ oleaje:['Oleaje',0,1,.01,pc,0],neblina:['Neblina baja',0,1,.01,pc,0],piedras:['Tamaño de las piedras',.4,3,.1,n1,0],grano:['Grano de película',0,1,.01,pc,0],
+ hora:['Hora',0,24,.1,reloj,0],direccion:['Dirección del sol',-180,180,1,grados,0],bruma:['Bruma del aire',0,1,.01,pc,0],exposicion:['Exposición',-2,2,.1,n1,0],camAltura:['Altura de la cámara',2,900,1,m,0],lente:['Lente',16,85,1,x=>nf(x)+' mm',0],horizonte:['Horizonte',25,75,1,x=>nf(x)+' %',0],camX:['Cámara, este a oeste',-5,5,.05,x=>nf(x,2)+' km',0],camZ:['Cámara, hacia el fondo',.05,6,.05,x=>nf(x,2)+' km',0]};
+const D={semilla:7,montanas:1.9,escala:3.6,octavas:8,lacunaridad:2.1,persistencia:.5,deformacion:.5,erosion:180,lomas:1,valle:1.4,nivel:0,oleaje:.3,bosque:.6,latifolias:.25,otono:.1,flores:.55,nieve:950,nubes:.55,nubesEscala:1,nubesAlto:.6,bruma:.35,neblina:.15,piedras:1,hora:9,direccion:-70,exposicion:0,camX:0,camZ:.3,camAltura:6,lente:28,horizonte:56,grano:.3};
+const Z=E.ZC.map(c=>`rgb(${c})`),ZN=['Cielo','Nubes','Nieve','Roca','Bosque','Pradera','Orilla','Agua'];
+const QUE=['dispersión de la luz y ruido blanco en las estrellas','ruido de Perlin y Worley en 3D','ruido de crestas por encima de la cota de nieve','ruido de crestas','fBm de Perlin con umbral','fBm de Perlin','ruido celular de Worley','ruido de Perlin estirado'];
+const G=[
+ ['crestas',3,'Crestas','Montañas y nieve','Ruido de Perlin doblado con valor absoluto. Donde cruzaba el cero aparece un filo.',['montanas','escala','octavas','lacunaridad','persistencia','nieve']],
+ ['fbm',5,'fBm de Perlin','Lomas, lago y praderas','Varias capas de ruido suave, cada una más fina y más débil.',['lomas','nivel','valle']],
+ ['mascara',4,'fBm con umbral','Bosques y flores','El mismo ruido cortado en dos: sobre el corte crecen plantas.',['bosque','latifolias','otono','flores']],
+ ['nubes',1,'Perlin y Worley 3D','Nubes','Perlin da la masa y Worley la forma de coliflor.',['nubes','nubesEscala','nubesAlto']],
+ ['deformacion',3,'Deformación de dominio','Quebradas','Un ruido corre las coordenadas de otro. Después, gotas de agua excavan los cauces.',['deformacion','erosion']],
+ ['olas',7,'Perlin estirado','Olas y neblina','Ruido aplastado en una dirección que inclina el espejo del lago.',['oleaje','neblina']],
+ ['worley',6,'Celular de Worley','Piedras de la orilla','Cada punto mide la distancia a su semilla más cercana.',['piedras']],
+ ['blanco',-1,'Ruido blanco','Estrellas, grano y azar','Valores sin relación entre sí. Ubican cada árbol y cada estrella.',['semilla','grano']]];
+const LUZ=['hora','direccion','bruma','exposicion','camAltura','lente','horizonte','camX','camZ'];
+const PRE={'Mañana en el lago':{},'Atardecer dorado':{semilla:21,hora:18.6,direccion:14,nubes:.55,bruma:.4,camZ:.2,camAltura:9},'Noche estrellada':{semilla:33,hora:23,nubes:.2,neblina:.35,oleaje:.08,flores:.7},'Otoño austral':{semilla:48,hora:14,direccion:100,otono:.9,latifolias:.75,nubes:.72},'Fiordo con neblina':{semilla:112,hora:7.6,direccion:-120,nubes:.85,neblina:.6,bruma:.6,nivel:60,nieve:700,valle:.7,oleaje:.15,flores:.1},'Desde el aire':{semilla:64,hora:16.5,direccion:-95,camAltura:620,camZ:.1,horizonte:32,lente:24,nubes:.45},'Invierno':{semilla:90,hora:10,direccion:75,nieve:0,otono:0,latifolias:.05,flores:0,bruma:.45,nubes:.6,oleaje:.12}};
+const ctl=(k)=>`<label class="p" for="r-${k}"><span>${P[k][0]}</span><output id="o-${k}" for="r-${k}"></output><input type="range" id="r-${k}" min="${P[k][1]}" max="${P[k][2]}" step="${P[k][3]}"></label>`;
+$('grupos').innerHTML=G.map(([id,z,n,q,t,ks])=>`<section class="g${[-1,3,4,7].includes(z)?' night':''}" style="--c:${z<0?'#23305c':Z[z]}"><header><canvas id="t-${id}" width="180" height="180" role="img" aria-label="Muestra de ${n}"></canvas><div><h3>${n}</h3><p>${q}</p></div></header><p>${t}</p>${ks.map(ctl).join('')}</section>`).join('');
+$('luz').innerHTML=LUZ.map(ctl).join('');
+$('pre').innerHTML=Object.keys(PRE).map(k=>`<button data-k="${k}">${k}</button>`).join('');
+
+const limpia=o=>{const r={...D};for(const k in D){const v=Number(o&&o[k]);if(o&&k in o&&Number.isFinite(v))r[k]=Math.min(P[k][2],Math.max(P[k][1],v))}r.semilla=Math.round(r.semilla);r.octavas=Math.round(r.octavas);return r};
+let p={...D},tira=[],vista=0,cal='1280';
+const guarda=()=>{try{localStorage.setItem('paisajes',JSON.stringify({p,tira,cal}))}catch{}};
+function pinta(){for(const k in P){const e=$('r-'+k);e.value=p[k];e.style.setProperty('--f',(p[k]-P[k][1])/(P[k][2]-P[k][1])*100+'%');$('o-'+k).textContent=P[k][4](p[k]);e.setAttribute('aria-valuetext',P[k][4](p[k]))}$('cod').value=JSON.stringify(p);camino()}
+
+/* trabajadores */
+const NW=Math.max(2,Math.min(8,navigator.hardwareConcurrency||4)),W=[];let job=0,J=null;const cache={};
+const falla=t=>{$('lee').textContent='No se pudo generar la foto: '+t+'. Prueba con otro paisaje o un tamaño menor.'};
+for(let i=0;i<NW;i++){const w=new Worker('engine.js');w.onmessage=e=>recibe(w,e.data);w.onerror=e=>falla(e.message||'el cálculo se detuvo');W.push(w)}
+const TK=Object.keys(P).filter(k=>P[k][5]);
+const C=[0,1,2].map(i=>$('c'+i)),X=C.map(c=>c.getContext('2d'));let img=null;
+function lanza(final){ // final=false: boceto rápido mientras se mueve un deslizador
+  job++;const w=final?+cal:480;J={id:job,p:{...p},final,W:w,H:Math.round(w*9/16),ss:final?2:1,N:final?1024:512,M:final?512:256,t0:performance.now(),trees:0,done:0,cola:[]};
+  const key=J.N+':'+TK.map(k=>p[k]).join();J.key=key;$('barra').style.width='4%';
+  if(final)W[1].postMessage({op:'muestras',job,p:J.p});
+  if(cache[J.N]&&cache[J.N].key===key)sombra(cache[J.N].T);else W[0].postMessage({op:'terreno',job,p:J.p,N:J.N});
+}
+function sombra(T){J.T=T;$('barra').style.width='12%';W[0].postMessage({op:'sombra',job:J.id,p:J.p,T,M:J.M})}
+function recibe(w,d){
+  if(d.op==='terreno'&&J&&d.job===J.id){cache[J.N]={key:J.key,T:d.T};sombra(d.T);return}
+  if(d.op==='terreno')return;
+  if(!J||d.job!==J.id){if(d.op==='franja'&&J&&J.cola)sigue(w);return}
+  if(d.op==='error'){falla('hubo un error en el cálculo');console.error(d.msg);return}
+  if(d.op==='muestras'){for(const n in d.out){const c=$('t-'+n);c&&c.getContext('2d').putImageData(new ImageData(d.out[n],d.S,d.S),0,0)}return}
+  if(d.op==='sombra'){
+    mapa=d.map;camino();const n=J.final?Math.max(8,NW*2):NW,s=[];for(let i=0;i<n;i++)s.push([Math.round(J.W*i/n/2)*2,Math.round(J.W*(i+1)/n/2)*2]);
+    s.sort((a,b)=>Math.abs(a[0]+a[1]-J.W)-Math.abs(b[0]+b[1]-J.W));J.cola=s;J.n=n;J.buf=[0,1,2].map(()=>{const c=document.createElement('canvas');c.width=J.W;c.height=J.H;return c});J.zi=new Uint8Array(J.W*J.H);J.va=new Uint8Array(J.W*J.H);
+    for(const x of W){x.postMessage({op:'escena',p:J.p,T:J.T,Sh:d.Sh,W:J.W,H:J.H,ss:J.ss});sigue(x)}return}
+  if(d.op==='franja'){sigue(w);franja(d)}
+}
+function sigue(w){const s=J.cola.shift();if(s)w.postMessage({op:'franja',job:J.id,x0:s[0],x1:s[1]})}
+function franja(d){
+  const w=d.x1-d.x0,H=J.H,z=new Uint8ClampedArray(w*H*4),v=new Uint8ClampedArray(w*H*4);
+  for(let i=0;i<w*H;i++){const c=E.ZC[d.zi[i]],l=.82+d.va[i]/255*.3,o=i*4;z[o]=c[0]*l;z[o+1]=c[1]*l;z[o+2]=c[2]*l;v[o]=v[o+1]=v[o+2]=d.va[i];z[o+3]=v[o+3]=255;const q=((i/w|0)*J.W)+d.x0+i%w;J.zi[q]=d.zi[i];J.va[q]=d.va[i]}
+  if(J.final&&!J.done&&C[0].width!==J.W)for(let i=0;i<3;i++){const t=document.createElement('canvas');t.width=C[i].width;t.height=C[i].height;if(img)t.getContext('2d').drawImage(C[i],0,0);C[i].width=J.W;C[i].height=J.H;if(img)X[i].drawImage(t,0,0,J.W,J.H)}
+  [d.img,z,v].forEach((a,i)=>{const I=new ImageData(a,w,H);J.buf[i].getContext('2d').putImageData(I,d.x0,0);if(J.final||!img)if(C[i].width===J.W)X[i].putImageData(I,d.x0,0)});
+  J.trees+=d.count;J.done++;$('barra').style.width=12+88*J.done/J.n+'%';if(J.done===J.n)lista();
+}
+function lista(){
+  if(!J.final)for(let i=0;i<3;i++)X[i].drawImage(J.buf[i],0,0,C[i].width,C[i].height);
+  img={W:J.W,H:J.H,zi:J.zi,va:J.va};$('barra').style.width='0';J.buf=null;
+  const n=new Array(8).fill(0);for(const z of img.zi)n[z]++;$('zonas').innerHTML=ZN.map((t,i)=>[n[i]/img.zi.length,`<i style="background:${Z[i]}"></i>${t}`]).sort((a,b)=>b[0]-a[0]).filter(a=>a[0]>.004).map(a=>`<span>${a[1]} ${nf(a[0]*100)} %</span>`).join('');
+  if(!J.final)return;
+  $('datos').innerHTML=[`Semilla ${J.p.semilla}`,`${J.W} × ${J.H} píxeles`,`${nf(J.trees)} árboles`,`Calculada en ${nf((performance.now()-J.t0)/1000,1)} s`].map(t=>`<span>${t}</span>`).join('');
+  const t=document.createElement('canvas');t.width=232;t.height=131;const tx=t.getContext('2d');tx.imageSmoothingQuality='high';tx.drawImage(C[0],0,0,232,131);const s=JSON.stringify(J.p);
+  tira=[{p:J.p,i:t.toDataURL('image/jpeg',.8)},...tira.filter(a=>JSON.stringify(a.p)!==s)].slice(0,12);pintaTira();guarda();
+}
+function pintaTira(){$('tira').replaceChildren(...tira.map((a,i)=>{const b=document.createElement('button'),g=new Image();g.src=a.i;g.alt='Volver a la foto con semilla '+a.p.semilla;b.append(g);b.onclick=()=>pon(a.p);return b}))}
+
+/* mapa cenital */
+let mapa=null;
+function camino(){if(!mapa)return;const M=mapa.M;['relief','zone'].forEach((k,i)=>{const x=$('m'+i).getContext('2d');x.putImageData(new ImageData(new Uint8ClampedArray(mapa[k]),M,M),0,0);const s=M/12,cx=(p.camX+6)*s,cy=M-p.camZ*s,t=18/p.lente,l=M*1.5;x.fillStyle='rgba(255,255,255,.2)';x.strokeStyle='#fff';x.lineWidth=1.5;x.beginPath();x.moveTo(cx-l*t,cy-l);x.lineTo(cx,cy);x.lineTo(cx+l*t,cy-l);x.fill();x.stroke();x.fillStyle='#d1301c';x.beginPath();x.arc(cx,cy,6,0,7);x.fill();x.stroke()})}
+for(const i of[0,1])$('m'+i).onclick=e=>{const r=e.target.getBoundingClientRect();pon({...p,camX:Math.round(((e.clientX-r.left)/r.width*12-6)*20)/20,camZ:Math.round((1-(e.clientY-r.top)/r.height)*12*20)/20})};
+
+/* controles */
+let espera=0,ultimo=0;
+const pon=q=>{p=limpia(q);pinta();clearTimeout(espera);lanza(!!0);espera=setTimeout(()=>lanza(true),W.length>3?900:1500);guarda()};
+for(const k in P)$('r-'+k).addEventListener('input',e=>{p[k]=+e.target.value;pinta();const a=performance.now();if(a-ultimo>380||!J||J.done===J.n){ultimo=a;lanza(false)}clearTimeout(espera);espera=setTimeout(()=>{lanza(true);guarda()},800)});
+const az=(a,b,d=2)=>+(a+Math.random()*(b-a)).toFixed(d),elige=a=>a[Math.random()*a.length|0],sem=()=>1+Math.floor(Math.random()*9999);
+$('otra').onclick=()=>pon({...p,semilla:sem()});
+$('sorpresa').onclick=()=>{const luz=elige([[7,10],[7,10],[14,17.5],[17.8,18.8],[17.8,18.8],[21.5,23.5]]),h=az(...luz,1),baja=h>17.7&&h<19;pon({semilla:sem(),montanas:az(1.1,2.5),escala:az(2.4,5,1),octavas:elige([7,8,9]),lacunaridad:az(1.95,2.25),persistencia:az(.42,.55),deformacion:az(.2,.9),erosion:elige([120,180,240,300]),lomas:az(.7,1.4),valle:az(.8,2.2,1),nivel:elige([-10,0,0,10,30]),oleaje:az(.05,.55),bosque:az(.35,.85),latifolias:az(0,.8),otono:elige([0,.1,.3,.7,1]),flores:az(0,.9),nieve:elige([500,700,900,1100,1400]),nubes:az(.25,.8),nubesEscala:az(.7,1.6),nubesAlto:az(.3,.9),bruma:az(.2,.6),neblina:az(0,.45),piedras:az(.7,1.8,1),hora:h,direccion:baja?az(-28,28,0):elige([-1,1])*az(45,125,0),exposicion:0,camX:az(-.8,.8),camZ:az(.15,.45),camAltura:elige([4,6,8,12,30,90]),lente:elige([24,28,28,35]),horizonte:az(50,60,0),grano:.3})};
+$('pre').onclick=e=>{const k=e.target.dataset.k;if(k)pon({...D,...PRE[k]})};
+$('base').onclick=()=>pon(D);
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{vista=+b.dataset.v;document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b));C.forEach((c,i)=>c.classList.toggle('on',i===vista))});
+$('foto').onclick=e=>{if(!img)return;const r=e.currentTarget.getBoundingClientRect(),i=Math.min(img.W-1,(e.clientX-r.left)/r.width*img.W|0),j=Math.min(img.H-1,(e.clientY-r.top)/r.height*img.H|0),q=j*img.W+i;$('lee').textContent=`${ZN[img.zi[q]]}: lo pintó ${QUE[img.zi[q]]}. Valor en este punto: ${nf(img.va[q]/255,2)}.`};
+$('cal').onchange=e=>{cal=e.target.value;lanza(true)};
+$('copia').onclick=async()=>{try{await navigator.clipboard.writeText($('cod').value);$('aviso').textContent='Parámetros copiados.'}catch{$('cod').select();$('aviso').textContent='El navegador no dejó copiar. El texto quedó seleccionado para que lo copies a mano.'}};
+$('carga').onclick=()=>{try{const o=JSON.parse($('cod').value);if(!o||typeof o!=='object'||!Object.keys(D).some(k=>k in o))throw 0;pon(o);$('aviso').textContent='Parámetros cargados.'}catch{$('aviso').textContent='Ese texto no contiene parámetros válidos. Pega uno copiado desde esta página.'}};
+(async()=>{const d=await window.claude?.use?.('downloads');if(!d)return;$('baja').hidden=false;$('baja').onclick=()=>C[0].toBlob(async b=>{try{await d.save({filename:`paisaje-${p.semilla}.png`,data:b})}catch{$('lee').textContent='La descarga no se completó. Vuelve a intentarlo.'}},'image/png')})();
+
+const parte=s=>{let o=s;if(!o||!o.p)try{o=JSON.parse(localStorage.getItem('paisajes'))}catch{}if(o&&o.p){p=limpia(o.p);cal=['960','1280','1920'].includes(o.cal)?o.cal:cal;if(Array.isArray(o.tira))tira=o.tira.filter(a=>a&&a.p&&/^data:image\/jpeg/.test(a.i)).map(a=>({p:limpia(a.p),i:a.i}))}
+  else if(innerWidth<600)cal='960';
+  $('cal').value=cal;pinta();pintaTira();lanza(false);espera=setTimeout(()=>lanza(true),1200)};
+C.forEach(c=>{c.width=960;c.height=540});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({p,tira,cal}));hot?.ready?hot.ready(parte):parte(hot?.data);
+}
+</script></body></html>
