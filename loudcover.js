@@ -4,6 +4,7 @@
    data-figura también acepta "caricatura" (un paisaje al azar) y "abstracta" (una trama al azar).
    En las caricaturas, data-paleta es el ambiente: 0 día, 1 atardecer, 2 noche, 3 caramelo.
    data-estilo cambia cómo se dibuja la caricatura: tele (el normal), contorno, plano, comic, lapiz, pizarra, recorte, duotono o azar.
+   Hay más estilos en archivos aparte, dentro de estilos/: noventa, retro y chibi.
    data-animar le da movimiento.
    Desde código (también en Node): loudcover({ figura, semilla, paleta, estilo, animar }) devuelve el SVG como texto. */
 (function (raiz) {
@@ -136,7 +137,7 @@
   function vivo(t, clase, s) { return t.anima ? '<g class="lc-' + clase + '" style="animation-delay:-' + r(t.h(++t.n, 55) * 200) / 10 + 's">' + s + '</g>' : s; }
   function mueve(f, clase) { return function (t) { return vivo(t, clase, f.apply(null, arguments)); }; }
   function cara(t, x, y, s) {
-    if (t.mudo) return ''; if (t.est === 'tele') return rostro(t, x, y + 4 * s, s * .66, '#f7b0a0', 0, { nariz: 0 });
+    if (t.mudo) return ''; if (K) return rostro(t, x, y + 4 * s, s * .66, '#f7b0a0', 0, { nariz: 0 });
     var o = '', k = piso(t.azar() * 5), i;
     for (i = -1; i < 2; i += 2) o += k == 1 || (k == 2 && i > 0) ? lin('M' + (i * 14 - 6) + ' 0q6 -7 12 0', 4) : ov(i * 14, 0, 5.5, 6.5, TINTA, SIN) + ov(i * 14 + 2, -2, 2, 2, '#fff', SIN);
     o = vivo(t, 'ojo', o);
@@ -396,7 +397,7 @@
     + '.lc-capa{animation-name:lc-capa;animation-duration:7s}@keyframes lc-capa{from{transform:translate(-14px,-8px)}to{transform:translate(14px,8px)}}'
     + '.lc-late{animation-name:lc-late;animation-duration:2.8s}@keyframes lc-late{from{opacity:.55}to{opacity:1}}'
     + '.lc-corre{stroke-dasharray:120 34;animation-name:lc-corre;animation-duration:4s;animation-timing-function:linear;animation-direction:normal}@keyframes lc-corre{to{stroke-dashoffset:-154}}'
-    + '.quieto-lc [class^=lc-]{animation-play-state:paused}@media(prefers-reduced-motion:reduce){[class^=lc-]{animation:none!important}}</style>';
+    + '.quieto-lc [class^=lc-],.calmo-lc [class^=lc-]{animation-play-state:paused}@media(prefers-reduced-motion:reduce){[class^=lc-]{animation:none!important}}</style>';
   // Las tramas abstractas se animan por capas completas
   function animarTrama(t, f, s) { var k = { papel: 'capa', olas: 'vaiven', corrientes: 'corre', mosaico: 'late', azulejos: 'late', puntos: 'late' }[f], n = 0; return s.replace(f === 'papel' ? /<g fill-rule/g : /<(path|circle) /g, function (m) { n++; return (f === 'azulejos' && n < 6) || (f === 'puntos' && n % 3) ? m : m.replace(/^<\w+/, '$& class="lc-' + k + '" style="animation-delay:-' + r(t.h(n, 55) * 200) / 10 + 's"'); }); }
 
@@ -525,8 +526,9 @@
 
 
   // Fondos pintados, sin línea negra
+  function tela(t, g) { return p('M0 0h1600v900H0Z', g, SIN); }
   function tvCielo(t, c, noc, nubes) {
-    var x = t.sol = entre(t, 360, 1240), y = entre(t, 235, 290), o = p('M0 0h1600v900H0Z', grad(t, [[0, noc ? osc(c[0], .4) : mezcla(c[0], rgb(c[0])[0] > rgb(c[0])[2] ? '#c23a78' : '#3f6fe0', .42)], [.36, c[0]], [.68, cla(c[1], .45)]]), SIN), i, l, b, luz1 = noc ? '#cfd6ff' : '#fff6cf';
+    var x = t.sol = entre(t, 360, 1240), y = entre(t, 235, 290), o = tela(t, grad(t, [[0, noc ? osc(c[0], .4) : mezcla(c[0], rgb(c[0])[0] > rgb(c[0])[2] ? '#c23a78' : '#3f6fe0', .42)], [.36, c[0]], [.68, cla(c[1], .45)]])), i, l, b, luz1 = noc ? '#cfd6ff' : '#fff6cf';
     if (noc) o += estrellas(t, 60, 480) + chispas(t, 7);
     o += OV(x, y, 300, 300, luz1, SIN + ' opacity=".13"') + OV(x, y, 205, 205, luz1, SIN + ' opacity=".2"') + OV(x, y, 132, 132, luz1, SIN + ' opacity=".35"');
     o += noc ? OV(x, y, 82, 82, cel(t, '#fff1c4'), SIN) + lunares('#e6cf97', [[x - 34, y - 26, 15, 12], [x + 22, y + 30, 19, 15], [x - 22, y + 38, 8, 6], [x + 38, y - 20, 9, 8]]) : OV(x, y, 82, 82, '#fff0a8', SIN) + OV(x, y, 66, 66, '#ffe06a', SIN);
@@ -637,7 +639,7 @@
       return o + tvMarco(t, osc(c[5], .3), 'roca') + (t.anima ? vivo(t, 'cae', f + '<g transform="translate(0 -900)">' + f + '</g>') : f);
     },
     espacio: function (t, c) {
-      var i, x, o = p('M0 0h1600v900H0Z', grad(t, [[0, osc(c[0], .4)], [.5, c[0]], [.8, c[2]]]), SIN), b = capa(t, 2, 625, 70, 480), d = capa(t, 3, 712, 44, 560), s = puestos(t, 3, 330, 1270, 0, 1), q = sitios(t, 3, 280, 1320), n = '', R = r(entre(t, 95, 130));
+      var i, x, o = tela(t, grad(t, [[0, osc(c[0], .4)], [.5, c[0]], [.8, c[2]]])), b = capa(t, 2, 625, 70, 480), d = capa(t, 3, 712, 44, 560), s = puestos(t, 3, 330, 1270, 0, 1), q = sitios(t, 3, 280, 1320), n = '', R = r(entre(t, 95, 130));
       for (i = 0; i < 5; i++) n += cumulo(t, i * 360 + entre(t, -80, 80), entre(t, 380, 560), entre(t, 180, 300), entre(t, 90, 170)); o += p(n, c[1], SIN + ' opacity=".55"') + estrellas(t, 80, 560) + chispas(t, 10);
       o += en(q[0], entre(t, 270, 320), 1, cosa(t, planeta, R), entre(t, -20, 12)) + en(q[1], entre(t, 220, 380), 1, cosa(t, planeta, r(R * .45)), entre(t, -20, 20)) + en(q[2], entre(t, 330, 390), 1.35, cosa(t, cohete), entre(t, 15, 50));
       function crater(x, y, a) { return OV(x, y, a, a * .3, osc(c[4], .34), SIN) + '<g transform="translate(0 ' + r(a * .08) + ')">' + OV(x, y, a * .86, a * .22, osc(c[4], .5), SIN) + '</g>' + lin('M' + r(x - a) + ' ' + r(y + a * .06) + 'a' + r(a) + ' ' + r(a * .32) + ' 0 0 0 ' + r(a * 2) + ' 0', 6, cla(c[4], .5)); }
@@ -646,7 +648,7 @@
       return o + actua(t, d, s[0], 1.32, peque, { casco: true, abrigo: true }) + actua(t, d, s[1], 1.28, bicho) + actua(t, d, s[2], t.azar() < .5 ? 1.2 : .9, bicho) + tvMarco(t, osc(c[5], .6), 'roca');
     },
     submarino: function (t, c, noc) {
-      var i, x, y, o = p('M0 0h1600v900H0Z', grad(t, [[0, cla(c[1], .3)], [.4, c[0]], [.85, osc(c[2], .3)]]), SIN), a = capa(t, 1, 590, 90, 380), b = capa(t, 2, 650, 60, 460), d = capa(t, 3, 716, 40, 560), s = puestos(t, 5, 300, 1300, 2, 3), q = sitios(t, 3, 300, 1300), z = '';
+      var i, x, y, o = tela(t, grad(t, [[0, cla(c[1], .3)], [.4, c[0]], [.85, osc(c[2], .3)]])), a = capa(t, 1, 590, 90, 380), b = capa(t, 2, 650, 60, 460), d = capa(t, 3, 716, 40, 560), s = puestos(t, 5, 300, 1300, 2, 3), q = sitios(t, 3, 300, 1300), z = '';
       t.sol = 800; for (i = 0; i < 5; i++) { x = i * 340 + entre(t, -80, 80); z += 'M' + r(x) + ' -20h' + r(entre(t, 60, 130)) + 'l-190 760h-150Z'; } o += p(z, cla(c[1], .4), SIN + ' opacity=".28"');
       z = ''; for (i = 0; i < 4; i++) { x = i * 440 + entre(t, 0, 200); z += 'M' + r(x - 150) + ' 700Q' + r(x - 90) + ' ' + r(entre(t, 380, 480)) + ' ' + r(x) + ' ' + r(entre(t, 400, 470)) + 'Q' + r(x + 60) + ' 480 ' + r(x + 160) + ' 700Z'; } o += p(z, mezcla(c[0], c[2], .55), SIN);
       for (i = 0; i < 9; i++) o += en(i * 200 + entre(t, -60, 60), entre(t, 230, 470), entre(t, .4, .7), viejo(t, pez(t)), 0, t.azar() < .5);
@@ -679,7 +681,7 @@
     },
     bosque: function (t, c, noc) {
       var i, x, w, o, a = capa(t, 1, 580, 60, 420), b = capa(t, 2, 640, 56, 480), d = capa(t, 3, 712, 40, 560), s = puestos(t, 5, 310, 1290, 3, 2), q = s[0], f = '', T = noc ? '#6a5470' : '#9a6547', z = '', v = noc ? '#2f8a80' : c[4];
-      t.sol = 800; o = p('M0 0h1600v900H0Z', grad(t, [[0, c[2]], [.45, c[0]], [.75, cla(c[1], .4)]]), SIN) + OV(800, 460, 640, 300, cla(c[1], .4), SIN + ' opacity=".5"'); if (noc) o += estrellas(t, 40, 420);
+      t.sol = 800; o = tela(t, grad(t, [[0, c[2]], [.45, c[0]], [.75, cla(c[1], .4)]])) + OV(800, 460, 640, 300, cla(c[1], .4), SIN + ' opacity=".5"'); if (noc) o += estrellas(t, 40, 420);
       for (i = 0; i < 9; i++) { x = i * 200 + entre(t, -60, 60); w = r(entre(t, 18, 34)); z += 'M' + r(x - w) + ' 640Q' + r(x - w * .5) + ' 400 ' + r(x - w * .7) + ' -20H' + r(x + w * .7) + 'Q' + r(x + w * .5) + ' 400 ' + r(x + w) + ' 640Z'; } o += p(z, mezcla(c[2], c[0], .45), SIN);
       z = ''; for (i = 0; i < 6; i++) { x = i * 310 + entre(t, -50, 80); w = r(entre(t, 34, 52)); z += 'M' + r(x - w * 1.5) + ' 660Q' + r(x - w * .6) + ' 560 ' + r(x - w * .7) + ' -20H' + r(x + w * .7) + 'Q' + r(x + w * .6) + ' 560 ' + r(x + w * 1.6) + ' 660Z'; } o += p(z, osc(c[2], .12), SIN);
       z = ''; for (i = 0; i < 4; i++) { x = 200 + i * 380 + entre(t, -60, 60); z += 'M' + r(x) + ' -20h' + r(entre(t, 50, 110)) + 'l-210 720h-130Z'; } o += p(z, '#fffbe0', SIN + ' opacity=".2"');
@@ -708,24 +710,59 @@
     return linea(L, 4.5, T(0, 60, r(entre(t, 190, 230))) + T(-52, 34, r(entre(t, 130, 170))) + T(56, 34, r(entre(t, 130, 170))) + p(d, c) + p('M40 20V-80H96V20Z', osc(c, .14), SIN) + lin(d) + T(-100, 48, r(entre(t, 130, 180))) + T(100, 48, r(entre(t, 130, 180))) + p('M-26 20v-46a26 26 0 0 1 52 0v46Z', cel(t, '#9a6547')) + lin('M0 -50v70M-26 -20h52M-13 -48v68M13 -48v68', 3.5) + p('M-60 -34v-14a8 8 0 0 1 16 0v14ZM44 -34v-14a8 8 0 0 1 16 0v14Z', v));
   }
 
+  /* ───── Estilos en archivos aparte ─────
+     Cada archivo de estilos/ llama a loudcover.agrega(nombre, {…}) y reemplaza las piezas de "tele" que quiera,
+     usando el nombre de la función. Dentro de cada reemplazo, this es la función original. */
+  var K = null, EXTRAS = {}, OTROS = ['noventa', 'retro', 'chibi'];
+  function gancho(n, f) { return function () { return (K && K[n] || f).apply(f, arguments); }; }
+  rostro = gancho('rostro', rostro); cel = gancho('cel', cel); grad = gancho('grad', grad); linea = gancho('linea', linea); peque = gancho('peque', peque); bicho = gancho('bicho', bicho); conPatas = gancho('conPatas', conPatas); viejo = gancho('viejo', viejo); cosa = gancho('cosa', cosa); sombraPiso = gancho('sombraPiso', sombraPiso);
+  tela = gancho('tela', tela); tvCielo = gancho('tvCielo', tvCielo); tvNube = gancho('tvNube', tvNube); tvSuelo = gancho('tvSuelo', tvSuelo); tvAgua = gancho('tvAgua', tvAgua); tvMonte = gancho('tvMonte', tvMonte); tvMesa = gancho('tvMesa', tvMesa); tvMarco = gancho('tvMarco', tvMarco); tvArbol = gancho('tvArbol', tvArbol);
+
   function loudcover(o) {
     o = o || {};
     var s = o.semilla ? +o.semilla : 1 + piso(Math.random() * 999999), t = herramientas(s), A = Object.keys(FIGURAS), E = Object.keys(ESCENAS), n = o.figura === 'caricatura' ? E : o.figura === 'abstracta' ? A : A.concat(E), a = t.azar(), b = t.azar();
     var f = A.concat(E).indexOf(o.figura) >= 0 ? o.figura : n[piso(a * n.length)], P = TONOS[f] || PALETAS;
     var q = o.paleta === undefined || o.paleta === '' ? piso(b * P.length) : (+o.paleta || 0) % P.length, c = P[q];
     var toon = !!ESCENAS[f], an = !(o.animar === undefined || o.animar === null || o.animar === false || o.animar === 'no' || o.animar === 'false'), e = toon ? (ESTILOS.indexOf(o.estilo) >= 0 ? o.estilo : o.estilo === 'azar' ? ESTILOS[piso(t.h(3, 71) * ESTILOS.length)] : 'tele') : null, x;
-    t.anima = an; t.n = 0; t.est = e; t.defs = {}; t.nd = 0; t.pre = 'lc' + s + f.slice(0, 3) + q + 't-';
-    if (e === 'tele') { x = TELE[f](t, c, q === 2); x = '<defs>' + Object.keys(t.defs).map(function (k) { return t.defs[k][1]; }).join('') + '</defs><g stroke="' + LAPIZ + '" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">' + x + '</g>'; }
+    t.anima = an; t.n = 0; t.est = e; t.defs = {}; t.nd = 0; t.pre = 'lc' + s + f.slice(0, 3) + q + (e === 'tele' ? 't' : e) + '-';
+    K = e === 'tele' ? {} : EXTRAS[e] || null;
+    if (K) {
+      x = TELE[f](t, c, q === 2); if (K.final) x = K.final(t, x, c, q === 2);
+      x = '<defs>' + Object.keys(t.defs).map(function (k) { return t.defs[k][1]; }).join('') + '</defs><g stroke="' + (K.tinta || LAPIZ) + '" stroke-width="' + (K.grosor || 6) + '" stroke-linejoin="round" stroke-linecap="round">' + x + '</g>'; K = null;
+    }
     else x = toon ? estilar(t, e, ESCENAS[f](t, c, q === 2), c, 'lc' + s + f.slice(0, 3) + q + e.charAt(0) + (e === 'plano' ? 'l' : '') + '-') : '<path fill="' + c[0] + '" d="M0 0h1600v900H0Z"/>' + (an ? animarTrama(t, f, FIGURAS[f](t, c)) : FIGURAS[f](t, c));
     loudcover.ultima = { figura: f, semilla: s, paleta: q, estilo: e, animar: an };
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true" style="display:block;background:' + c[0] + '">' + (an ? CSS : '') + x + '</svg>';
   }
   loudcover.abstractas = Object.keys(FIGURAS); loudcover.caricaturas = Object.keys(ESCENAS); loudcover.figuras = loudcover.abstractas.concat(loudcover.caricaturas);
   loudcover.paletas = PALETAS; loudcover.ambientes = AMBIENTES; loudcover.estilos = ESTILOS; loudcover.tonos = TONOS;
+  loudcover.extras = OTROS; loudcover.agrega = function (n, k) { EXTRAS[n] = k; if (ESTILOS.indexOf(n) < 0) ESTILOS.push(n); if (loudcover.listo) loudcover.listo(n); };
+  // Lo que usan los estilos de estilos/
+  loudcover.util = { W: W, H: H, SIN: SIN, LAPIZ: LAPIZ, VIVOS: VIVOS, PIELES: PIELES, PELOS: PELOS, r: r, r1: r1, piso: piso, p: p, lin: lin, ov: ov, OV: OV, P: P, en: en, uno: uno, entre: entre, sitios: sitios, curva: curva, esponja: esponja, estrellita: estrellita, cumulo: cumulo, estrellas: estrellas, chispas: chispas, lunares: lunares, vivo: vivo, rgb: rgb, mezcla: mezcla, luz: luz, osc: osc, cla: cla, goma: goma, cel: cel, grad: grad, celar: celar, gorro: gorro, sombraPiso: sombraPiso, bicho: bicho };
+  // Pausa el movimiento cuando la portada no se ve. Si el equipo es muy lento (menos de unos 16 cuadros por segundo), la deja quieta para no trabar la página
+  var ojo;
+  function mide(e) {
+    var n = 0, t0, raf = raiz.requestAnimationFrame; if (e.lcMide || e.classList.contains('calmo-lc') || !e.querySelector('[class^=lc-]')) return; e.lcMide = true;
+    raf(function k(t) {
+      if (e.classList.contains('quieto-lc') || document.hidden) { e.lcMide = false; return; }
+      if (n === 12) t0 = t; if (n++ < 52) return raf(k);
+      e.lcMide = false; if ((t - t0) / 40 > 60) e.classList.add('calmo-lc');
+    });
+  }
+  loudcover.vigila = function (e) {
+    if (!raiz.IntersectionObserver) return;
+    ojo = ojo || new IntersectionObserver(function (l) { l.forEach(function (q) { q.target.classList.toggle('quieto-lc', !q.isIntersecting); if (q.isIntersecting) mide(q.target); }); });
+    ojo.unobserve(e); ojo.observe(e);
+  };
   if (typeof module !== 'undefined' && module.exports) module.exports = loudcover;
-  else { raiz.loudcover = loudcover; 
-    // Pausa el movimiento de las portadas que no están a la vista
-    var ojo = raiz.IntersectionObserver && new IntersectionObserver(function (l) { l.forEach(function (e) { e.target.classList.toggle('quieto-lc', !e.isIntersecting); }); });
-    [].forEach.call(document.querySelectorAll('[data-loudcover],[data-portada]'), function (e) { e.innerHTML = loudcover(e.dataset); if (ojo) ojo.observe(e); });
-   }
+  else {
+    raiz.loudcover = loudcover;
+    var base = (document.currentScript && document.currentScript.src || '').replace(/[^\/]*$/, ''), cajas = [].slice.call(document.querySelectorAll('[data-loudcover],[data-portada]')), pinta = function (e) { e.innerHTML = loudcover(e.dataset); loudcover.vigila(e); };
+    var falta = function (e) { return OTROS.indexOf(e.dataset.estilo) >= 0 && !EXTRAS[e.dataset.estilo]; }, espera = cajas.filter(falta);
+    cajas.forEach(function (e) { if (!falta(e)) pinta(e); });
+    loudcover.listo = function () { espera = espera.filter(function (e) { if (falta(e)) return true; pinta(e); }); };
+    // Si la página pide un estilo y no trae su archivo, lo busca al lado de este. Si no llega, dibuja con tele
+    var busca = function () { var ya = {}; espera.forEach(function (e) { var n = e.dataset.estilo, s; if (ya[n]) return; ya[n] = 1; s = document.createElement('script'); s.src = base + 'estilos/' + n + '.js'; s.onerror = function () { espera = espera.filter(function (e) { if (e.dataset.estilo !== n) return true; pinta(e); }); }; document.head.appendChild(s); }); };
+    if (espera.length) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', busca); else busca(); }
+  }
 })(typeof window !== 'undefined' ? window : this);
