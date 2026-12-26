@@ -9,9 +9,9 @@ Random SVG cover images, drawn in the browser. No dependencies, no image files.
 
 | | | |
 |---|---|---|
-| ![Mar, contorno](docs/mar.svg) | ![Dinosaurios, cómic](docs/dinosaurios.svg) | ![Castillo, lápiz](docs/castillo.svg) |
+| ![Mar, tele](docs/mar.svg) | ![Dinosaurios, cómic](docs/dinosaurios.svg) | ![Castillo, lápiz](docs/castillo.svg) |
 | ![Fondo del mar, pizarra](docs/submarino.svg) | ![Bosque, papel recortado](docs/bosque.svg) | ![Ciudad, dos tintas](docs/ciudad.svg) |
-| ![Dulces, plano](docs/dulces.svg) | ![Espacio, contorno](docs/espacio.svg) | ![Azulejos](docs/azulejos.svg) |
+| ![Dulces, tele](docs/dulces.svg) | ![Espacio, tele](docs/espacio.svg) | ![Azulejos](docs/azulejos.svg) |
 
 ---
 
@@ -22,7 +22,7 @@ Random SVG cover images, drawn in the browser. No dependencies, no image files.
 Loudcover dibuja una imagen de portada distinta cada vez que se abre tu página. Usa ruido y azar para decidir las formas, los colores y los personajes, y entrega un SVG que llena el espacio que le des.
 
 - **Rápido:** calcular una portada toma normalmente menos de 1 ms.
-- **Liviano:** un solo archivo de unos 61 KB (20 KB comprimido con gzip).
+- **Liviano:** un solo archivo de unos 109 KB (35 KB comprimido con gzip).
 - **Repetible:** la misma semilla, con la misma figura, paleta y estilo, siempre da el mismo dibujo.
 
 El nombre juega con *cloud cover* (cielo nublado), *loud* (ruidoso) y *cover* (portada).
@@ -40,7 +40,7 @@ Deja el script justo después del `div`, para que la portada aparezca junto con 
 
 ### Opciones
 
-Todas son opcionales. Lo que no fijes sale al azar, menos el movimiento, que solo aparece si lo pides.
+Todas son opcionales. Lo que no fijes sale al azar, menos el estilo, que es `tele`, y el movimiento, que solo aparece si lo pides.
 
 | Atributo | Qué hace | Ejemplo |
 |---|---|---|
@@ -61,6 +61,7 @@ Todas son opcionales. Lo que no fijes sale al azar, menos el movimiento, que sol
 
 | Valor | Cómo se ve |
 |---|---|
+| `tele` | El normal. Como una serie animada: personajes inventados al azar, con cara, ropa y pose, sobre fondos pintados |
 | `contorno` | Colores planos con línea oscura |
 | `plano` | Sin líneas |
 | `comic` | Línea gruesa, puntos de imprenta y rayos en el cielo |
@@ -68,6 +69,7 @@ Todas son opcionales. Lo que no fijes sale al azar, menos el movimiento, que sol
 | `pizarra` | Tiza sobre pizarra |
 | `recorte` | Papel recortado con sombra |
 | `duotono` | Impreso con dos tintas |
+| `azar` | Uno distinto cada vez |
 
 **Movimiento**
 
@@ -156,7 +158,7 @@ Loudcover se hizo con ayuda de [Claude](https://claude.com/claude-code), la IA d
 Loudcover draws a different cover image every time your page opens. It uses noise and randomness to choose the shapes, colors and characters, and produces an SVG that fills the space you give it.
 
 - **Fast:** computing a cover usually takes less than 1 ms.
-- **Small:** a single file of about 61 KB (20 KB gzipped).
+- **Small:** a single file of about 109 KB (35 KB gzipped).
 - **Repeatable:** the same seed, with the same figure, palette and style, always gives the same drawing.
 
 The name plays on *cloud cover*, *loud* (as in noise) and *cover* image.
@@ -174,7 +176,7 @@ Keep the script right after the `div`, so the cover appears together with the pa
 
 ### Options
 
-All of them are optional. Anything you leave out is picked at random, except movement, which only appears if you ask for it. Names and values are in Spanish.
+All of them are optional. Anything you leave out is picked at random, except the style, which is `tele`, and movement, which only appears if you ask for it. Names and values are in Spanish.
 
 | Attribute | What it does | Example |
 |---|---|---|
@@ -195,6 +197,7 @@ All of them are optional. Anything you leave out is picked at random, except mov
 
 | Value | How it looks |
 |---|---|
+| `tele` | The default. Like an animated TV show: characters made up at random, with faces, clothes and poses, over painted backgrounds |
 | `contorno` | Flat colors with a dark outline |
 | `plano` | Flat, with no lines |
 | `comic` | Thick lines, print dots and rays in the sky |
@@ -202,6 +205,7 @@ All of them are optional. Anything you leave out is picked at random, except mov
 | `pizarra` | Chalk on a blackboard |
 | `recorte` | Cut paper with shadows |
 | `duotono` | Printed with two inks |
+| `azar` | A different one each time |
 
 **Movement**
 

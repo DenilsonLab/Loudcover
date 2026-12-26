@@ -1,12 +1,13 @@
 declare namespace loudcover {
   type Caricatura = 'campo' | 'desierto' | 'mar' | 'nieve' | 'espacio' | 'submarino' | 'dinosaurios' | 'dulces' | 'castillo' | 'bosque' | 'ciudad';
   type Abstracta = 'papel' | 'olas' | 'corrientes' | 'mosaico' | 'azulejos' | 'puntos';
-  type Estilo = 'contorno' | 'plano' | 'comic' | 'lapiz' | 'pizarra' | 'recorte' | 'duotono';
+  type Estilo = 'tele' | 'contorno' | 'plano' | 'comic' | 'lapiz' | 'pizarra' | 'recorte' | 'duotono';
   interface Opciones {
     figura?: Caricatura | Abstracta | 'caricatura' | 'abstracta';
     semilla?: number;
     paleta?: number;
-    estilo?: Estilo;
+    /** Si no se indica, 'tele'. Con 'azar' sale cualquiera. */
+    estilo?: Estilo | 'azar';
     animar?: boolean;
   }
 }
