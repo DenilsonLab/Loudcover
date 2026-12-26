@@ -10,7 +10,7 @@ Random SVG cover images, drawn in the browser. No dependencies, no image files.
 | | | |
 |---|---|---|
 | ![Mar, contorno](docs/mar.svg) | ![Dinosaurios, cómic](docs/dinosaurios.svg) | ![Castillo, lápiz](docs/castillo.svg) |
-| ![Fondo del mar, pizarra](docs/submarino.svg) | ![Bosque, papel recortado](docs/bosque.svg) | ![Embrujado, dos tintas](docs/embrujado.svg) |
+| ![Fondo del mar, pizarra](docs/submarino.svg) | ![Bosque, papel recortado](docs/bosque.svg) | ![Ciudad, dos tintas](docs/ciudad.svg) |
 | ![Dulces, plano](docs/dulces.svg) | ![Espacio, contorno](docs/espacio.svg) | ![Azulejos](docs/azulejos.svg) |
 
 ---
@@ -54,7 +54,7 @@ Todas son opcionales. Lo que no fijes sale al azar, menos el movimiento, que sol
 
 | Familia | Una al azar | Figuras |
 |---|---|---|
-| Paisajes de caricatura | `caricatura` | `campo`, `desierto`, `mar`, `nieve`, `espacio`, `ciudad`, `submarino`, `dinosaurios`, `embrujado`, `dulces`, `castillo`, `bosque` |
+| Paisajes de caricatura | `caricatura` | `campo`, `desierto`, `mar`, `nieve`, `espacio`, `ciudad`, `submarino`, `dinosaurios`, `dulces`, `castillo`, `bosque` |
 | Tramas abstractas | `abstracta` | `papel`, `olas`, `corrientes`, `mosaico`, `azulejos`, `puntos` |
 
 **Valores de `data-estilo`** (solo para caricaturas)
@@ -84,6 +84,26 @@ Por ejemplo, un mar de noche, animado y siempre distinto:
 <div data-loudcover data-figura="mar" data-paleta="2" data-animar style="height:60vh"></div>
 <script src="loudcover.js"></script>
 ```
+
+### Instalarlo con npm
+
+```bash
+npm install github:DenilsonLab/Loudcover
+```
+
+Por ejemplo, en React:
+
+```jsx
+import { useState } from 'react';
+import loudcover from 'loudcover';
+
+export function Portada() {
+  const [svg] = useState(() => loudcover({ figura: 'caricatura', animar: true }));
+  return <div style={{ height: '60vh' }} dangerouslySetInnerHTML={{ __html: svg }} />;
+}
+```
+
+Si tu página se arma en el servidor (Next.js, Astro), genera la semilla allí y pásala como `semilla`, para que el servidor y el navegador dibujen lo mismo. La pausa fuera de la vista solo funciona con `data-loudcover`.
 
 ### Desde JavaScript
 
@@ -168,7 +188,7 @@ All of them are optional. Anything you leave out is picked at random, except mov
 
 | Family | Pick one at random | Figures |
 |---|---|---|
-| Cartoon landscapes | `caricatura` | `campo` (countryside), `desierto` (desert), `mar` (sea), `nieve` (snow), `espacio` (space), `ciudad` (city), `submarino` (under the sea), `dinosaurios` (dinosaurs), `embrujado` (haunted), `dulces` (sweets), `castillo` (castle), `bosque` (forest) |
+| Cartoon landscapes | `caricatura` | `campo` (countryside), `desierto` (desert), `mar` (sea), `nieve` (snow), `espacio` (space), `ciudad` (city), `submarino` (under the sea), `dinosaurios` (dinosaurs), `dulces` (sweets), `castillo` (castle), `bosque` (forest) |
 | Abstract patterns | `abstracta` | `papel` (cut paper), `olas` (waves), `corrientes` (currents), `mosaico` (mosaic), `azulejos` (tiles), `puntos` (dots) |
 
 **Values for `data-estilo`** (cartoons only)
@@ -198,6 +218,26 @@ For example, an animated sea at night that is different every time:
 <div data-loudcover data-figura="mar" data-paleta="2" data-animar style="height:60vh"></div>
 <script src="loudcover.js"></script>
 ```
+
+### Install it with npm
+
+```bash
+npm install github:DenilsonLab/Loudcover
+```
+
+For example, in React:
+
+```jsx
+import { useState } from 'react';
+import loudcover from 'loudcover';
+
+export function Cover() {
+  const [svg] = useState(() => loudcover({ figura: 'caricatura', animar: true }));
+  return <div style={{ height: '60vh' }} dangerouslySetInnerHTML={{ __html: svg }} />;
+}
+```
+
+If your page is rendered on the server (Next.js, Astro), create the seed there and pass it as `semilla`, so the server and the browser draw the same thing. Pausing out of view only works with `data-loudcover`.
 
 ### From JavaScript
 
