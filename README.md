@@ -5,10 +5,13 @@ Random SVG cover images, drawn in the browser. No dependencies, no image files.
 
 **[Español](#español)** | **[English](#english)**
 
-| | |
-|---|---|
-| ![Campo](docs/campo.svg) | ![Mar](docs/mar.svg) |
-| ![Espacio](docs/espacio.svg) | ![Azulejos](docs/azulejos.svg) |
+![Campo animado](docs/animado.svg)
+
+| | | |
+|---|---|---|
+| ![Mar, contorno](docs/mar.svg) | ![Dinosaurios, cómic](docs/dinosaurios.svg) | ![Castillo, lápiz](docs/castillo.svg) |
+| ![Fondo del mar, pizarra](docs/submarino.svg) | ![Bosque, papel recortado](docs/bosque.svg) | ![Embrujado, dos tintas](docs/embrujado.svg) |
+| ![Dulces, plano](docs/dulces.svg) | ![Espacio, contorno](docs/espacio.svg) | ![Azulejos](docs/azulejos.svg) |
 
 ---
 
@@ -19,8 +22,8 @@ Random SVG cover images, drawn in the browser. No dependencies, no image files.
 Loudcover dibuja una imagen de portada distinta cada vez que se abre tu página. Usa ruido y azar para decidir las formas, los colores y los personajes, y entrega un SVG que llena el espacio que le des.
 
 - **Rápido:** calcular una portada toma normalmente menos de 1 ms.
-- **Liviano:** un solo archivo de unos 31 KB (11 KB comprimido con gzip).
-- **Repetible:** la misma semilla, con la misma figura y paleta, siempre da el mismo dibujo.
+- **Liviano:** un solo archivo de unos 61 KB (20 KB comprimido con gzip).
+- **Repetible:** la misma semilla, con la misma figura, paleta y estilo, siempre da el mismo dibujo.
 
 El nombre juega con *cloud cover* (cielo nublado), *loud* (ruidoso) y *cover* (portada).
 
@@ -37,11 +40,13 @@ Deja el script justo después del `div`, para que la portada aparezca junto con 
 
 ### Opciones
 
-Todas son opcionales. Lo que no fijes sale al azar.
+Todas son opcionales. Lo que no fijes sale al azar, menos el movimiento, que solo aparece si lo pides.
 
 | Atributo | Qué hace | Ejemplo |
 |---|---|---|
 | `data-figura` | Elige qué se dibuja | `data-figura="mar"` |
+| `data-estilo` | Elige cómo se dibuja la caricatura | `data-estilo="comic"` |
+| `data-animar` | Le da movimiento | `data-animar` |
 | `data-paleta` | Elige los colores o el ambiente | `data-paleta="2"` |
 | `data-semilla` | Fija el dibujo, con un número desde 1 | `data-semilla="7"` |
 
@@ -49,18 +54,34 @@ Todas son opcionales. Lo que no fijes sale al azar.
 
 | Familia | Una al azar | Figuras |
 |---|---|---|
-| Paisajes de caricatura | `caricatura` | `campo`, `desierto`, `mar`, `nieve`, `espacio`, `ciudad` |
+| Paisajes de caricatura | `caricatura` | `campo`, `desierto`, `mar`, `nieve`, `espacio`, `ciudad`, `submarino`, `dinosaurios`, `embrujado`, `dulces`, `castillo`, `bosque` |
 | Tramas abstractas | `abstracta` | `papel`, `olas`, `corrientes`, `mosaico`, `azulejos`, `puntos` |
+
+**Valores de `data-estilo`** (solo para caricaturas)
+
+| Valor | Cómo se ve |
+|---|---|
+| `contorno` | Colores planos con línea oscura |
+| `plano` | Sin líneas |
+| `comic` | Línea gruesa, puntos de imprenta y rayos en el cielo |
+| `lapiz` | Rayado de lápices de colores sobre hoja de cuaderno |
+| `pizarra` | Tiza sobre pizarra |
+| `recorte` | Papel recortado con sombra |
+| `duotono` | Impreso con dos tintas |
+
+**Movimiento**
+
+Con `data-animar` las nubes avanzan, las olas se mecen, los personajes saltan y parpadean, y los autos pasan. Las tramas abstractas también se mueven. Es solo CSS: se detiene cuando la portada no está a la vista y no se activa si la persona pidió menos movimiento en su equipo.
 
 **Valores de `data-paleta`**
 
 - En las caricaturas es el ambiente: `0` día, `1` atardecer, `2` noche, `3` caramelo. En `espacio` son cuatro combinaciones de colores.
 - En las tramas abstractas es una de las ocho paletas, de `0` a `7`.
 
-Por ejemplo, un mar de noche siempre distinto:
+Por ejemplo, un mar de noche, animado y siempre distinto:
 
 ```html
-<div data-loudcover data-figura="mar" data-paleta="2" style="height:60vh"></div>
+<div data-loudcover data-figura="mar" data-paleta="2" data-animar style="height:60vh"></div>
 <script src="loudcover.js"></script>
 ```
 
@@ -69,7 +90,7 @@ Por ejemplo, un mar de noche siempre distinto:
 La función `loudcover()` devuelve el SVG como texto. En el navegador:
 
 ```js
-document.querySelector('#portada').innerHTML = loudcover({ figura: 'campo', semilla: 7 });
+document.querySelector('#portada').innerHTML = loudcover({ figura: 'campo', semilla: 7, estilo: 'lapiz', animar: true });
 ```
 
 En Node, por ejemplo para guardar un archivo:
@@ -83,7 +104,7 @@ fs.writeFileSync('portada.svg', loudcover({ figura: 'caricatura' }));
 
 ### Probar la demo
 
-`index.html` permite elegir figura y colores, y copiar el código. Ábrela con un servidor local:
+`index.html` permite elegir figura, estilo, colores y movimiento, y copiar el código. Ábrela con un servidor local:
 
 ```bash
 npx serve .
@@ -102,6 +123,10 @@ npx serve .
 
 Loudcover se hizo con ayuda de [Claude](https://claude.com/claude-code), la IA de Anthropic, para usarlo en un proyecto aparte.
 
+### Licencia
+
+[MIT](LICENSE). Puedes usarlo, cambiarlo y compartirlo libremente, manteniendo el aviso de licencia.
+
 ---
 
 ## English
@@ -111,8 +136,8 @@ Loudcover se hizo con ayuda de [Claude](https://claude.com/claude-code), la IA d
 Loudcover draws a different cover image every time your page opens. It uses noise and randomness to choose the shapes, colors and characters, and produces an SVG that fills the space you give it.
 
 - **Fast:** computing a cover usually takes less than 1 ms.
-- **Small:** a single file of about 31 KB (11 KB gzipped).
-- **Repeatable:** the same seed, with the same figure and palette, always gives the same drawing.
+- **Small:** a single file of about 61 KB (20 KB gzipped).
+- **Repeatable:** the same seed, with the same figure, palette and style, always gives the same drawing.
 
 The name plays on *cloud cover*, *loud* (as in noise) and *cover* image.
 
@@ -129,11 +154,13 @@ Keep the script right after the `div`, so the cover appears together with the pa
 
 ### Options
 
-All of them are optional. Anything you leave out is picked at random. Names and values are in Spanish.
+All of them are optional. Anything you leave out is picked at random, except movement, which only appears if you ask for it. Names and values are in Spanish.
 
 | Attribute | What it does | Example |
 |---|---|---|
 | `data-figura` | Chooses what is drawn | `data-figura="mar"` |
+| `data-estilo` | Chooses how the cartoon is drawn | `data-estilo="comic"` |
+| `data-animar` | Adds movement | `data-animar` |
 | `data-paleta` | Chooses the colors or the mood | `data-paleta="2"` |
 | `data-semilla` | Fixes the drawing (the seed), with a number from 1 up | `data-semilla="7"` |
 
@@ -141,18 +168,34 @@ All of them are optional. Anything you leave out is picked at random. Names and 
 
 | Family | Pick one at random | Figures |
 |---|---|---|
-| Cartoon landscapes | `caricatura` | `campo` (countryside), `desierto` (desert), `mar` (sea), `nieve` (snow), `espacio` (space), `ciudad` (city) |
+| Cartoon landscapes | `caricatura` | `campo` (countryside), `desierto` (desert), `mar` (sea), `nieve` (snow), `espacio` (space), `ciudad` (city), `submarino` (under the sea), `dinosaurios` (dinosaurs), `embrujado` (haunted), `dulces` (sweets), `castillo` (castle), `bosque` (forest) |
 | Abstract patterns | `abstracta` | `papel` (cut paper), `olas` (waves), `corrientes` (currents), `mosaico` (mosaic), `azulejos` (tiles), `puntos` (dots) |
+
+**Values for `data-estilo`** (cartoons only)
+
+| Value | How it looks |
+|---|---|
+| `contorno` | Flat colors with a dark outline |
+| `plano` | Flat, with no lines |
+| `comic` | Thick lines, print dots and rays in the sky |
+| `lapiz` | Colored pencil hatching on notebook paper |
+| `pizarra` | Chalk on a blackboard |
+| `recorte` | Cut paper with shadows |
+| `duotono` | Printed with two inks |
+
+**Movement**
+
+With `data-animar`, clouds drift, waves sway, characters jump and blink, and cars drive by. Abstract patterns move too. It is only CSS: it stops when the cover is out of view, and stays off for people who asked their device for less motion.
 
 **Values for `data-paleta`**
 
 - For cartoons it is the mood: `0` day, `1` sunset, `2` night, `3` candy. For `espacio` they are four color schemes.
 - For abstract patterns it is one of eight palettes, from `0` to `7`.
 
-For example, a sea at night that is different every time:
+For example, an animated sea at night that is different every time:
 
 ```html
-<div data-loudcover data-figura="mar" data-paleta="2" style="height:60vh"></div>
+<div data-loudcover data-figura="mar" data-paleta="2" data-animar style="height:60vh"></div>
 <script src="loudcover.js"></script>
 ```
 
@@ -161,7 +204,7 @@ For example, a sea at night that is different every time:
 The `loudcover()` function returns the SVG as text. In the browser:
 
 ```js
-document.querySelector('#cover').innerHTML = loudcover({ figura: 'campo', semilla: 7 });
+document.querySelector('#cover').innerHTML = loudcover({ figura: 'campo', semilla: 7, estilo: 'lapiz', animar: true });
 ```
 
 In Node, for example to save a file:
@@ -175,7 +218,7 @@ fs.writeFileSync('cover.svg', loudcover({ figura: 'caricatura' }));
 
 ### Try the demo
 
-`index.html` lets you choose a figure and colors, and copy the code. The page is in Spanish. Open it with a local server:
+`index.html` lets you choose a figure, style, colors and movement, and copy the code. The page is in Spanish. Open it with a local server:
 
 ```bash
 npx serve .
@@ -193,3 +236,7 @@ npx serve .
 ### Origin
 
 Loudcover was made with the help of [Claude](https://claude.com/claude-code), Anthropic's AI, for use in a separate project.
+
+### License
+
+[MIT](LICENSE). You are free to use, change and share it, as long as you keep the license notice.
