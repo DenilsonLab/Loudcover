@@ -1,5 +1,5 @@
 /* Loudcover: portadas SVG al azar, sin dependencias.
-   Uso:  <div data-loudcover style="height:60vh"></div><script src="loudcover.js"></script>
+   Uso:  <div data-loudcover style="height:60vh"></div> y, justo después, este archivo como script.
    Opcional en el div: data-figura="olas" data-semilla="7" data-paleta="2"
    data-figura también acepta "caricatura" (un paisaje al azar) y "abstracta" (una trama al azar).
    En las caricaturas, data-paleta es el ambiente: 0 día, 1 atardecer, 2 noche, 3 caramelo.

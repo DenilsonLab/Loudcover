@@ -1,1 +1,195 @@
 # Loudcover
+
+Random SVG cover images, drawn in the browser. No dependencies, no image files.
+*Portadas SVG al azar, dibujadas en el navegador. Sin dependencias ni archivos de imagen.*
+
+**[Español](#español)** | **[English](#english)**
+
+| | |
+|---|---|
+| ![Campo](docs/campo.svg) | ![Mar](docs/mar.svg) |
+| ![Espacio](docs/espacio.svg) | ![Azulejos](docs/azulejos.svg) |
+
+---
+
+## Español
+
+### Qué es
+
+Loudcover dibuja una imagen de portada distinta cada vez que se abre tu página. Usa ruido y azar para decidir las formas, los colores y los personajes, y entrega un SVG que llena el espacio que le des.
+
+- **Rápido:** calcular una portada toma normalmente menos de 1 ms.
+- **Liviano:** un solo archivo de unos 31 KB (11 KB comprimido con gzip).
+- **Repetible:** la misma semilla, con la misma figura y paleta, siempre da el mismo dibujo.
+
+El nombre juega con *cloud cover* (cielo nublado), *loud* (ruidoso) y *cover* (portada).
+
+### Cómo usarlo
+
+Copia `loudcover.js` a tu proyecto y pega esto donde va la portada:
+
+```html
+<div data-loudcover style="height:60vh"></div>
+<script src="loudcover.js"></script>
+```
+
+Deja el script justo después del `div`, para que la portada aparezca junto con la página. El `div` necesita una altura.
+
+### Opciones
+
+Todas son opcionales. Lo que no fijes sale al azar.
+
+| Atributo | Qué hace | Ejemplo |
+|---|---|---|
+| `data-figura` | Elige qué se dibuja | `data-figura="mar"` |
+| `data-paleta` | Elige los colores o el ambiente | `data-paleta="2"` |
+| `data-semilla` | Fija el dibujo, con un número desde 1 | `data-semilla="7"` |
+
+**Valores de `data-figura`**
+
+| Familia | Una al azar | Figuras |
+|---|---|---|
+| Paisajes de caricatura | `caricatura` | `campo`, `desierto`, `mar`, `nieve`, `espacio`, `ciudad` |
+| Tramas abstractas | `abstracta` | `papel`, `olas`, `corrientes`, `mosaico`, `azulejos`, `puntos` |
+
+**Valores de `data-paleta`**
+
+- En las caricaturas es el ambiente: `0` día, `1` atardecer, `2` noche, `3` caramelo. En `espacio` son cuatro combinaciones de colores.
+- En las tramas abstractas es una de las ocho paletas, de `0` a `7`.
+
+Por ejemplo, un mar de noche siempre distinto:
+
+```html
+<div data-loudcover data-figura="mar" data-paleta="2" style="height:60vh"></div>
+<script src="loudcover.js"></script>
+```
+
+### Desde JavaScript
+
+La función `loudcover()` devuelve el SVG como texto. En el navegador:
+
+```js
+document.querySelector('#portada').innerHTML = loudcover({ figura: 'campo', semilla: 7 });
+```
+
+En Node, por ejemplo para guardar un archivo:
+
+```js
+const fs = require('fs');
+const loudcover = require('./loudcover.js');
+
+fs.writeFileSync('portada.svg', loudcover({ figura: 'caricatura' }));
+```
+
+### Probar la demo
+
+`index.html` permite elegir figura y colores, y copiar el código. Ábrela con un servidor local:
+
+```bash
+npx serve .
+```
+
+### Qué hay en el repositorio
+
+| Ruta | Contenido |
+|---|---|
+| `loudcover.js` | El generador. Es lo único que necesitas |
+| `index.html` | La página de demostración |
+| `docs/` | Las imágenes de este README |
+| `paisajes/` | El experimento inicial: paisajes realistas hechos con ruido, con todos sus parámetros. Tarda varios segundos por imagen |
+
+### Origen
+
+Loudcover se hizo con ayuda de [Claude](https://claude.com/claude-code), la IA de Anthropic, para usarlo en un proyecto aparte.
+
+---
+
+## English
+
+### What it is
+
+Loudcover draws a different cover image every time your page opens. It uses noise and randomness to choose the shapes, colors and characters, and produces an SVG that fills the space you give it.
+
+- **Fast:** computing a cover usually takes less than 1 ms.
+- **Small:** a single file of about 31 KB (11 KB gzipped).
+- **Repeatable:** the same seed, with the same figure and palette, always gives the same drawing.
+
+The name plays on *cloud cover*, *loud* (as in noise) and *cover* image.
+
+### How to use it
+
+Copy `loudcover.js` into your project and paste this where the cover goes:
+
+```html
+<div data-loudcover style="height:60vh"></div>
+<script src="loudcover.js"></script>
+```
+
+Keep the script right after the `div`, so the cover appears together with the page. The `div` needs a height.
+
+### Options
+
+All of them are optional. Anything you leave out is picked at random. Names and values are in Spanish.
+
+| Attribute | What it does | Example |
+|---|---|---|
+| `data-figura` | Chooses what is drawn | `data-figura="mar"` |
+| `data-paleta` | Chooses the colors or the mood | `data-paleta="2"` |
+| `data-semilla` | Fixes the drawing (the seed), with a number from 1 up | `data-semilla="7"` |
+
+**Values for `data-figura`**
+
+| Family | Pick one at random | Figures |
+|---|---|---|
+| Cartoon landscapes | `caricatura` | `campo` (countryside), `desierto` (desert), `mar` (sea), `nieve` (snow), `espacio` (space), `ciudad` (city) |
+| Abstract patterns | `abstracta` | `papel` (cut paper), `olas` (waves), `corrientes` (currents), `mosaico` (mosaic), `azulejos` (tiles), `puntos` (dots) |
+
+**Values for `data-paleta`**
+
+- For cartoons it is the mood: `0` day, `1` sunset, `2` night, `3` candy. For `espacio` they are four color schemes.
+- For abstract patterns it is one of eight palettes, from `0` to `7`.
+
+For example, a sea at night that is different every time:
+
+```html
+<div data-loudcover data-figura="mar" data-paleta="2" style="height:60vh"></div>
+<script src="loudcover.js"></script>
+```
+
+### From JavaScript
+
+The `loudcover()` function returns the SVG as text. In the browser:
+
+```js
+document.querySelector('#cover').innerHTML = loudcover({ figura: 'campo', semilla: 7 });
+```
+
+In Node, for example to save a file:
+
+```js
+const fs = require('fs');
+const loudcover = require('./loudcover.js');
+
+fs.writeFileSync('cover.svg', loudcover({ figura: 'caricatura' }));
+```
+
+### Try the demo
+
+`index.html` lets you choose a figure and colors, and copy the code. The page is in Spanish. Open it with a local server:
+
+```bash
+npx serve .
+```
+
+### What is in the repository
+
+| Path | Contents |
+|---|---|
+| `loudcover.js` | The generator. It is the only file you need |
+| `index.html` | The demo page |
+| `docs/` | The images in this README |
+| `paisajes/` | The first experiment: realistic landscapes made from noise, with all their parameters. Each image takes several seconds |
+
+### Origin
+
+Loudcover was made with the help of [Claude](https://claude.com/claude-code), Anthropic's AI, for use in a separate project.
