@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Loudcover</title>
-<meta name="claude:search" content="Loudcover es un generador de imágenes de portada en SVG: cada vez que se abre la página dibuja una distinta con ruido, en seis tipos de figuras (papel recortado, olas, corrientes, mosaico, azulejos y puntos) y ocho paletas. Permite elegir figura y colores, ver cuánto tarda y copiar el código o el SVG. También se conoce como generador de fondos o banners aleatorios.">
+<meta name="claude:search" content="Loudcover genera imágenes de portada en SVG: cada vez que se abre la página dibuja una distinta con ruido y azar. Tiene seis paisajes de caricatura con personajes (campo, desierto, mar, nieve, espacio y ciudad) en cuatro ambientes, y seis tramas abstractas en ocho paletas. Permite elegir figura y colores, ver cuánto tarda y copiar el código o el SVG. Es un generador de fondos o banners aleatorios.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#171717);--ink:light-dark(#171717,#f3f3f3);--soft:light-dark(#565656,#b4b4b4);--line:light-dark(#cfcfcf,#474747)}
@@ -16,10 +16,11 @@ button{font:600 16px/1.2 inherit;font-family:inherit;font-size:16px;font-weight:
 button.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 :focus-visible{outline:3px solid #489fb5;outline-offset:2px}
 #dato{color:var(--soft);font-variant-numeric:tabular-nums;margin-top:10px}
-#figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:14px}
-#figs button{padding:0;border:0;text-align:left;border-radius:0}#figs i{display:block;aspect-ratio:16/9;margin-bottom:7px}
+#figs .sig{margin-top:28px}#todas{margin-top:20px}#todas[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:14px}
+#figs .fila button{padding:0;border:0;text-align:left;border-radius:0}#figs i{display:block;aspect-ratio:16/9;margin-bottom:7px}
 #figs [aria-pressed=true] i{outline:4px solid var(--ink);outline-offset:2px}
-#pals{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}#pals button{padding:0;display:flex;overflow:hidden;min-height:44px}#pals i{width:22px;height:44px}#pals .t{padding:0 16px;align-items:center}
+#pals{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}#pals button{padding:0;display:flex;overflow:hidden;min-height:44px}#pals i{width:22px;height:44px}#pals b{padding:0 14px;align-self:center}#pals p{color:var(--soft)}#pals .t{padding:0 16px;align-items:center}
 #pals [aria-pressed=true]{outline:4px solid var(--ink);outline-offset:2px}
 pre{margin:14px 0;padding:16px;overflow-x:auto;border:1px solid var(--line);font:15px/1.6 ui-monospace,Menlo,Consolas,monospace}
 </style></head><body>
@@ -28,25 +29,27 @@ pre{margin:14px 0;padding:16px;overflow-x:auto;border:1px solid var(--line);font
 <main>
 <div class="in"><div class="top"><h1>Loudcover</h1><div class="row"><button class="go" id="otra">Otra portada</button><button id="svg">Copiar este SVG</button></div></div>
 <p id="dato" aria-live="polite"></p></div>
-<div class="in"><h2>Figuras</h2><div id="figs"></div></div>
-<div class="in"><h2>Colores</h2><div id="pals"></div></div>
+<div class="in" id="figs"><h2>Paisajes de caricatura</h2><div class="fila" id="car"></div><h2 class="sig">Tramas abstractas</h2><div class="fila" id="abs"></div><button id="todas" data-f="" aria-pressed="true">Usar todas al azar</button></div>
+<div class="in"><h2 id="tpal">Colores</h2><div id="pals"></div></div>
 <div class="in" style="padding-bottom:56px"><h2>Ponla en tu página</h2>
-<p style="margin-top:8px;max-width:66ch">Guarda el código como loudcover.js y pega esto donde va la portada. Cada visita dibuja una distinta. Si elegiste figura o colores arriba, quedan fijos aquí.</p>
+<p style="margin-top:8px;max-width:66ch">Guarda el código como loudcover.js y pega esto donde va la portada. Cada visita dibuja una distinta. Si elegiste figura o colores arriba, quedan fijos aquí. Con <code>data-figura="caricatura"</code> salen solo paisajes, todos distintos.</p>
 <pre><code id="uso"></code></pre>
 <div class="row"><button class="go" id="js">Copiar loudcover.js</button><button id="html">Copiar el HTML</button><span id="aviso" aria-live="polite"></span></div></div>
 </main>
 <script>
 {
-const $=i=>document.getElementById(i),N={papel:'Papel recortado',olas:'Olas',corrientes:'Corrientes',mosaico:'Mosaico',azulejos:'Azulejos',puntos:'Puntos'};
+const $=i=>document.getElementById(i),N={caricatura:'Caricatura al azar',campo:'Campo',desierto:'Desierto',mar:'Mar',nieve:'Nieve',espacio:'Espacio',ciudad:'Ciudad',abstracta:'Abstracta al azar',papel:'Papel recortado',olas:'Olas',corrientes:'Corrientes',mosaico:'Mosaico',azulejos:'Azulejos',puntos:'Puntos'};
 let fig='',pal='',svg='';
 const medir=(o)=>{const t=performance.now();svg=loudcover(o);$('tapa').innerHTML=svg;const ms=performance.now()-t,u=loudcover.ultima;
   $('dato').textContent=`${N[u.figura]}, semilla ${u.semilla}. Dibujada en ${ms<.1?'menos de 0,1':ms.toLocaleString('es-CL',{maximumFractionDigits:1})} ms, ${(svg.length/1024).toLocaleString('es-CL',{maximumFractionDigits:0})} KB.`;
   $('uso').textContent=`<div data-loudcover${fig?` data-figura="${fig}"`:''}${pal!==''?` data-paleta="${pal}"`:''} style="height:60vh"></div>\n<script src="loudcover.js"><\/script>`};
-const minis=()=>{$('figs').innerHTML=['',...loudcover.figuras].map((f,i)=>`<button data-f="${f}" aria-pressed="${f===fig}"><i>${loudcover({figura:f||loudcover.figuras[Math.random()*6|0],paleta:pal===''?i%8:pal})}</i>${f?N[f]:'Todas al azar'}</button>`).join('')};
-const colores=()=>{$('pals').innerHTML=`<button class="t" data-p="" aria-pressed="${pal===''}">Al azar</button>`+loudcover.paletas.map((c,i)=>`<button data-p="${i}" aria-label="Paleta ${i+1}" aria-pressed="${pal===String(i)}">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</button>`).join('')};
+const toon=f=>f==='caricatura'||loudcover.caricaturas.includes(f);
+const minis=()=>{for(const [id,l] of [['car',['caricatura',...loudcover.caricaturas]],['abs',['abstracta',...loudcover.abstractas]]])$(id).innerHTML=l.map((f,i)=>`<button data-f="${f}" aria-pressed="${f===fig}"><i>${loudcover({figura:f,paleta:pal!==''&&toon(f)===toon(fig)?pal:id==='car'?[0,0,1,0,2,0,3][i]:i})}</i>${N[f]}</button>`).join('')};
+const colores=()=>{const t=toon(fig);$('tpal').textContent=t?'Ambiente':'Colores';if(!fig){$('pals').innerHTML='<p>Elige un paisaje o una trama para fijar sus colores. Ahora también salen al azar.</p>';return}
+  const l=t?loudcover.tonos[fig]||loudcover.tonos.campo:loudcover.paletas;$('pals').innerHTML=`<button class="t" data-p="" aria-pressed="${pal===''}">Al azar</button>`+l.map((c,i)=>`<button data-p="${i}"${t?'':` aria-label="Paleta ${i+1}"`} aria-pressed="${pal===String(i)}">${c.slice(0,5).map(x=>`<i style="background:${x}"></i>`).join('')}${t?`<b>${loudcover.ambientes[i]}</b>`:''}</button>`).join('')};
 const nueva=()=>medir({figura:fig,paleta:pal});
 $('otra').onclick=nueva;
-$('figs').onclick=e=>{const b=e.target.closest('button');if(b){fig=b.dataset.f;$('figs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));nueva()}};
+$('figs').onclick=e=>{const b=e.target.closest('button');if(b){if(toon(fig)!==toon(b.dataset.f)||!b.dataset.f)pal='';fig=b.dataset.f;$('figs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));colores();nueva()}};
 $('pals').onclick=e=>{const b=e.target.closest('button');if(b){pal=b.dataset.p;$('pals').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));minis();nueva()}};
 const copia=async(t,m)=>{try{await navigator.clipboard.writeText(await t);$('aviso').textContent=m}catch{$('aviso').textContent='El navegador no permitió copiar. Vuelve a intentarlo.'}};
 $('js').onclick=()=>copia(codigo,'loudcover.js copiado.');
