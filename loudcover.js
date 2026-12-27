@@ -438,12 +438,12 @@
   // Cara con ojos grandes, cejas y boca. mira: -1 izquierda, 1 derecha
   function rostro(t, x, y, s, piel, mira, o) {
     o = o || {}; var k = o.gesto === undefined ? piso(t.azar() * 7) : o.gesto, uno1 = o.uno, R = uno1 ? 29 : entre(t, 17, 22), Q = R * (uno1 ? 1 : entre(t, 1.02, 1.32)), g = uno1 ? 0 : R * (t.azar() < .65 ? .96 : 1.16), e = '', j = '', b = '', i, ex, h, w,
-      pr = k === 2 ? R * .24 : R * entre(t, .4, .5), mx = mira * R * .36, my = entre(t, -4, 3);
+      pr = R * entre(t, .5, .6), mx = mira * R * .36, my = entre(t, -4, 3);
     for (i = uno1 ? 0 : -1; i < 2; i += 2) {
       ex = i * g; h = Q * (k === 4 && i > 0 ? 1.18 : 1);
       e += OV(ex, 0, R, h, '#fffffe', ' stroke-width="5"') + OV(ex + mx, my, pr, pr * 1.12, LAPIZ, SIN) + OV(ex + mx + pr * .36, my - pr * .42, pr * .36, pr * .36, '#fff', SIN);
-      if (k === 1 || (k === 3 && i < 0)) { w = r1(R * .98); e += p('M' + r1(ex - w) + ' ' + r1(-h * .16) + 'A' + r1(R) + ' ' + r1(h) + ' 0 0 1 ' + r1(ex + w) + ' ' + r1(-h * .16) + 'Z', osc(piel, .1), ' stroke-width="5"'); }
-      w = -h - 9; j += { 1: 'M' + r(ex - 13) + ' ' + r(w - 2) + 'h26', 2: 'M' + r(ex - 11) + ' ' + r(w - 7) + 'q11 -12 22 0', 3: i < 0 ? 'M' + r(ex - 13) + ' ' + r(w + 4) + 'q12 -4 26 4' : 'M' + r(ex - 13) + ' ' + r(w - 5) + 'q12 -14 26 0', 5: 'M' + r(ex - 13 * i) + ' ' + r(w - 1) + 'l' + 26 * i + ' ' + -12 }[k] || 'M' + r(ex - 12) + ' ' + r(w) + 'q12 -11 24 0';
+      if (k === 1 && !uno1 && i < 0 && mira === 9) { w = r1(R * .98); e += p('M' + r1(ex - w) + ' ' + r1(-h * .16) + 'A' + r1(R) + ' ' + r1(h) + ' 0 0 1 ' + r1(ex + w) + ' ' + r1(-h * .16) + 'Z', osc(piel, .1), ' stroke-width="5"'); }
+      w = -h - 9; j += { 1: 'M' + r(ex - 13) + ' ' + r(w - 2) + 'h26', 2: 'M' + r(ex - 11) + ' ' + r(w - 7) + 'q11 -12 22 0', 3: i < 0 ? 'M' + r(ex - 13) + ' ' + r(w + 4) + 'q12 -4 26 4' : 'M' + r(ex - 13) + ' ' + r(w - 5) + 'q12 -14 26 0', 5: 'M' + r(ex - 13) + ' ' + r(w - 4) + 'q12 -12 26 1' }[k] || 'M' + r(ex - 12) + ' ' + r(w) + 'q12 -11 24 0';
       if (o.pestanas) b += 'M' + r(ex + i * R * .78) + ' ' + r(-h * .62) + 'l' + 9 * i + ' -8M' + r(ex + i * R * .97) + ' ' + r(-h * .2) + 'l' + 10 * i + ' -4';
     }
     e = vivo(t, 'ojo', e) + (o.sinCejas ? '' : lin(j, 6.5, o.ceja || LAPIZ)) + (b ? lin(b, 4.5) : '');
@@ -454,7 +454,7 @@
       function () { return p('M-25 0Q0 8 25 0Q23 29 0 29T-25 0Z', w, ' stroke-width="5"') + p('M-20 3.5Q0 9 20 3.5L18 10Q0 15 -18 10Z', '#fff', SIN) + OV(3, 23, 10, 4.5, '#ff7f92', SIN); },
       function () { return lin('M-19 3Q8 15 23 -5M18 -10q8 1 9 9', 5); },
       function () { return OV(0, 9, 9, 12, w, ' stroke-width="5"') + OV(0, 16, 5, 3.5, '#ff7f92', SIN); },
-      function () { return p('M-26 -2Q0 7 26 -2Q28 19 0 21Q-28 19 -26 -2Z', '#fff', ' stroke-width="5"') + lin('M-24 9Q0 16 24 9M-12 3v15M0 5v15M12 3v15', 2.5); },
+      function () { return p('M-26 -2Q0 7 26 -2Q28 19 0 21Q-28 19 -26 -2Z', '#fff', ' stroke-width="5"'); },
       function () { return p('M2 7Q4 28 14 27Q24 25 20 4Z', '#ff7f92', ' stroke-width="4.5"') + lin('M-23 0Q0 15 25 0M12 9l2 8', 5); },
       function () { return p('M-8 5h16v11q-8 3 -16 0Z', '#fff', ' stroke-width="4"') + lin('M0 6v10', 2.5) + lin('M-22 0Q0 12 22 0', 5); },
       function () { return p('M-20 0Q0 6 20 0Q16 18 0 18T-20 0Z', w, ' stroke-width="5"') + OV(1, 14, 8, 3.5, '#ff7f92', SIN); }
@@ -587,7 +587,8 @@
   function tvMesa(t, w, h, c) { var a = r(w * .76); return p('M' + -w + ' 50L' + -a + ' ' + r(-h * .55) + 'L' + r(-a * .92) + ' ' + -h + 'H' + r(a * .9) + 'L' + a + ' ' + r(-h * .5) + 'L' + w + ' 50Z', c, SIN) + p('M' + r(a * .34) + ' ' + -h + 'H' + r(a * .9) + 'L' + a + ' ' + r(-h * .5) + 'L' + w + ' 50H' + r(w * .3) + 'L' + r(a * .5) + ' ' + r(-h * .4) + 'Z', osc(c, .22), SIN) + p('M' + r(-a * .92) + ' ' + -h + 'H' + r(a * .9) + 'l3 16H' + r(-a * .94) + 'Z', cla(c, .4), SIN) + lin('M' + r(-a * .9) + ' ' + r(-h * .74) + 'h' + r(a * .7) + 'M' + r(-a * .4) + ' ' + r(-h * .5) + 'h' + r(a * .8) + 'M' + r(-a) + ' ' + r(-h * .28) + 'h' + r(a * .6), 6, osc(c, .16)); }
   // Hojas grandes y oscuras en las esquinas, para dar profundidad
   function tvMarco(t, c, tipo) {
-    function lado(s) { var o = '', i, a, L, x; for (i = 0; i < 7; i++) { a = -1.45 + i * .17; L = entre(t, 150, 250); x = i * 7; o += tipo === 'roca' ? '' : 'M' + (x - 26) + ' 20Q' + r(x + Math.cos(a) * L * .5 - 24) + ' ' + r(Math.sin(a) * L * .7) + ' ' + r(x + Math.cos(a) * L) + ' ' + r(Math.sin(a) * L) + 'Q' + r(x + Math.cos(a) * L * .5 + 22) + ' ' + r(Math.sin(a) * L * .45) + ' ' + (x + 16) + ' 20Z'; } if (tipo === 'roca') o = 'M-60 30V-120L-10 -160L40 -110L66 -60L120 -40L170 30Z'; return '<g transform="translate(' + (s > 0 ? -10 : 1610) + ' 880) scale(' + s + ' 1)">' + vivo(t, tipo === 'roca' ? 'nada' : 'mece', p(o, c, SIN)) + '</g>'; }
+    var v = mezcla(c, '#6aa872', .6), roca = tipo === 'roca';
+    function lado(s) { return '<g transform="translate(' + (s > 0 ? -10 : 1610) + ' 880) scale(' + s + ' 1)">' + (roca ? vivo(t, 'nada', P(t, 'M-60 40V-90Q-30 -140 10 -122Q46 -112 62 -66Q112 -64 128 -26Q160 -14 176 40Z', mezcla(c, '#d9a08a', .4), ' stroke-width="3"')) : en(16, 34, 1.9, vivo(t, 'mece', planta(t, 'hojas', v)), 8) + en(118, 40, 1.3, vivo(t, 'mece', planta(t, uno(t, ['helecho', 'hojas']), mezcla(v, '#e8d27a', .25))), 14)) + '</g>'; }
     return lado(1) + lado(-1);
   }
   function viejo(t, s) { return celar(t, s); }
@@ -639,7 +640,7 @@
       return o + tvMarco(t, osc(c[5], .3), 'roca') + (t.anima ? vivo(t, 'cae', f + '<g transform="translate(0 -900)">' + f + '</g>') : f);
     },
     espacio: function (t, c) {
-      var i, x, o = tela(t, grad(t, [[0, osc(c[0], .4)], [.5, c[0]], [.8, c[2]]])), b = capa(t, 2, 625, 70, 480), d = capa(t, 3, 712, 44, 560), s = puestos(t, 3, 330, 1270, 0, 1), q = sitios(t, 3, 280, 1320), n = '', R = r(entre(t, 95, 130));
+      var i, x, o = tela(t, grad(t, [[0, mezcla(c[0], '#5a6fc4', .42)], [.5, mezcla(c[0], '#8a78cf', .4)], [.8, mezcla(c[2], '#f0a6b8', .45)]])), b = capa(t, 2, 625, 70, 480), d = capa(t, 3, 712, 44, 560), s = puestos(t, 3, 330, 1270, 0, 1), q = sitios(t, 3, 280, 1320), n = '', R = r(entre(t, 95, 130));
       for (i = 0; i < 5; i++) n += cumulo(t, i * 360 + entre(t, -80, 80), entre(t, 380, 560), entre(t, 180, 300), entre(t, 90, 170)); o += p(n, c[1], SIN + ' opacity=".55"') + estrellas(t, 80, 560) + chispas(t, 10);
       o += en(q[0], entre(t, 270, 320), 1, cosa(t, planeta, R), entre(t, -20, 12)) + en(q[1], entre(t, 220, 380), 1, cosa(t, planeta, r(R * .45)), entre(t, -20, 20)) + en(q[2], entre(t, 330, 390), 1.35, cosa(t, cohete), entre(t, 15, 50));
       function crater(x, y, a) { return OV(x, y, a, a * .3, osc(c[4], .34), SIN) + '<g transform="translate(0 ' + r(a * .08) + ')">' + OV(x, y, a * .86, a * .22, osc(c[4], .5), SIN) + '</g>' + lin('M' + r(x - a) + ' ' + r(y + a * .06) + 'a' + r(a) + ' ' + r(a * .32) + ' 0 0 0 ' + r(a * 2) + ' 0', 6, cla(c[4], .5)); }
@@ -684,7 +685,7 @@
       t.sol = 800; o = tela(t, grad(t, [[0, c[2]], [.45, c[0]], [.75, cla(c[1], .4)]])) + OV(800, 460, 640, 300, cla(c[1], .4), SIN + ' opacity=".5"'); if (noc) o += estrellas(t, 40, 420);
       for (i = 0; i < 9; i++) { x = i * 200 + entre(t, -60, 60); w = r(entre(t, 18, 34)); z += 'M' + r(x - w) + ' 640Q' + r(x - w * .5) + ' 400 ' + r(x - w * .7) + ' -20H' + r(x + w * .7) + 'Q' + r(x + w * .5) + ' 400 ' + r(x + w) + ' 640Z'; } o += p(z, mezcla(c[2], c[0], .45), SIN);
       z = ''; for (i = 0; i < 6; i++) { x = i * 310 + entre(t, -50, 80); w = r(entre(t, 34, 52)); z += 'M' + r(x - w * 1.5) + ' 660Q' + r(x - w * .6) + ' 560 ' + r(x - w * .7) + ' -20H' + r(x + w * .7) + 'Q' + r(x + w * .6) + ' 560 ' + r(x + w * 1.6) + ' 660Z'; } o += p(z, osc(c[2], .12), SIN);
-      z = ''; for (i = 0; i < 4; i++) { x = 200 + i * 380 + entre(t, -60, 60); z += 'M' + r(x) + ' -20h' + r(entre(t, 50, 110)) + 'l-210 720h-130Z'; } o += p(z, '#fffbe0', SIN + ' opacity=".2"');
+      z = ''; for (i = 0; i < 4; i++) { x = 200 + i * 380 + entre(t, -60, 60); z += 'M' + r(x) + ' -20h' + r(entre(t, 50, 110)) + 'l-210 720h-130Z'; } o += p(z, '#fffbe0', SIN + ' opacity="' + (noc ? .09 : .2) + '"');
       z = ''; for (i = 0; i < 7; i++) z += esponja(t, i * 270, entre(t, -10, 40), 200, 90, 9); o += p(z, osc(v, .3), SIN) + p(z, osc(v, .12), SIN + ' transform="translate(-10 -26)"');
       o += tvSuelo(t, a, c[3], 1) + crece(t, a, 1, 96, .42, [], 0, function (x, y, n) { return en(x, y, .5 + n * .5, tvMata(t, 70, uno(t, noc ? ['#3b9a78', '#2f8a80'] : ['#6cc85a', '#48b06a', '#f2b23e']))); });
       o += linea(osc(T, .6), 6, p('M' + r(q - 110) + ' 720Q' + r(q - 50) + ' 660 ' + r(q - 52) + ' 520T' + r(q - 60) + ' -20H' + r(q + 60) + 'Q' + r(q + 44) + ' 300 ' + r(q + 54) + ' 380Q' + r(q + 110) + ' 400 ' + r(q + 200) + ' 376l6 26q-80 40 -150 34Q' + r(q + 40) + ' 640 ' + r(q + 120) + ' 720Z', cel(t, T)) + lin('M' + r(q - 22) + ' 120q8 60 -4 120M' + r(q + 16) + ' 60q-6 80 6 150M' + r(q - 18) + ' 420q10 70 -8 140M' + r(q + 14) + ' 500q-4 50 10 90', 5) + OV(q - 2, 330, 24, 32, osc(T, .55)) + OV(q - 2, 334, 13, 20, osc(T, .8), SIN)) + en(q + 128, 388, 1.3, viejo(t, buho(t)));
@@ -718,12 +719,105 @@
   rostro = gancho('rostro', rostro); cel = gancho('cel', cel); grad = gancho('grad', grad); linea = gancho('linea', linea); peque = gancho('peque', peque); bicho = gancho('bicho', bicho); conPatas = gancho('conPatas', conPatas); viejo = gancho('viejo', viejo); cosa = gancho('cosa', cosa); sombraPiso = gancho('sombraPiso', sombraPiso);
   tela = gancho('tela', tela); tvCielo = gancho('tvCielo', tvCielo); tvNube = gancho('tvNube', tvNube); tvSuelo = gancho('tvSuelo', tvSuelo); tvAgua = gancho('tvAgua', tvAgua); tvMonte = gancho('tvMonte', tvMonte); tvMesa = gancho('tvMesa', tvMesa); tvMarco = gancho('tvMarco', tvMarco); tvArbol = gancho('tvArbol', tvArbol); tvPino = gancho('tvPino', tvPino); tvMata = gancho('tvMata', tvMata); tvCasa = gancho('tvCasa', tvCasa); tvEdificio = gancho('tvEdificio', tvEdificio); tvPalacio = gancho('tvPalacio', tvPalacio); tvCactus = gancho('tvCactus', tvCactus); tvPaleta = gancho('tvPaleta', tvPaleta);
 
+  /* ───── Pulso de mano y textura ─────
+     El ruido también mueve el trazo: cada punto del dibujo se corre un poco con un campo suave, así nada queda recto ni redondo perfecto. */
+  var SENO;
+  function pulso(s, A, f) {
+    var memo = {}, U = 6.283 * f, S = SENO, KX = 1024 / 6.28318;
+    if (!S) { S = SENO = new Float32Array(1024); for (var z = 0; z < 1024; z++) S[z] = Math.sin(z / KX); }
+    U *= KX;
+    var a1 = .031 * KX, a2 = .047 * KX, a3 = .083 * KX, a4 = .109 * KX, b1 = .035 * KX, b2 = .043 * KX, b3 = .091 * KX, b4 = .101 * KX;
+    function dx(x, y) { return A * (S[(x * a1 + y * a2 + U) & 1023] + .55 * S[(x * a3 - y * a4 + U * 2) & 1023]); }
+    function dy(x, y) { return A * (S[(y * b1 - x * b2 + U * 3) & 1023] + .55 * S[(y * b3 + x * b4 + U) & 1023]); }
+    function n(v) { var m = v < 0, q, u; q = (m ? -v : v) * 10 + .5 | 0; u = q % 10; q = (q / 10 | 0) + (u ? '.' + u : ''); return m && q !== '0' ? '-' + q : q; } // más rápido que pasar decimales a texto
+    function P2(x, y) { return n(x + dx(x, y)) + ' ' + n(y + dy(x, y)); }
+    function camino(d) {
+      if (memo[d]) return memo[d]; if (d.length < 14 || d.indexOf('M0 0h1600') === 0) return d;
+      var k = d.match(/[a-zA-Z]|-?(?:\d+\.?\d*|\.\d+)/g), i = 0, c, C, x = 0, y = 0, x0 = 0, y0 = 0, px = 0, py = 0, o = '', a, X, Y, prev = '';
+      function v() { return +k[i++]; }
+      function recta(X, Y) { // una recta larga se parte y cada tramo se curva un poco
+        var l = Math.sqrt((X - x) * (X - x) + (Y - y) * (Y - y)), m = l > 1500 ? 0 : l < 16 ? 0 : Math.min(9, Math.ceil(l / 80)), j, a0 = x, b0 = y, a1, b1, mx, my, wx, wy;
+        if (!m) { o += 'L' + P2(X, Y); return; }
+        for (j = 1; j <= m; j++) { a1 = x + (X - x) * j / m; b1 = y + (Y - y) * j / m; mx = (a0 + a1) / 2; my = (b0 + b1) / 2; wx = 2 * dx(mx, my) - (dx(a0, b0) + dx(a1, b1)) / 2; wy = 2 * dy(mx, my) - (dy(a0, b0) + dy(a1, b1)) / 2; o += 'Q' + n(mx + wx) + ' ' + n(my + wy) + ' ' + P2(a1, b1); a0 = a1; b0 = b1; }
+      }
+      while (i < k.length) {
+        if (/[a-zA-Z]/.test(k[i])) c = k[i++]; else if (c === 'M') c = 'L'; else if (c === 'm') c = 'l';
+        C = c.toUpperCase(); a = c !== C; X = a ? x : 0; Y = a ? y : 0;
+        if (C === 'Z') { if (Math.abs(x - x0) + Math.abs(y - y0) > 16) recta(x0, y0); o += 'Z'; x = x0; y = y0; }
+        else if (C === 'M') { x = x0 = X + v(); y = y0 = Y + v(); o += 'M' + P2(x, y); }
+        else if (C === 'L' || C === 'H' || C === 'V') { X = C === 'V' ? x : X + v(); Y = C === 'H' ? y : Y + v(); recta(X, Y); x = X; y = Y; }
+        else if (C === 'Q' || C === 'T') { if (C === 'Q') { px = X + v(); py = Y + v(); } else if (prev === 'Q' || prev === 'T') { px = 2 * x - px; py = 2 * y - py; } else { px = x; py = y; } x = X + v(); y = Y + v(); o += 'Q' + P2(px, py) + ' ' + P2(x, y); }
+        else if (C === 'C') { o += 'C' + P2(X + v(), Y + v()) + ' ' + P2(X + v(), Y + v()) + ' '; x = X + v(); y = Y + v(); o += P2(x, y); }
+        else if (C === 'A') { o += 'A' + v() + ' ' + v() + ' ' + v() + ' ' + v() + ' ' + v() + ' '; x = X + v(); y = Y + v(); o += P2(x, y); }
+        else return d;
+        prev = C;
+      }
+      return (memo[d] = o);
+    }
+    return s.replace(/<ellipse cx="([^"]*)" cy="([^"]*)" rx="([^"]*)" ry="([^"]*)"/g, function (m, x, y, a, b) {
+      x = +x; y = +y; a = +a; b = +b; if (a < 4 || a > 420) return m;
+      var q = a * .56, w = b * .56, e = A * .09 * (Math.sin(x * 1.7 + y * 2.3 + a) > 0 ? 1 : -1), g = Math.min(3, a * .05) * e * 4; // óvalo dibujado a pulso
+      return '<path d="' + 'M' + P2(x - a, y + g) + 'C' + P2(x - a, y - w) + ' ' + P2(x - q + g, y - b) + ' ' + P2(x + g, y - b) + 'C' + P2(x + q, y - b) + ' ' + P2(x + a, y - w - g) + ' ' + P2(x + a, y - g) + 'C' + P2(x + a, y + w) + ' ' + P2(x + q - g, y + b) + ' ' + P2(x - g, y + b) + 'C' + P2(x - q, y + b) + ' ' + P2(x - a, y + w + g) + ' ' + P2(x - a, y + g) + 'Z"';
+    }).replace(/ d="([^"]*)"/g, function (m, d) { return ' d="' + camino(d) + '"'; });
+  }
+  // Contorno del mismo tono que el relleno, en vez de una sola línea negra para todo
+  function entinta(t, s, tinta, k) {
+    var c = {}, i, q; for (i in t.defs) if (/^c#[0-9a-f]{6}$/i.test(i)) c['url(#' + t.defs[i][0] + ')'] = mezcla(osc(i.slice(1), .55), tinta, k);
+    return s.replace(/<path d="[^"]*" fill="(url\([^)]*\))"[^>]*\/>/g, function (m, u) { q = c[u]; return !q || m.indexOf(' stroke="') > 0 ? m : m.replace('/>', ' stroke="' + q + '"/>'); });
+  }
+  // Papel con grano: una imagen de 96 × 96 hecha con ruido, que se repite. Se arma una sola vez
+  var grano;
+  function papel() {
+    if (grano) return grano; var N = 96, x, y, i, v, h = herramientas(77).h, fila = [], b = [], l = [], A1 = 1, B1 = 0, z, T = '', R = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/', crc = [];
+    function val(x, y, p, s) { var n = N / p, a = piso(x / p), b = piso(y / p), u = x / p - a, w = y / p - b, H = function (i, j) { return h((i % n) + s * 97, (j % n) + s * 31); }; u = u * u * (3 - 2 * u); w = w * w * (3 - 2 * w); return (H(a, b) * (1 - u) + H(a + 1, b) * u) * (1 - w) + (H(a, b + 1) * (1 - u) + H(a + 1, b + 1) * u) * w; }
+    for (y = 0; y < N; y++) { b.push(0); for (x = 0; x < N; x++) { v = .62 * val(x, y, 3, 3) + .38 * h(x + 900, y); fila[x & 1] = Math.max(0, Math.min(15, Math.round(7.5 + (v - .5) * 19))); if (x & 1) b.push(fila[0] << 4 | fila[1]); } }
+    for (i = 0; i < 256; i++) { v = i; for (x = 0; x < 8; x++) v = v & 1 ? 0xEDB88320 ^ v >>> 1 : v >>> 1; crc[i] = v >>> 0; }
+    function n4(v) { return [v >>> 24 & 255, v >>> 16 & 255, v >>> 8 & 255, v & 255]; }
+    function trozo(k, d) { var a = k.split('').map(function (c) { return c.charCodeAt(0); }).concat(d), c = 0xFFFFFFFF, i; for (i = 0; i < a.length; i++) c = crc[(c ^ a[i]) & 255] ^ c >>> 8; return n4(d.length).concat(a, n4((c ^ 0xFFFFFFFF) >>> 0)); }
+    b.forEach(function (v) { A1 = (A1 + v) % 65521; B1 = (B1 + A1) % 65521; }); z = [120, 1, 1, b.length & 255, b.length >> 8, ~b.length & 255, ~b.length >> 8 & 255].concat(b, n4((B1 << 16 | A1) >>> 0));
+    v = []; for (i = 0; i < 16; i++) { v = v.concat(i < 8 ? [120, 84, 78] : [255, 248, 230]); fila[i] = piso(Math.pow(Math.abs(i - 7.5) / 7.5, 1.25) * (i < 8 ? 165 : 235)); }
+    l = [137, 80, 78, 71, 13, 10, 26, 10].concat(trozo('IHDR', n4(N).concat(n4(N), [4, 3, 0, 0, 0])), trozo('PLTE', v), trozo('tRNS', fila), trozo('IDAT', z), trozo('IEND', []));
+    for (i = 0; i < l.length; i += 3) { v = l[i] << 16 | (l[i + 1] || 0) << 8 | (l[i + 2] || 0); T += R[v >> 18] + R[v >> 12 & 63] + (i + 1 < l.length ? R[v >> 6 & 63] : '=') + (i + 2 < l.length ? R[v & 63] : '='); }
+    return (grano = 'data:image/png;base64,' + T);
+  }
+  // Dos capas con el mismo grano: una fina, como papel, y otra enorme, como pintura que se secó dispareja
+  function textura(id, a, b) {
+    return '<g data-papel=""><defs><image id="' + id + 'g" width="96" height="96" href="' + papel() + '"/><pattern id="' + id + 'p" width="96" height="96" patternUnits="userSpaceOnUse" patternTransform="rotate(8) scale(1.5)"><use href="#' + id + 'g"/></pattern><pattern id="' + id + 'm" width="96" height="96" patternUnits="userSpaceOnUse" patternTransform="rotate(24) scale(46 34)"><use href="#' + id + 'g"/></pattern></defs>'
+      + p('M0 0h1600v900H0Z', 'url(#' + id + 'm)', SIN + ' opacity="' + b + '"') + p('M0 0h1600v900H0Z', 'url(#' + id + 'p)', SIN + ' opacity="' + a + '"') + '</g>';
+  }
+
+  // Plantas de primer plano. Crecen desde (0, 0) hacia arriba
+  function planta(t, k, c, f) {
+    var i, s = '', h = entre(t, 80, 120), q = entre(t, -24, 24), d, x, y, n, v = osc(c, .3), a;
+    function tallo(w) { return lin('M0 6Q' + r(q * .2) + ' ' + r(-h * .5) + ' ' + r(q) + ' ' + r(-h), w || 6, v); }
+    if (k === 'pasto') { for (i = 0; i < 7; i++) { x = (i - 3) * 6; y = entre(t, 34, 88); n = (i - 3) * entre(t, 4, 11); d = 'M' + r(x - 5) + ' 6Q' + r(x + n * .3 - 3) + ' ' + r(-y * .55) + ' ' + r(x + n) + ' ' + r(-y) + 'Q' + r(x + n * .4 + 5) + ' ' + r(-y * .4) + ' ' + r(x + 6) + ' 6Z'; s += p(d, i % 2 ? c : mezcla(c, '#f3e08a', .22), SIN); } return s; }
+    if (k === 'hojas') { for (i = 0; i < 5; i++) { a = (i - 2) * 25 + entre(t, -8, 8); h = entre(t, 74, 122); s += '<g transform="rotate(' + r(a) + ')">' + P(t, 'M0 6Q-30 ' + r(-h * .42) + ' ' + r(q * .3) + ' ' + r(-h) + 'Q28 ' + r(-h * .5) + ' 0 6Z', i % 2 ? c : mezcla(c, '#d9c25a', .2), ' stroke-width="3"') + lin('M0 0Q-2 ' + r(-h * .4) + ' ' + r(q * .25) + ' ' + r(-h * .82), 2.6, v) + '</g>'; } return s; }
+    if (k === 'helecho') { d = ''; for (i = 1; i < 9; i++) { a = i / 9; x = q * a * a; y = -h * 1.15 * a; n = 34 * (1 - a) + 7; d += 'M' + r(x) + ' ' + r(y) + 'q' + r(-n * .5) + ' -14 ' + r(-n) + ' ' + r(-n * .2) + 'q' + r(n * .5) + ' 10 ' + r(n) + ' ' + r(n * .2) + 'M' + r(x) + ' ' + r(y) + 'q' + r(n * .5) + ' -14 ' + r(n) + ' ' + r(-n * .2) + 'q' + r(-n * .5) + ' 10 ' + r(-n) + ' ' + r(n * .2); } return lin('M0 6Q' + r(q * .1) + ' ' + r(-h * .6) + ' ' + r(q) + ' ' + r(-h * 1.15), 5, v) + p(d, c, SIN); }
+    if (k === 'alga') { for (i = 0; i < 3; i++) { x = (i - 1) * 17; y = entre(t, 90, 150); n = i % 2 ? 15 : -15; s += P(t, 'M' + (x - 9) + ' 6Q' + (x + n - 7) + ' ' + r(-y * .3) + ' ' + (x - 6) + ' ' + r(-y * .55) + 'T' + (x + n * .4) + ' ' + r(-y) + 'Q' + (x + 12 - n * .4) + ' ' + r(-y * .7) + ' ' + (x + 8) + ' ' + r(-y * .5) + 'T' + (x + 9) + ' 6Z', i === 1 ? c : mezcla(c, '#d9c25a', .25), ' stroke-width="3"'); } return s; }
+    if (k === 'bayas') { s = tallo(5); for (i = 0; i < 6; i++) { a = .3 + i * .13; x = q * a; y = -h * a; n = i % 2 ? 1 : -1; s += lin('M' + r(x) + ' ' + r(y) + 'q' + 12 * n + ' -4 ' + 20 * n + ' -14', 3.4, v) + OV(x + 22 * n, y - 17, 7.5, 8, f, ' stroke-width="2.6"'); } return s; }
+    // flor
+    s = tallo() + P(t, 'M' + r(q * .2) + ' ' + r(-h * .34) + 'q30 -26 42 -8q-12 20 -42 8ZM' + r(q * .1) + ' ' + r(-h * .2) + 'q-30 -24 -42 -5q14 18 42 5Z', c, ' stroke-width="3"'); d = ''; n = uno(t, [5, 6, 7]); x = entre(t, 0, 6);
+    for (i = 0; i < n; i++) { a = i / n * 6.283 + x; y = entre(t, 22, 29); d += 'M0 0Q' + r(Math.cos(a - .55) * y) + ' ' + r(Math.sin(a - .55) * y) + ' ' + r(Math.cos(a) * y * 1.12) + ' ' + r(Math.sin(a) * y * 1.12) + 'Q' + r(Math.cos(a + .6) * y) + ' ' + r(Math.sin(a + .6) * y) + ' 0 0Z'; }
+    return s + '<g transform="translate(' + r(q) + ' ' + r(-h) + ')">' + P(t, d, f, ' stroke-width="3"') + OV(0, 0, 8.5, 8, '#f3c65a', ' stroke-width="2.6"') + '</g>';
+  }
+  var MATAS = { campo: ['flor', 'pasto', 'hojas', 'flor'], desierto: ['pasto', 'bayas', 'hojas'], mar: ['pasto', 'pasto', 'bayas'], nieve: ['bayas', 'helecho', 'bayas'], espacio: ['alga', 'flor', 'bayas'], submarino: ['alga', 'alga', 'hojas'], dinosaurios: ['helecho', 'hojas', 'helecho'], dulces: ['flor', 'bayas', 'flor'], castillo: ['flor', 'hojas', 'pasto', 'flor'], bosque: ['helecho', 'hojas', 'pasto', 'flor'], ciudad: ['flor', 'pasto', 'hojas'] };
+  // Loma de adelante con sus plantas. y: altura; piso(x) dice dónde pisa un personaje; mata() va encima de todo
+  function frente(t, f, c, noc, y0) {
+    var y = capa(t, 6, y0 || 800, 34, 620), V = noc ? ['#4f8f7c', '#3f7f86', '#6f8f6a'] : f === 'desierto' ? ['#9aa05a', '#b58f4e', '#7f9a62'] : f === 'mar' ? ['#a9a860', '#7fa070', '#c2aa62'] : f === 'nieve' ? ['#6f9a8c', '#86a99c', '#5f8a86'] : f === 'dulces' ? ['#8cc0a0', '#b7a0d8', '#7fb4c0'] : f === 'espacio' ? ['#6fa8a0', '#9a80c0', '#c07f9a'] : ['#6fa35a', '#8fb35a', '#4f8f62'],
+      F = noc ? ['#e8b7c0', '#f0d9a0', '#b9b0e0'] : ['#f0866a', '#f5b85a', '#e88aa4', '#fff1dc', '#b59ad8'], s = MATAS[f], b = f === 'mar' ? mezcla('#f0d6a0', c[5], noc ? .55 : .12) : f === 'ciudad' ? mezcla(V[0], c[5], .3) : c[5];
+    function pon(x, h, z, k) { return en(x, y(x) + h, z, vivo(t, 'mece', planta(t, k || uno(t, s), uno(t, V), uno(t, F))), entre(t, -7, 7), t.azar() < .5); }
+    return {
+      y: y, suelo: function () { var o = '', i; for (i = 0; i < 9; i++) o += pon(i * 200 + entre(t, -70, 70), 10, entre(t, .6, .95)); return o + tvSuelo(t, y, b, 3, { pasto: f === 'mar' || f === 'nieve' || f === 'dulces' || f === 'espacio' ? 0 : 12 }); },
+      mata: function () { var o = '', i, l = [40, 150, 270, 390, 1210, 1330, 1450, 1560]; for (i = 0; i < 8; i++) o += pon(l[i] + entre(t, -26, 26), entre(t, 90, 130), entre(t, 1.25, 1.9) + (i === 0 || i === 7 ? .8 : 0)); for (i = 0; i < 7; i++) o += pon(470 + i * 110 + entre(t, -30, 30), entre(t, 106, 130), entre(t, .7, 1), i % 3 === 1 ? 'pasto' : 0); return o; }
+    };
+  }
+
   // Un estilo puede armar su propia composición con escena(t, c, noc, q): q.fondo() da el paisaje sin protagonistas ni marco,
   // y q.con({…}) agrega la ropa que pide el lugar (casco en el espacio, gorro en la nieve)
   var TRAJE = { desierto: { gorro: 'sombrero' }, nieve: { gorro: 'nieve', abrigo: true }, espacio: { casco: true, abrigo: true }, submarino: { casco: true, abrigo: true } }, marcoBase = tvMarco;
   tvMarco = function (t, c, k) { return t.fondo ? '' : marcoBase(t, c, k); };
   function escenario(t, f, c, noc) {
-    return { figura: f, fondo: function () { t.fondo = 1; var s = TELE[f](t, c, noc); t.fondo = 0; return s; }, con: function (o, solo) { var k, q = TRAJE[f] || {}; o = o || {}; for (k in q) if (!solo || k === 'gorro') o[k] = q[k]; return o; } };
+    return { figura: f, frente: function (y) { return frente(t, f, c, noc, y); }, fondo: function () { t.fondo = 1; var s = TELE[f](t, c, noc); t.fondo = 0; return s; }, con: function (o, solo) { var k, q = TRAJE[f] || {}; o = o || {}; for (k in q) if (!solo || k === 'gorro') o[k] = q[k]; return o; } };
   }
 
   function loudcover(o) {
@@ -735,10 +829,12 @@
     t.anima = an; t.n = 0; t.est = e; t.defs = {}; t.nd = 0; t.pre = 'lc' + s + f.slice(0, 3) + q + (e === 'tele' ? 't' : e) + '-';
     K = e === 'tele' ? {} : EXTRAS[e] || null;
     if (K) {
+      if (q === 2) c = c.map(function (v) { return mezcla(v, f === 'bosque' ? '#74c4b4' : '#8f93d6', f === 'bosque' ? .5 : .24); }); // noche clara, no tenebrosa
       x = K.escena ? K.escena(t, c, q === 2, escenario(t, f, c, q === 2)) : TELE[f](t, c, q === 2); if (K.final) x = K.final(t, x, c, q === 2);
+      if (K.trazo !== 0) x = entinta(t, x, K.tinta && K.tinta !== 'none' ? K.tinta : LAPIZ, K.trazo || .3); x = pulso(x, K.pulso || 1.5, t.h(5, 9)) + textura(t.pre, K.grano || .24, K.mancha || .1);
       x = '<defs>' + Object.keys(t.defs).map(function (k) { return t.defs[k][1]; }).join('') + '</defs><g stroke="' + (K.tinta || LAPIZ) + '" stroke-width="' + (K.grosor || 6) + '" stroke-linejoin="round" stroke-linecap="round">' + x + '</g>'; K = null;
     }
-    else x = toon ? estilar(t, e, ESCENAS[f](t, c, q === 2), c, 'lc' + s + f.slice(0, 3) + q + e.charAt(0) + (e === 'plano' ? 'l' : '') + '-') : '<path fill="' + c[0] + '" d="M0 0h1600v900H0Z"/>' + (an ? animarTrama(t, f, FIGURAS[f](t, c)) : FIGURAS[f](t, c));
+    else x = toon ? pulso(estilar(t, e, ESCENAS[f](t, c, q === 2), c, 'lc' + s + f.slice(0, 3) + q + e.charAt(0) + (e === 'plano' ? 'l' : '') + '-'), 1.5, t.h(5, 9)) + textura(t.pre, .24, .1) : '<path fill="' + c[0] + '" d="M0 0h1600v900H0Z"/>' + (an ? animarTrama(t, f, FIGURAS[f](t, c)) : FIGURAS[f](t, c));
     loudcover.ultima = { figura: f, semilla: s, paleta: q, estilo: e, animar: an };
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true" style="display:block;background:' + c[0] + '">' + (an ? CSS : '') + x + '</svg>';
   }
@@ -746,7 +842,7 @@
   loudcover.paletas = PALETAS; loudcover.ambientes = AMBIENTES; loudcover.estilos = ESTILOS; loudcover.tonos = TONOS;
   loudcover.extras = OTROS; loudcover.agrega = function (n, k) { EXTRAS[n] = k; if (ESTILOS.indexOf(n) < 0) ESTILOS.push(n); if (loudcover.listo) loudcover.listo(n); };
   // Lo que usan los estilos de estilos/
-  loudcover.util = { W: W, H: H, SIN: SIN, LAPIZ: LAPIZ, VIVOS: VIVOS, PIELES: PIELES, PELOS: PELOS, r: r, r1: r1, piso: piso, p: p, lin: lin, ov: ov, OV: OV, P: P, en: en, uno: uno, entre: entre, sitios: sitios, curva: curva, esponja: esponja, estrellita: estrellita, cumulo: cumulo, estrellas: estrellas, chispas: chispas, lunares: lunares, vivo: vivo, rgb: rgb, mezcla: mezcla, luz: luz, osc: osc, cla: cla, goma: goma, cel: cel, grad: grad, celar: celar, gorro: gorro, sombraPiso: sombraPiso, bicho: bicho };
+  loudcover.util = { W: W, H: H, SIN: SIN, LAPIZ: LAPIZ, VIVOS: VIVOS, PIELES: PIELES, PELOS: PELOS, r: r, r1: r1, piso: piso, p: p, lin: lin, ov: ov, OV: OV, P: P, en: en, uno: uno, entre: entre, sitios: sitios, curva: curva, esponja: esponja, estrellita: estrellita, cumulo: cumulo, estrellas: estrellas, chispas: chispas, lunares: lunares, vivo: vivo, rgb: rgb, mezcla: mezcla, luz: luz, osc: osc, cla: cla, goma: goma, cel: cel, grad: grad, celar: celar, gorro: gorro, sombraPiso: sombraPiso, bicho: bicho, planta: planta };
   // Pausa el movimiento cuando la portada no se ve. Si el equipo es muy lento (menos de unos 16 cuadros por segundo), la deja quieta para no trabar la página
   var ojo;
   function mide(e) {
@@ -757,7 +853,14 @@
       e.lcMide = false; if ((t - t0) / 40 > 60) e.classList.add('calmo-lc');
     });
   }
+  // Con movimiento, el papel va en una capa propia: así el navegador no lo vuelve a pintar en cada cuadro
+  function separa(e) {
+    var g = e.querySelector('svg > g > [data-papel], svg > [data-papel]'), s = g && g.ownerSVGElement, d = s && s.parentNode, n; if (!s || !e.querySelector('[class^=lc-]')) return;
+    n = s.cloneNode(false); n.removeAttribute('style'); n.appendChild(g); n.style.cssText = 'display:block;position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;will-change:transform';
+    if (raiz.getComputedStyle(d).position === 'static') d.style.position = 'relative'; d.insertBefore(n, s.nextSibling);
+  }
   loudcover.vigila = function (e) {
+    separa(e);
     if (!raiz.IntersectionObserver) return;
     ojo = ojo || new IntersectionObserver(function (l) { l.forEach(function (q) { q.target.classList.toggle('quieto-lc', !q.isIntersecting); if (q.isIntersecting) mide(q.target); }); });
     e.classList.remove('calmo-lc'); ojo.unobserve(e); ojo.observe(e); // dibujo nuevo, medida nueva

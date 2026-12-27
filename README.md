@@ -23,8 +23,9 @@ Random SVG cover images, drawn in the browser. No dependencies, no image files.
 
 Loudcover dibuja una imagen de portada distinta cada vez que se abre tu página. Usa ruido y azar para decidir las formas, los colores y los personajes, y entrega un SVG que llena el espacio que le des.
 
-- **Rápido:** calcular una portada toma normalmente menos de 1 ms.
-- **Liviano:** un solo archivo de unos 115 KB (38 KB comprimido con gzip). Los estilos extra van aparte y suman 8 a 12 KB cada uno.
+- **Rápido:** calcular una portada toma normalmente entre 1 y 8 ms, según el estilo.
+- **Hecho a mano:** el mismo ruido mueve un poco cada trazo y arma el grano del papel, así nada queda recto ni liso.
+- **Liviano:** un solo archivo de unos 130 KB (42 KB comprimido con gzip). Los estilos extra van aparte y suman 8 a 12 KB cada uno.
 - **Repetible:** la misma semilla, con la misma figura, paleta y estilo, siempre da el mismo dibujo.
 
 El nombre juega con *cloud cover* (cielo nublado), *loud* (ruidoso) y *cover* (portada).
@@ -77,12 +78,12 @@ Todas son opcionales. Lo que no fijes sale al azar, menos el estilo, que es `tel
 
 | Valor | Cómo se ve | Archivo |
 |---|---|---|
-| `noventa` | Dibujos animados de los 90 y 2000: cámara chueca, personajes angulosos pegados al lente, tinta gruesa y dispareja y fondos con pincelada | `estilos/noventa.js` |
-| `retro` | Página de cómic antiguo: viñetas con primeros planos, golpes de sonido (¡PUM!, ¡ZAS!), pincel negro, puntos de imprenta y pocos colores | `estilos/retro.js` |
-| `chibi` | Hoja de stickers: cabezas grandes y cuerpos chiquitos, ojos brillantes, colores pastel y borde blanco | `estilos/chibi.js` |
-| `vinilo` | Juguetes de colección sobre pedestales, en un estudio de fotos: sin líneas, con volumen y brillos | `estilos/vinilo.js` |
-| `gotico` | Muñecos de cuadro a cuadro: ojos enormes, costuras, luna gigante, faroles y contraluz ámbar y verde azulado | `estilos/gotico.js` |
-| `editorial` | Retrato de revista: cabezas enormes, narices exageradas y animales de traje, en tinta y acuarela sobre papel | `estilos/editorial.js` |
+| `noventa` | Dibujos animados de los 90 y 2000: cámara apenas chueca, personajes angulosos, tinta gruesa y dispareja y fondos con pincelada | `estilos/noventa.js` |
+| `retro` | Página de cómic antiguo sin texto: tres viñetas, línea de pincel, puntos de imprenta y pocos colores sobre papel crema | `estilos/retro.js` |
+| `chibi` | Stickers sobre un paisaje: cabezas grandes y cuerpos chiquitos, ojos brillantes, colores pastel y borde blanco | `estilos/chibi.js` |
+| `vinilo` | Muñecos de vinilo y plastilina al aire libre: formas redondas, volumen suave y marcas de dedos | `estilos/vinilo.js` |
+| `gotico` | Cuento de otoño con muñecos de cuadro a cuadro: ojos grandes, costuras, faroles y hojas que caen | `estilos/gotico.js` |
+| `editorial` | Lámina de libro: cabezas grandes, narices exageradas y animales de traje, en tinta y acuarela sobre papel | `estilos/editorial.js` |
 
 ```html
 <div data-loudcover data-estilo="chibi" data-animar style="height:60vh"></div>
@@ -180,8 +181,9 @@ Loudcover se hizo con ayuda de [Claude](https://claude.com/claude-code), la IA d
 
 Loudcover draws a different cover image every time your page opens. It uses noise and randomness to choose the shapes, colors and characters, and produces an SVG that fills the space you give it.
 
-- **Fast:** computing a cover usually takes less than 1 ms.
-- **Small:** a single file of about 115 KB (38 KB gzipped). Extra styles are separate files that add 8 to 12 KB each.
+- **Fast:** computing a cover usually takes 1 to 8 ms, depending on the style.
+- **Hand-drawn feel:** the same noise nudges every stroke and builds the paper grain, so nothing looks perfectly straight or flat.
+- **Small:** a single file of about 130 KB (42 KB gzipped). Extra styles are separate files that add 8 to 12 KB each.
 - **Repeatable:** the same seed, with the same figure, palette and style, always gives the same drawing.
 
 The name plays on *cloud cover*, *loud* (as in noise) and *cover* image.
@@ -234,12 +236,12 @@ All of them are optional. Anything you leave out is picked at random, except the
 
 | Value | What it looks like | File |
 |---|---|---|
-| `noventa` | 90s and 2000s TV cartoons: tilted camera, angular characters right up against the lens, thick uneven ink and brushed backgrounds | `estilos/noventa.js` |
-| `retro` | Vintage comic page: panels with close-ups, sound effects in Spanish (¡PUM!, ¡ZAS!), black brush lines, halftone dots and few colors | `estilos/retro.js` |
-| `chibi` | Sticker sheet: big heads and tiny bodies, sparkling eyes, pastel colors and white borders | `estilos/chibi.js` |
-| `vinilo` | Collectible toys on pedestals in a photo studio: no lines, with volume and highlights | `estilos/vinilo.js` |
-| `gotico` | Stop-motion puppets: huge eyes, stitches, a giant moon, lanterns and amber and teal rim light | `estilos/gotico.js` |
-| `editorial` | Magazine portrait: huge heads, exaggerated noses and animals in suits, in ink and watercolor on paper | `estilos/editorial.js` |
+| `noventa` | 90s and 2000s TV cartoons: slightly tilted camera, angular characters, thick uneven ink and brushed backgrounds | `estilos/noventa.js` |
+| `retro` | Vintage comic page with no text: three panels, brush lines, halftone dots and few colors on cream paper | `estilos/retro.js` |
+| `chibi` | Stickers over a landscape: big heads and tiny bodies, sparkling eyes, pastel colors and white borders | `estilos/chibi.js` |
+| `vinilo` | Vinyl and clay toys outdoors: round shapes, soft volume and finger marks | `estilos/vinilo.js` |
+| `gotico` | Autumn tale with stop-motion puppets: big eyes, stitches, lanterns and falling leaves | `estilos/gotico.js` |
+| `editorial` | Book plate: big heads, exaggerated noses and animals in suits, in ink and watercolor on paper | `estilos/editorial.js` |
 
 ```html
 <div data-loudcover data-estilo="chibi" data-animar style="height:60vh"></div>

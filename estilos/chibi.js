@@ -28,7 +28,7 @@
   function cara(t, sep, a, b, mira, o) {
     var k = piso(t.azar() * 6), c = o.iris || uno(t, IRIS), T = k === 1 ? ['feliz', 'feliz'] : k === 2 ? ['ojo', 'feliz'] : k === 3 ? ['brillo', 'brillo'] : ['ojo', 'ojo'], m = piso(t.azar() * 5), y = b + 5, w = '#c4506a', s;
     s = OV(-sep - a * .7, b + 3, 9.5, 5.5, '#ff8fa3', SIN + ' opacity=".6"') + OV(sep + a * .7, b + 3, 9.5, 5.5, '#ff8fa3', SIN + ' opacity=".6"') + lin('M' + r(-sep - a * .7 - 4) + ' ' + (b + 5) + 'l3 -5m3 5l3 -5M' + r(sep + a * .7 - 4) + ' ' + (b + 5) + 'l3 -5m3 5l3 -5', 2, '#e8647f');
-    s += vivo(t, 'ojo', ojo(t, -sep, 0, a, b, c, T[0], -1, mira) + ojo(t, sep, 0, a, b, c, T[1], 1, mira)) + (o.ceja ? lin('M' + (-sep - 9) + ' ' + r(-b - (k === 5 ? 15 : 11)) + 'q9 ' + (k === 4 ? 1 : -7) + ' 18 ' + (k === 4 ? 6 : 0) + 'M' + (sep - 9) + ' ' + r(-b - (k === 5 ? 15 : k === 4 ? 5 : 11)) + 'q9 ' + (k === 4 ? -6 : -7) + ' 18 ' + (k === 4 ? -6 : 0), 4, o.ceja) : '');
+    s += vivo(t, 'ojo', ojo(t, -sep, 0, a, b, c, T[0], -1, mira) + ojo(t, sep, 0, a, b, c, T[1], 1, mira)) + (o.ceja && k > 9 ? lin('M' + (-sep - 9) + ' ' + r(-b - (k === 5 ? 15 : 11)) + 'q9 ' + (k === 4 ? 1 : -7) + ' 18 ' + (k === 4 ? 6 : 0) + 'M' + (sep - 9) + ' ' + r(-b - (k === 5 ? 15 : k === 4 ? 5 : 11)) + 'q9 ' + (k === 4 ? -6 : -7) + ' 18 ' + (k === 4 ? -6 : 0), 4, o.ceja) : '');
     return s + [
       function () { return lin('M-9 ' + (y - 2) + 'q4.5 7 9 0q4.5 7 9 0', 4); }, function () { return p('M-10 ' + (y - 3) + 'Q0 ' + (y - 1) + ' 10 ' + (y - 3) + 'Q9 ' + (y + 12) + ' 0 ' + (y + 12) + 'T-10 ' + (y - 3) + 'Z', w, ' stroke-width="3.5"') + OV(0, y + 8, 5, 2.6, '#ff9fb0', SIN); },
       function () { return OV(0, y + 2, 4.5, 5.5, w, ' stroke-width="3.5"'); }, function () { return lin('M-7 ' + (y - 1) + 'q7 8 14 0', 4); }, function () { return p('M-9 ' + (y - 2) + 'Q0 ' + (y + 3) + ' 9 ' + (y - 2) + 'Q7 ' + (y + 8) + ' 0 ' + (y + 8) + 'T-9 ' + (y - 2) + 'Z', w, ' stroke-width="3.5"') + p('M3 ' + (y + .5) + 'l4 -1l-1 5Z', '#fffffe', SIN); }
@@ -113,14 +113,15 @@
     ][k](); return sticker(s);
   }
   function escena(t, c, noc, q) {
-    var b = noc ? '#8f93d8' : uno(t, ['#ffd3e0', '#cdeafc', '#d5f3e3', '#fff0c4', '#e4d8fb']), e = t.azar() < .5 ? 1 : -1, X = function (v) { return 800 + e * v; }, k = piso(t.azar() * 2), i, l = [], n, o, R = 372;
-    o = p('M0 0h1600v900H0Z', b, SIN) + p('M0 0h1600v900H0Z', def(t, 'papel', function (n) { var w = cla(b, .45), g = ' stroke="none" fill="' + w + '"'; return '<pattern id="' + n + '" width="120" height="120" patternUnits="userSpaceOnUse">' + (k ? '<path d="M0 0h60v120h-60ZM0 0h120v60h-120Z"' + g + ' opacity=".55"/>' : '<circle cx="30" cy="30" r="15"' + g + '/><circle cx="90" cy="90" r="15"' + g + '/>') + '</pattern>'; }), SIN);
-    o += OV(812, 446, R + 26, R + 26, '#b06a9a', SIN + ' opacity=".28"') + OV(800, 430, R + 24, R + 24, '#FFFFFF', SIN) + '<g clip-path="' + def(t, 'ventana', function (n) { return '<clipPath id="' + n + '"><circle cx="800" cy="430" r="' + R + '"/></clipPath>'; }) + '"><g transform="translate(-32 -78) scale(1.04)">' + q.fondo() + '</g></g>' + OV(800, 430, R, R, 'none', ' stroke-width="7"');
-    // Pegatinas alrededor, sin repetir
+    var e = t.azar() < .5 ? 1 : -1, X = function (v) { return 800 + e * v; }, k = piso(t.azar() * 3), i, l = [], F1 = q.frente(790), Y = F1.y, o = '<g transform="translate(-60 -70) scale(1.08)">' + q.fondo() + '</g>' + F1.suelo();
     for (i = 0; i < 8; i++) l.splice(piso(t.azar() * (l.length + 1)), 0, i);
-    [[120, 150, 1.25], [330, 300, 1.05], [450, 92, .9], [1160, 100, .95], [1290, 290, 1.1], [1480, 140, 1.3], [70, 470, .9], [1540, 460, .95]].forEach(function (a, i) { o += u.en(a[0] + entre(t, -16, 16), a[1] + entre(t, -16, 16), a[2] * 1.12, vivo(t, i % 2 ? 'mece' : 'flota', pegatina(t, l[i], uno(t, ROPA))), entre(t, -18, 18)); });
-    o += u.en(X(-590), 850, 2.05, bicho(t, { pose: 'parado', brazo: 'arriba', mira: 1 }), e * -7, e < 0) + u.en(X(590), 850, 2, peque(t, { pose: 'salta', brazo: 'arriba', mira: 1 }), e * 8, e > 0);
-    return o + u.en(X(205), 872, 2.35, bicho(t, { pose: 'parado', brazo: uno(t, ['arriba', 'abre']), mira: 1 }), e * 5, e > 0) + u.en(X(-150), 880, 3.05, peque(t, q.con({ pose: uno(t, ['parado', 'salta']), brazo: uno(t, ['arriba', 'abre']), mira: .7 })), e * -4, e < 0);
+    // Unas pocas pegatinas en el cielo, sin tapar el paisaje
+    [[190, 190, .8], [420, 110, .62], [1200, 120, .66], [1410, 210, .82]].forEach(function (a, i) { o += u.en(a[0] + entre(t, -40, 40), a[1] + entre(t, -20, 20), a[2], vivo(t, i % 2 ? 'mece' : 'flota', pegatina(t, l[i], uno(t, ROPA))), entre(t, -14, 14)); });
+    function A(x, h, s, f, o2, giro) { return u.en(X(x), Y(X(x)) + h, s, f(t, o2), giro ? e * giro : 0, x < 0 ? e < 0 : e > 0); }
+    if (k === 0) o += A(-150, 56, 2.25, peque, q.con({ pose: 'parado', brazo: 'abre', mira: 1 }), -2) + A(200, 60, 1.7, bicho, { pose: 'parado', brazo: 'arriba', mira: 1 }, 3) + A(500, 40, 1.35, bicho, { pose: 'parado', brazo: 'abre', mira: 1 });
+    else if (k === 1) o += A(-440, 40, 1.4, bicho, { pose: 'parado', brazo: 'arriba', mira: 1 }) + A(-140, 54, 1.95, peque, q.con({ pose: 'parado', brazo: 'arriba', mira: 1 }), -2) + A(200, 56, 1.95, peque, q.con({ pose: 'salta', brazo: 'abre', mira: 1 }), 3);
+    else o += A(-210, 50, 1.6, bicho, { pose: 'parado', brazo: 'abre', mira: 1 }, -3) + A(110, 58, 2.2, peque, q.con({ pose: 'salta', brazo: 'arriba', mira: 1 }), 3) + A(-520, 36, 1.4, peque, q.con({ pose: 'corre', brazo: 'arriba', mira: 1 }));
+    return o + F1.mata();
   }
 
   L.agrega('chibi', {
