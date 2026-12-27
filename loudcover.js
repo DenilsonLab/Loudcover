@@ -600,7 +600,7 @@
   }
   function atrasDe(t, c, s) { return linea(osc(c, .62), 5, celar(t, s)); }
   // Reparte de a uno los protagonistas: sitio, tamaño y hacia dónde miran (al centro)
-  function actua(t, y, x, s, f, o) { var m = x < 800 ? 1 : -1; o = o || {}; o.mira = t.azar() < .75 ? 1 : entre(t, -.6, .6); return en(x, y(x) + 20, s, f(t, o), 0, m < 0); }
+  function actua(t, y, x, s, f, o) { if (t.fondo) return ''; var m = x < 800 ? 1 : -1; o = o || {}; o.mira = t.azar() < .75 ? 1 : entre(t, -.6, .6); return en(x, y(x) + 20, s, f(t, o), 0, m < 0); }
 
   var TELE = {
     campo: function (t, c, noc) {
@@ -626,7 +626,7 @@
       sitios(t, 6, 260, 1340).forEach(function (x) { if (Math.abs(x - t.sol) > 170) g += 'M' + r(x) + ' ' + r(entre(t, 330, 440)) + 'q12 -16 22 0q10 -16 24 -2'; });
       o += lin(g, 6, noc ? '#dfe4ff' : osc(c[0], .6)) + vivo(t, 'vaiven', tvAgua(t, a, c[3])) + en(s[0], a(s[0]) + 26, 1.25, atrasDe(t, '#e0a35c', isla(t)));
       o += vivo(t, 'vaiven', tvAgua(t, b, c[4])) + en(s[1], b(s[1]) + 18, 1.25, cosa(t, velero), entre(t, -6, 6), t.azar() < .5) + vivo(t, 'vaiven', tvAgua(t, d, mezcla(c[4], c[5], .5))) + en(s[2], d(s[2]) + 40, 1.45, viejo(t, ballena(t)), 0, s[2] > 800);
-      o += en(s[3], d(s[3]) + 26, 1.22, vivo(t, 'mece', P(t, 'M-104 -4Q-60 20 0 20Q80 20 118 -20Q60 -6 0 -8T-104 -4Z', k) + lin('M-70 6Q0 16 78 0', 5, '#fff6e4') + '<g transform="translate(0 -4)">' + (t.azar() < .5 ? peque : bicho)(t, { mira: .6, pose: 'parado', brazo: 'abre' }) + '</g>'), 0, s[3] > 800);
+      o += en(s[3], d(s[3]) + 26, 1.22, vivo(t, 'mece', P(t, 'M-104 -4Q-60 20 0 20Q80 20 118 -20Q60 -6 0 -8T-104 -4Z', k) + lin('M-70 6Q0 16 78 0', 5, '#fff6e4') + '<g transform="translate(0 -4)">' + (t.fondo ? '' : (t.azar() < .5 ? peque : bicho)(t, { mira: .6, pose: 'parado', brazo: 'abre' })) + '</g>'), 0, s[3] > 800);
       return o + vivo(t, 'vaiven', tvAgua(t, e, c[5])) + en(sitios(t, 3, 360, 1240).sort(function (a, b) { return Math.abs(b - s[3]) - Math.abs(a - s[3]); })[0], 722, 1.15, viejo(t, pez(t)), entre(t, 18, 40));
     },
     nieve: function (t, c, noc) {
@@ -718,6 +718,14 @@
   rostro = gancho('rostro', rostro); cel = gancho('cel', cel); grad = gancho('grad', grad); linea = gancho('linea', linea); peque = gancho('peque', peque); bicho = gancho('bicho', bicho); conPatas = gancho('conPatas', conPatas); viejo = gancho('viejo', viejo); cosa = gancho('cosa', cosa); sombraPiso = gancho('sombraPiso', sombraPiso);
   tela = gancho('tela', tela); tvCielo = gancho('tvCielo', tvCielo); tvNube = gancho('tvNube', tvNube); tvSuelo = gancho('tvSuelo', tvSuelo); tvAgua = gancho('tvAgua', tvAgua); tvMonte = gancho('tvMonte', tvMonte); tvMesa = gancho('tvMesa', tvMesa); tvMarco = gancho('tvMarco', tvMarco); tvArbol = gancho('tvArbol', tvArbol); tvPino = gancho('tvPino', tvPino); tvMata = gancho('tvMata', tvMata); tvCasa = gancho('tvCasa', tvCasa); tvEdificio = gancho('tvEdificio', tvEdificio); tvPalacio = gancho('tvPalacio', tvPalacio); tvCactus = gancho('tvCactus', tvCactus); tvPaleta = gancho('tvPaleta', tvPaleta);
 
+  // Un estilo puede armar su propia composición con escena(t, c, noc, q): q.fondo() da el paisaje sin protagonistas ni marco,
+  // y q.con({…}) agrega la ropa que pide el lugar (casco en el espacio, gorro en la nieve)
+  var TRAJE = { desierto: { gorro: 'sombrero' }, nieve: { gorro: 'nieve', abrigo: true }, espacio: { casco: true, abrigo: true }, submarino: { casco: true, abrigo: true } }, marcoBase = tvMarco;
+  tvMarco = function (t, c, k) { return t.fondo ? '' : marcoBase(t, c, k); };
+  function escenario(t, f, c, noc) {
+    return { figura: f, fondo: function () { t.fondo = 1; var s = TELE[f](t, c, noc); t.fondo = 0; return s; }, con: function (o, solo) { var k, q = TRAJE[f] || {}; o = o || {}; for (k in q) if (!solo || k === 'gorro') o[k] = q[k]; return o; } };
+  }
+
   function loudcover(o) {
     o = o || {};
     var s = o.semilla ? +o.semilla : 1 + piso(Math.random() * 999999), t = herramientas(s), A = Object.keys(FIGURAS), E = Object.keys(ESCENAS), n = o.figura === 'caricatura' ? E : o.figura === 'abstracta' ? A : A.concat(E), a = t.azar(), b = t.azar();
@@ -727,7 +735,7 @@
     t.anima = an; t.n = 0; t.est = e; t.defs = {}; t.nd = 0; t.pre = 'lc' + s + f.slice(0, 3) + q + (e === 'tele' ? 't' : e) + '-';
     K = e === 'tele' ? {} : EXTRAS[e] || null;
     if (K) {
-      x = TELE[f](t, c, q === 2); if (K.final) x = K.final(t, x, c, q === 2);
+      x = K.escena ? K.escena(t, c, q === 2, escenario(t, f, c, q === 2)) : TELE[f](t, c, q === 2); if (K.final) x = K.final(t, x, c, q === 2);
       x = '<defs>' + Object.keys(t.defs).map(function (k) { return t.defs[k][1]; }).join('') + '</defs><g stroke="' + (K.tinta || LAPIZ) + '" stroke-width="' + (K.grosor || 6) + '" stroke-linejoin="round" stroke-linecap="round">' + x + '</g>'; K = null;
     }
     else x = toon ? estilar(t, e, ESCENAS[f](t, c, q === 2), c, 'lc' + s + f.slice(0, 3) + q + e.charAt(0) + (e === 'plano' ? 'l' : '') + '-') : '<path fill="' + c[0] + '" d="M0 0h1600v900H0Z"/>' + (an ? animarTrama(t, f, FIGURAS[f](t, c)) : FIGURAS[f](t, c));

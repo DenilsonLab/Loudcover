@@ -68,7 +68,7 @@
     else { s += P(t, 'M-18 -129Q0 -136 18 -129Q25 -94 31 -50L12 -58L0 -49L-12 -58L-31 -50Q-25 -94 -18 -129Z', ropa); if (dis === 1) for (i = -2; i < 3; i++) s += lin('M' + i * 5 + ' -124L' + i * 10 + ' -60', 2, HUESO).replace('/>', ' opacity=".55"/>'); s += lin('M0 -128V-54', 3, INK) + OV(6, -106, 3, 3, LUZ, ' stroke-width="2"') + OV(7, -90, 3, 3, LUZ, ' stroke-width="2"') + OV(8, -74, 3, 3, LUZ, ' stroke-width="2"') + P(t, 'M14 -84l15 -2l3 15l-16 2Z', otra, ' stroke-width="3"') + costura(14, -84, 2, -8, HUESO); }
     s += hilo('M0 -130V-138', 9, piel) + (o.abrigo ? hilo('M-15 -130Q0 -120 15 -130', 11, otra) + raya('M-15 -130Q0 -120 15 -130', 11, HUESO) + hilo('M9 -124Q22 -100 14 -78', 10, otra) + raya('M9 -124Q22 -100 14 -78', 10, HUESO) : falda ? P(t, 'M0 -128Q-22 -138 -24 -126Q-20 -112 0 -122Q20 -112 24 -126Q22 -138 0 -128Z', '#efe6d2', ' stroke-width="3.6"') : moño(t, 0, -126, .62, uno(t, ['#a8433f', '#c98a3a', '#37596b'])));
     cb = (k === 2 ? trenza(t, -52, pelo, otra) + trenza(t, 52, pelo, otra) : '') + p(CAB, cara(t, piel)) + rostro(t, 0, 0, 1, piel, o.mira || 0, { ceja: k !== 4, pesta: falda }) + P(t, fr, pelo) + lin('M-40 -44Q-28 -58 -12 -60M40 -40Q34 -54 20 -60', 3, cla(pelo, .35)) + (o.gorro ? gorro(t, o.gorro, uno(t, ROPA)) : k !== 1 && k !== 3 && t.azar() < .3 ? gorro(t, 'copa', '#34303f') : k === 0 || k === 4 ? moño(t, 34, -58, .7, otra) : '');
-    if (o.casco) cb = '<g transform="translate(0 2) scale(.86)">' + cb + '</g>' + OV(0, -8, 80, 80, 'rgba(190,215,230,.16)', ' stroke-width="5"') + lin('M-56 -34Q-44 -66 -14 -74', 7, 'rgba(255,255,255,.6)') + hilo('M-34 64Q0 76 34 64', 9, '#c98a3a');
+    if (o.casco) cb = '<g transform="translate(0 2) scale(.86)">' + cb + '</g>' + OV(0, -8, 80, 80, 'none', ' stroke-width="5"') + lin('M-56 -34Q-44 -66 -14 -74', 7, 'rgba(255,255,255,.6)') + hilo('M-34 64Q0 76 34 64', 9, '#c98a3a');
     s += g(0, -174, vivo(t, 'cabecea', cb)) + g(12, -121, br === 'arriba' || br === 'abre' ? vivo(t, 'saluda', brazo(t, br, ropa, m, dis === 2 && ray)) : brazo(t, br, ropa, m, dis === 2 && ray));
     return sombra(46) + g(0, pose === 'salta' ? -30 : 0, vivo(t, pose === 'salta' ? 'flota' : 'respira', s));
   }
@@ -104,11 +104,31 @@
   function torre(t, w, h, c, tc, k) { return P(t, 'M' + r(-w * .54) + ' 10Q' + r(-w * .4) + ' ' + r(-h * .5) + ' ' + r(-w * .5 + k) + ' ' + -h + 'H' + r(w * .5 + k) + 'Q' + r(w * .4) + ' ' + r(-h * .5) + ' ' + r(w * .54) + ' 10Z', c) + g(k, -h, techo(t, w, w * entre(t, 1.2, 1.7), k + entre(t, -12, 12), tc)); }
 
   function apaga(m) { var q = u.rgb(m), l = q[0] * .3 + q[1] * .59 + q[2] * .11; return mezcla('#' + q.map(function (v) { return ('0' + Math.max(0, Math.min(255, Math.round(l + (v - l) * .66))).toString(16)).slice(-2); }).join(''), '#2a2142', .2 + Math.max(0, l / 255 - .62) * .6); }
+  // Contraluz: el mismo muñeco detrás, corrido, en ámbar por un lado y en verde azulado por el otro
+  function contraluz(t, s, e) {
+    var n = t.pre + 'z' + t.nd++, b = s.replace(/<ellipse[^>]*opacity=[^>]*\/>/g, '').replace(/fill="(?!none)[^"]*"/g, 'fill="currentColor"').replace(/stroke="(?!none)[^"]*"/g, 'stroke="currentColor"').replace(/ opacity="[^"]*"/g, '');
+    t.defs[n] = [n, '<g id="' + n + '" stroke="currentColor">' + b + '</g>']; return '<use href="#' + n + '" x="' + e * 3.4 + '" y="-2" style="color:#F2A541"/><use href="#' + n + '" x="' + e * -3.4 + '" y="-1" style="color:#2FA8A0"/>' + s;
+  }
+  function farol(t, x, y, l) { return g(x, y, vivo(t, 'mece', lin('M0 0V' + l, 4, INK) + g(0, l, OV(0, 34, 150, 150, def(t, 'farol', function (n) { return '<radialGradient id="' + n + '">' + st(0, '#FFC25A', .62) + st(1, '#FF9A3A', 0) + '</radialGradient>'; }), SIN) + p('M-22 8L-16 64H16L22 8Z', '#FFD479', ' stroke-width="5"') + p('M-28 10L0 -18L28 10ZM-20 62H20V72H-20Z', INK) + lin('M0 8V62', 4, INK) + OV(0, 42, 6, 11, '#FFFFFF', SIN)))); }
+  function rama(e) { return '<g transform="' + (e < 0 ? 'translate(1600 0) scale(-1 1)' : '') + '">' + p('M-20 -20H190Q170 30 250 62Q340 84 420 70Q500 60 498 96Q490 124 462 112Q474 92 442 92Q330 116 236 92Q190 78 160 70Q150 130 196 178Q220 214 190 234Q160 236 166 210Q184 200 164 180Q110 130 112 80Q70 110 62 240Q60 400 -20 520Z', '#0D0916', SIN) + '</g>'; }
+  function escena(t, c, noc, q) {
+    var e = t.azar() < .5 ? 1 : -1, X = function (v) { return 800 + e * v; }, k = piso(t.azar() * 3), o = q.fondo(), Z = function (x, y, s, m, giro, esp) { return u.en(x, y, s, contraluz(t, m, esp ? -e : e), giro, esp); }, luz = function (n, x, col, a) { return p('M0 0h1600v900H0Z', def(t, n, function (i) { return '<radialGradient id="' + i + '" cx="' + x + '" cy=".62" r=".62">' + st(0, col, a) + st(1, col, 0) + '</radialGradient>'; }), SIN); };
+    o += luz('verde', e > 0 ? 0 : 1, '#1F9C98', .55) + luz('ambar', e > 0 ? 1 : 0, '#F08A2C', .5);
+    if (k === 0) { // sobre el cerro enroscado, con alguien enorme mirando desde el borde
+      o += p('M' + X(-700) + ' 960Q' + X(-420) + ' 900 ' + X(-250) + ' 780Q' + X(-120) + ' 690 ' + X(20) + ' 706Q' + X(170) + ' 716 ' + X(190) + ' 800Q' + X(190) + ' 860 ' + X(130) + ' 850Q' + X(96) + ' 836 ' + X(120) + ' 808Q' + X(150) + ' 900 ' + X(330) + ' 960Z', '#120D1C', SIN) + lin('M' + X(-330) + ' 840Q' + X(-140) + ' 700 ' + X(20) + ' 712Q' + X(160) + ' 720 ' + X(182) + ' 796', 5, '#F2A541');
+      o += Z(X(-60), 716, 2.45, peque(t, q.con({ pose: 'parado', brazo: uno(t, ['arriba', 'cadera', 'abre']), mira: 1 })), 0, e < 0) + Z(X(500), 1130, 4.3, bicho(t, { pose: 'parado', brazo: 'arriba', mira: 1 }), e * 6, e > 0);
+    } else if (k === 1) { // retrato: altísimo, casi se sale del cuadro
+      o += Z(X(330), 960, 2.7, bicho(t, { pose: 'parado', brazo: uno(t, ['cadera', 'arriba']), mira: 1 }), 0, e > 0) + Z(X(-120), 1090, 4.1, peque(t, q.con({ pose: 'parado', brazo: uno(t, ['cadera', 'apunta', 'abre']), mira: .6 })), e * -2, e < 0);
+    } else o += Z(X(-430), 930, 2.9, peque(t, q.con({ pose: 'parado', brazo: 'cuelga', mira: 1 })), 0, e < 0) + Z(X(440), 960, 3.1, peque(t, q.con({ pose: 'parado', brazo: 'cadera', mira: 1 })), 0, e > 0) + Z(X(10), 1090, 4, bicho(t, { pose: 'parado', brazo: 'arriba', mira: .1 }), 0, e < 0);
+    return o + rama(e) + farol(t, X(-800 + 474), 104, r(entre(t, 60, 130))) + farol(t, X(-800 + 184), 226, r(entre(t, 70, 150)));
+  }
+
   L.agrega('gotico', {
+    escena: escena,
     tinta: INK, grosor: 4.5, cel: cel, rostro: rostro, peque: peque, bicho: bicho, conPatas: conPatas, sombraPiso: sombra,
     linea: function (c, w, s) { return '<g stroke="' + INK + '" stroke-width="' + Math.min(w, 4.5) + '">' + s + '</g>'; },
     tvCielo: function (t, c, noc, nubes) {
-      var x = t.sol = entre(t, 420, 1180), y = entre(t, 270, 320), R = noc ? 138 : 104, i, l, b = noc ? '#4a4270' : '#8d8296', o = p('M0 0h1600v900H0Z', u.grad(t, noc ? [[0, '#0f0b20'], [.45, mezcla(c[0], '#2f2750', .7)], [.8, mezcla(c[1], '#6f5a86', .7)]] : [[0, mezcla(c[0], '#4c4766', .72)], [.5, mezcla(c[0], '#a08f98', .7)], [.82, mezcla(c[1], '#e6c48e', .66)]]), SIN);
+      var x = t.sol = t.fondo ? entre(t, 720, 880) : entre(t, 420, 1180), y = entre(t, 270, 320), R = t.fondo ? 285 : noc ? 138 : 104, i, l, b = noc ? '#4a4270' : '#8d8296', o = p('M0 0h1600v900H0Z', u.grad(t, noc ? [[0, '#0f0b20'], [.45, mezcla(c[0], '#2f2750', .7)], [.8, mezcla(c[1], '#6f5a86', .7)]] : [[0, mezcla(c[0], '#4c4766', .72)], [.5, mezcla(c[0], '#a08f98', .7)], [.82, mezcla(c[1], '#e6c48e', .66)]]), SIN);
       o += OV(x, y, R * 3.6, R * 3, def(t, 'halo', function (n) { return '<radialGradient id="' + n + '">' + st(0, noc ? '#cfc3e6' : '#ffe9bd', .75) + st(.36, noc ? '#a796cf' : '#f6d6a0', .34) + st(1, noc ? '#6a5a9a' : '#e0b888', 0) + '</radialGradient>'; }), SIN);
       if (noc) o += u.estrellas(t, 44, 460); for (i = 0; i < 3; i++) o += nube(t, entre(t, 100, 1500), entre(t, 110, 420), entre(t, 170, 260), b, .35);
       o += OV(x, y, R, R, noc ? '#EFE6C4' : '#F2DDAA', SIN) + '<g transform="translate(' + r(x) + ' ' + r(y) + ')">' + (noc ? [[-46, -36, 24], [38, 34, 32], [-30, 58, 15], [52, -50, 17], [-72, 22, 12]].map(function (a) { return OV(a[0], a[1], a[2], a[2] * .86, '#CFC29C', SIN + ' opacity=".7"'); }).join('') : '<g opacity=".4">' + lin(espiral(-10, 0, 14, 5, 1), 5, '#C99A5C') + '</g>') + '</g>';

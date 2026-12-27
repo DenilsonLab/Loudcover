@@ -69,7 +69,7 @@
     s += F(t, 'M' + -a[0] + ' ' + (y - 4) + 'L' + a[0] + ' ' + (y - 6) + 'L' + a[1] + ' ' + (-h - 2) + 'L' + -a[1] + ' ' + -h + 'Z', ropa) + (dis === 0 ? lin('M' + (-a[1] + 4) + ' ' + (y + 27) + 'l9 -9l9 9l9 -9l9 9l9 -9', 6, cla(ropa, .8)) : dis === 1 ? p('M-6 ' + (y - 2) + 'h12l-3 9l6 22l-9 9l-9 -9l6 -22Z', otra, ' stroke-width="4"') : dis === 2 ? lin('M-12 ' + (y + 14) + 'L12 ' + (y + 30) + 'M12 ' + (y + 14) + 'L-12 ' + (y + 30), 7, cla(ropa, .8)) : lin('M' + (-a[0] + 1) + ' ' + (y + 18) + 'H' + (a[0] - 1) + 'M' + (-a[1] + 5) + ' ' + (y + 34) + 'H' + (a[1] - 5), 7, cla(ropa, .7)));
     if (o.abrigo) s += palo('M' + (-a[0] - 3) + ' ' + (y + 2) + 'L0 ' + (y + 12) + 'L' + (a[0] + 3) + ' ' + y, 12, otra) + F(t, 'M8 ' + (y + 8) + 'l16 -4l8 36l-15 4Z', otra, .6);
     cr = F(t, 'M-52 -4L-66 -10L-62 14L-48 14ZM50 -6L64 -12L64 12L50 12Z', osc(piel, .08), .6) + F(t, cab, piel) + rostro(t, 0, -10, .84, piel, o.mira || 0, { pestanas: falda, ceja: osc(pelo, .4) }) + F(t, q[1], pelo) + (o.gorro ? gorro(t, o.gorro, uno(t, ROPA)) : '');
-    if (o.casco) cr += '<path d="M-52 -78L50 -84L90 -30L82 40L36 66H-40L-84 36L-88 -34Z" fill="#cdf3ff" fill-opacity=".14"/>' + p('M-66 -44L-44 -66L-28 -68L-58 -30Z', '#fffffa', SIN) + F(t, 'M-46 56H44L50 72H-52Z', '#e9e6f7', .6);
+    if (o.casco) cr += '<path d="M-52 -78L50 -84L90 -30L82 40L36 66H-40L-84 36L-88 -34Z" fill="none"/>' + p('M-66 -44L-44 -66L-28 -68L-58 -30Z', '#fffffa', SIN) + F(t, 'M-46 56H44L50 72H-52Z', '#e9e6f7', .6);
     s += g(0, y - 48, vivo(t, 'cabecea', cr)) + g(a[0], y + 8, br === 'arriba' || br === 'abre' ? vivo(t, 'saluda', brazo(t, br, o.abrigo ? ropa : piel, o.abrigo ? otra : piel, ropa)) : brazo(t, br, o.abrigo ? ropa : piel, o.abrigo ? otra : piel, ropa));
     return sombra(pose === 'salta' ? 36 : 52) + g(0, pose === 'salta' ? -32 : 0, vivo(t, pose === 'salta' ? 'flota' : 'respira', s));
   }
@@ -112,7 +112,25 @@
   var pila = [];
   function redondo(t, R, k) { var d = '', i, a, q; for (i = 0; i < 13; i++) { a = i / 13 * 6.283; q = R * entre(t, 1 - k, 1 + k); d += (i ? 'L' : 'M') + r(Math.cos(a) * q) + ' ' + r(Math.sin(a) * q); } return d + 'Z'; }
 
+  // Cámara chueca y personajes encima del lente
+  function estallido(t, x, y, R, c) { var d = '', i, n = 13, a, q; for (i = 0; i < n * 2; i++) { a = i / n * Math.PI; q = R * (i % 2 ? .66 : entre(t, .92, 1.2)); d += (i ? 'L' : 'M') + r(x + Math.cos(a) * q * 1.25) + ' ' + r(y + Math.sin(a) * q); } return p(d + 'Z', c, SIN); }
+  function escena(t, c, noc, q) {
+    var k = piso(t.azar() * 3), e = t.azar() < .5 ? 1 : -1, X = function (v) { return 800 + e * v; }, o = '<g transform="translate(800 450) rotate(' + r(e * entre(t, 6, 10)) + ') scale(1.34) translate(-800 -500)">' + q.fondo() + '</g>', c1 = uno(t, ROPA), i, d = '', l, y;
+    if (k === 0) { // la cara contra la cámara
+      o += estallido(t, X(-90), 430, 430, cla(c1, .25)) + estallido(t, X(-90), 430, 350, cla(c1, .62)) + u.en(X(500), 900, 2.1, bicho(t, { pose: 'corre', brazo: 'arriba', mira: 1 }), e * 8, e > 0);
+      return o + u.en(X(-90), 1130, 4.5, peque(t, q.con({ pose: 'parado', brazo: 'apunta', mira: .3 })), e * -7, e < 0) + u.en(X(265), 1010, 2.6, bicho(t, { pose: 'parado', brazo: 'cadera', mira: .6 }), e * 6, e > 0);
+    }
+    if (k === 1) { // persecución
+      for (i = 0; i < 16; i++) { y = entre(t, 60, 860); l = entre(t, 160, 520); d += 'M' + r(X(entre(t, 100, 900))) + ' ' + r(y) + 'l' + r(e * l) + ' ' + r(l * .06) + 'l' + r(-e * l) + ' ' + r(entre(t, 3, 12)) + 'Z'; } o += p(d, '#fffff4', SIN + ' opacity=".8"');
+      o += u.en(X(320), 985, 3.7, bicho(t, { pose: 'corre', brazo: 'arriba', mira: 1 }), e * -8, e > 0); for (i = 0; i < 5; i++) o += u.en(X(150 + i * 80), 872 + (i % 2) * 22, entre(t, .7, 1.3), F(t, 'M-46 8L-40 -18L-16 -22L-4 -44L22 -32L44 -24L48 6Z', '#fff4dc', .8));
+      return o + u.en(X(-215), 900, 2.75, peque(t, q.con({ pose: 'corre', brazo: 'arriba', mira: -.7 })), e * -9, e > 0) + u.en(X(-560), 830, 1.7, (t.azar() < .5 ? peque : bicho)(t, { pose: 'corre', brazo: 'arriba', mira: .6 }), e * -6, e > 0);
+    }
+    // pandilla mirando para abajo: uno gigante, uno mediano, uno que se cuela
+    return o + u.en(X(-330), 1000, 3, bicho(t, { pose: 'parado', brazo: 'cadera', mira: .7 }), e * -5, e < 0) + u.en(X(470), 980, 2.6, peque(t, q.con({ pose: 'parado', brazo: 'cadera', mira: .6 })), e * 6, e > 0) + u.en(X(110), 1080, 3.9, (t.azar() < .6 ? bicho : peque)(t, q.con({ pose: 'parado', brazo: 'abre', mira: .1 })), e * 3, e > 0) + u.en(X(-150), 1010, 2, peque(t, q.con({ pose: 'salta', brazo: 'arriba', mira: .5 })), e * -10, e < 0);
+  }
+
   L.agrega('noventa', {
+    escena: escena,
     tinta: INK, grosor: 5.5, rostro: rostro, peque: peque, bicho: bicho, conPatas: conPatas, sombraPiso: sombra,
     cel: function (t, c) { var k = 'c' + c; if (!t.defs[k]) { var n = t.pre + t.nd++, m = 'offset=".7" stop-color="'; t.defs[k] = [n, '<linearGradient id="' + n + '" x1="0" y1=".1" x2="1" y2=".42"><stop ' + m + c + '"/><stop ' + m + osc(c, .24) + '"/></linearGradient>']; } return 'url(#' + t.defs[k][0] + ')'; },
     grad: function (t, l) { pila = l; return this(t, l); },

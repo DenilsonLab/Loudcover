@@ -74,7 +74,7 @@
     q = P(t, 'M-40 -8Q-56 -14 -52 6Q-50 20 -38 16ZM40 -8Q56 -14 52 6Q50 20 38 16Z', piel) + P(t, cab, piel).replace('/>', ' data-c=""/>') + (T.antifaz && !o.casco && !o.gorro ? p('M-46 -20Q-20 -30 0 -18Q20 -30 46 -20L44 8Q20 20 0 4Q-20 20 -44 8Z', c === ROJO ? NAVY : c) : '') + rostro(t, 0, -2, .92, piel, o.mira || 0, { dama: f, ceja: pelo === AMA ? CAFE : INK, boca: T.bigote ? 0 : 1, sinCejas: T.antifaz && !o.casco && !o.gorro });
     if (T.quijada) q += lin('M0 54v9', 5); if (T.lentes) q += lin('M-34 -4a16 16 0 1 0 32 0a16 16 0 1 0 -32 0ZM2 -4a16 16 0 1 0 32 0a16 16 0 1 0 -32 0Z', 5); if (T.bigote) q += P(t, 'M0 26Q-16 18 -32 36Q-16 46 0 36Q16 46 32 36Q16 18 0 26Z', PAPEL) + lin('M-9 47Q0 53 10 46', 5);
     q += o.gorro === 'sombrero' ? T.pelo(t, pelo) + TIPOS[0].sobre(t) : o.gorro ? P(t, 'M-42 -22Q-46 -78 0 -80T42 -22Z', ROJO) + palo('M-42 -24Q0 -36 42 -24', 11, PAPEL) + P(t, u.esponja(t, 0, -84, 14, 13, 7), PAPEL) : T.pelo(t, pelo) + (T.sobre ? T.sobre(t) : '');
-    if (o.casco) q += OV(0, -4, 74, 76, CELE, ' fill-opacity=".2"') + lin('M-50 -36Q-38 -58 -14 -66', 9, PAPEL) + palo('M-40 64Q0 80 40 64', 11, AMA);
+    if (o.casco) q += OV(0, -4, 74, 76, 'none') + lin('M-50 -36Q-38 -58 -14 -66', 9, PAPEL) + palo('M-40 64Q0 80 40 64', 11, AMA);
     s += g(0, -172, vivo(t, 'cabecea', q)) + g(sh, -106, br === 'arriba' || br === 'abre' ? vivo(t, 'saluda', brazo(t, br, manga, m, w)) : brazo(t, br, manga, m, w));
     return sombra(pose === 'salta' ? 38 : 54) + g(0, pose === 'salta' ? -32 : 0, vivo(t, pose === 'salta' ? 'flota' : 'respira', s));
   }
@@ -110,7 +110,29 @@
   function burbuja(t, x, y, w, c, som) { var d = u.cumulo(t, x, y, w, w * .55), i, a = ''; for (i = 0; i < 4; i++) a += 'M' + r(x - w * .5 + i * w * .3) + ' ' + r(y - w * .1) + 'q' + r(w * .1) + ' ' + r(-w * .12) + ' ' + r(w * .2) + ' 0'; return g(5, 8, p(d, INK)) + p(d, c, ' stroke-width="6"') + p(u.cumulo(t, x + w * .1, y - 4, w * .8, w * .2), trama(t, som, 12, 3.2), SIN) + lin(a, 4); }
   var pila = [];
 
+  // Página de cómic: viñetas con primeros planos, una escena abierta y un golpe de sonido
+  function rayos(x, y, a, b) { var d = '', i, k; for (i = 0; i < 18; i++) { k = i / 18 * 6.283; d += 'M' + r(x) + ' ' + r(y) + 'L' + r(x + Math.cos(k) * 1300) + ' ' + r(y + Math.sin(k) * 1300) + 'L' + r(x + Math.cos(k + .175) * 1300) + ' ' + r(y + Math.sin(k + .175) * 1300) + 'Z'; } return p('M0 0h1600v900H0Z', a, SIN) + p(d, b, SIN); }
+  function golpe(t, x, y, s, giro) {
+    var d = '', i, a, q, n = 14, w = uno(t, ['¡ZAS!', '¡PUM!', '¡BAM!', '¡EPA!', '¡PAF!']); for (i = 0; i < n * 2; i++) { a = i / n * Math.PI; q = i % 2 ? 104 : entre(t, 138, 176); d += (i ? 'L' : 'M') + r(Math.cos(a) * q * 1.5) + ' ' + r(Math.sin(a) * q * .82); }
+    var T = '" text-anchor="middle" font-family="Impact,Haettenschweiler,\'Arial Narrow Bold\',\'Arial Black\',sans-serif" font-weight="900" font-size="112" textLength="250" lengthAdjust="spacingAndGlyphs"';
+    return u.en(x, y, s, '<g transform="translate(9 11)">' + p(d + 'Z', INK) + '</g>' + p(d + 'Z', AMA, ' stroke-width="8"') + '<text x="6" y="46' + T + ' fill="' + INK + '" stroke="' + INK + '" stroke-width="14">' + w + '</text><text x="0" y="40' + T + ' fill="' + ROJO + '" stroke="' + PAPEL + '" stroke-width="3">' + w + '</text>', giro);
+  }
+  function vineta(t, d, s) { return '<g clip-path="' + def(t, 'v' + d, function (n) { return '<clipPath id="' + n + '"><path d="' + d + '"/></clipPath>'; }) + '">' + s + '</g>' + p(d, 'none', ' stroke-width="11"'); }
+  function escena(t, c, noc, q) {
+    var id = t.pre + 'f', f = q.fondo(), k = t.azar() < .5, P1 = function (o) { return peque(t, q.con(o)); }, tc = uno(t, [[ROJO, '#EE8F4E'], [AMA, '#EE8F4E'], [AZUL, CELE], [VERDE, '#A9CC8E']]), tc2 = tc[0] === ROJO ? [CELE, PAPEL] : [ROJO, '#EE8F4E'], o = p('M0 0h1600v900H0Z', PAPEL, SIN), us = function (x, y, s) { return '<use href="#' + id + '" transform="translate(' + x + ' ' + y + ') scale(' + s + ')"/>'; };
+    if (k) { // cuatro viñetas
+      o += vineta(t, 'M405 566L1150 588L1126 874H390Z', '<g transform="translate(-110 -60) scale(1.1)"><g id="' + id + '">' + f + '</g></g>' + u.en(600, 862, 1.25, P1({ pose: 'corre', brazo: 'abre', mira: 1 }), 5) + u.en(900, 866, 1.25, bicho(t, { pose: 'corre', brazo: 'arriba', mira: 1 }), 5));
+      o += vineta(t, 'M26 26H404L366 874H26Z', us(-420, -90, 1.2) + u.en(196, 900, 2.5, bicho(t, { pose: 'parado', brazo: 'arriba', mira: 1 })));
+      o += vineta(t, 'M1222 26H1574V874H1150Z', rayos(1390, 400, tc2[0], tc2[1]) + u.en(1376, 1330, 5.2, peque(t, { pose: 'parado', brazo: 'cadera', mira: 1 }), 0, 1) + p('M1574 26V874H1520Q1440 620 1500 400T1480 26Z', INK, SIN));
+      return o + vineta(t, 'M430 26H1196L1151 562L407 540Z', rayos(790, 320, tc[0], tc[1]) + u.en(770, 905, 3.5, P1({ pose: 'parado', brazo: uno(t, ['apunta', 'arriba', 'abre']), mira: .4 }), -4)) + golpe(t, 1130, 580, .98, -10);
+    }
+    // tres viñetas: el monstruo encima de todos
+    o += vineta(t, 'M400 26H1230L1200 874H370Z', '<g id="' + id + '">' + f + '</g>' + p('M0 0h1600v900H0Z', trama(t, NAVY, 15, 3.4), SIN) + u.en(860, 1190, 5, bicho(t, { pose: 'parado', brazo: 'arriba', mira: .8 }), 0, 1) + u.en(600, 900, 2.35, P1({ pose: 'corre', brazo: 'abre', mira: -.6 }), -8) + u.en(1050, 905, 1.8, P1({ pose: 'corre', brazo: 'arriba', mira: -.6 }), 8, 1));
+    return o + vineta(t, 'M26 26H374L344 874H26Z', rayos(190, 420, tc[0], tc[1]) + u.en(180, 1290, 4.9, P1({ pose: 'parado', brazo: 'cuelga', mira: 1 }))) + vineta(t, 'M1256 26H1574V440H1241Z', us(-60, -160, 1.1) + u.en(1410, 470, 1.7, bicho(t, { pose: 'salta', brazo: 'arriba', mira: 1 }), 0, 1)) + vineta(t, 'M1240 466H1574V874H1226Z', rayos(1400, 660, tc2[0], tc2[1]) + u.en(1400, 1240, 3.4, P1({ pose: 'parado', brazo: 'cadera', mira: 1 }), 0, 1)) + golpe(t, 560, 170, 1.05, -9);
+  }
+
   L.agrega('retro', {
+    escena: escena,
     tinta: INK, grosor: 7, cel: cel, rostro: rostro, peque: peque, bicho: bicho, conPatas: conPatas, sombraPiso: sombra,
     grad: function (t, l) { pila = l; return l[0][1]; },
     linea: function (c, w, s) { return '<g stroke="' + INK + '" stroke-width="5">' + s + '</g>'; },

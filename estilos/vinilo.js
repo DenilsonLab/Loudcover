@@ -90,7 +90,29 @@
   function nube(t, x, y, w, noc) { var c = noc ? '#8f8fd6' : '#ffffff'; return [[-.62, .02, .3], [.64, .04, .28], [-.3, -.16, .38], [.34, -.12, .36], [0, -.02, .42]].map(function (a) { return bola(t, x + a[0] * w, y + a[1] * w, a[2] * w, a[2] * w * .84, c); }).join(''); }
   function monte(t, w, h, c, nev) { return p('M' + r(-w) + ' 60Q' + r(-w * .52) + ' ' + r(-h * .2) + ' ' + r(-w * .2) + ' ' + r(-h * .84) + 'Q0 ' + r(-h * 1.14) + ' ' + r(w * .2) + ' ' + r(-h * .84) + 'Q' + r(w * .52) + ' ' + r(-h * .2) + ' ' + r(w) + ' 60Z', cel(t, c)) + (nev ? P(t, 'M' + r(-w * .29) + ' ' + r(-h * .67) + 'Q' + r(-w * .2) + ' ' + r(-h * .86) + ' ' + r(-w * .17) + ' ' + r(-h * .89) + 'Q0 ' + r(-h * 1.14) + ' ' + r(w * .17) + ' ' + r(-h * .89) + 'Q' + r(w * .2) + ' ' + r(-h * .86) + ' ' + r(w * .29) + ' ' + r(-h * .67) + 'Q' + r(w * .2) + ' ' + r(-h * .5) + ' ' + r(w * .1) + ' ' + r(-h * .64) + 'Q0 ' + r(-h * .48) + ' ' + r(-w * .1) + ' ' + r(-h * .64) + 'Q' + r(-w * .2) + ' ' + r(-h * .52) + ' ' + r(-w * .29) + ' ' + r(-h * .67) + 'Z', '#ffffff') : ''); }
 
+  // Foto de estudio: fondo sin fin, arco con el paisaje en miniatura y figuras de colección sobre pedestales
+  function pedestal(t, x, y, w, h, c) { var q = def(t, 'p' + c, function (n) { return '<linearGradient id="' + n + '">' + st(0, som(c, .2)) + st(.24, cla(c, .5)) + st(.5, c) + st(.86, som(c, .34)) + st(1, mezcla(c, '#ff9d6e', .4)) + '</linearGradient>'; }), b = w * .17; return OV(x + 24, y + h + 8, w * 1.12, b * 1.2, 'rgba(60,20,50,.2)') + p('M' + r(x - w) + ' ' + y + 'V' + (y + h) + 'A' + r(w) + ' ' + r(b) + ' 0 0 0 ' + r(x + w) + ' ' + (y + h) + 'V' + y + 'Z', q) + OV(x, y, w, b, cla(c, .42)) + OV(x, y - 2, w * .93, b * .88, def(t, 'q' + c, function (n) { return '<linearGradient id="' + n + '" x1="0" x2="1" y2=".4">' + st(0, cla(c, .75)) + st(1, cla(c, .12)) + '</linearGradient>'; })); }
+  function escena(t, c, noc, q) {
+    var b = noc ? '#5a4fa8' : uno(t, ['#ff9f8a', '#ffc76a', '#7fd0c4', '#f59ac0', '#9db4ff', '#b9a4f4']), l = u.sitios(t, 3, 0, ROPA.length), c1 = ROPA[piso(l[0])], c2 = ROPA[piso(l[1])], c3 = ROPA[piso(l[2])], e = t.azar() < .5 ? 1 : -1, X = function (v) { return 800 + e * v; }, V = piso(t.azar() * 3), A = 'M452 790V400A348 348 0 0 1 1148 400V790Z', o, i, x, y, z;
+    o = p('M0 0h1600v900H0Z', def(t, 'estudio', function (n) { return '<linearGradient id="' + n + '" x2="0" y2="1">' + st(0, som(b, .12)) + st(.62, cla(b, .3)) + st(.76, cla(b, .52)) + st(1, b) + '</linearGradient>'; })) + OV(560, 330, 900, 620, def(t, 'principal', function (n) { return '<radialGradient id="' + n + '">' + st(0, '#fff6e0', .75) + st(1, '#fff6e0', 0) + '</radialGradient>'; }));
+    o += OV(840, 806, 470, 46, 'rgba(60,20,50,.16)') + '<g clip-path="' + def(t, 'arco', function (n) { return '<clipPath id="' + n + '"><path d="' + A + '"/></clipPath>'; }) + '"><g transform="translate(16 -10) scale(.98)">' + q.fondo() + '</g>' + lin(A, 70, 'rgba(60,16,60,.13)') + lin(A, 34, 'rgba(60,16,60,.16)') + '</g>' + tubo('M452 790V400A348 348 0 0 1 1148 400V790', 34, noc ? '#cfc4ff' : '#fff2e0');
+    // Cosas flotando
+    for (i = 0; i < 9; i++) { x = i < 5 ? entre(t, 40, 380) : entre(t, 1220, 1560); y = entre(t, 60, 470); z = entre(t, 13, 40); o += vivo(t, 'flota', i % 3 === 2 ? tubo('M' + r(x - z) + ' ' + r(y) + 'a' + r(z) + ' ' + r(z) + ' 0 1 0 ' + r(z * 2) + ' 0a' + r(z) + ' ' + r(z) + ' 0 1 0 ' + r(-z * 2) + ' 0', r(z * .6), uno(t, [c1, c2, c3])) : bola(t, x, y, z, z, uno(t, [c1, c2, c3, '#fff2e0']))); }
+    var F = function (x, y, s, f, h, c, k, o2) { return pedestal(t, x, y, r(s * 66), h, c) + u.en(x, y + 2, s, f(t, o2), 0, k); };
+    if (V === 1) { // el gigante y sus miniaturas
+      o += F(X(330), 640, 1.55, bicho, 260, c2, e > 0, { pose: 'parado', brazo: 'arriba', mira: 1 }) + F(X(560), 770, 2.2, bicho, 130, c3, e > 0, { pose: 'parado', brazo: 'cadera', mira: 1 }) + F(X(-600), 760, 1.9, peque, 130, c3, e < 0, { pose: 'parado', brazo: 'arriba', mira: 1 });
+      return o + OV(X(-120), 905, 420, 40, 'rgba(60,20,50,.25)') + u.en(X(-120), 1105, 4.7, peque(t, q.con({ pose: 'parado', brazo: 'cadera', mira: .7 })), e * -3, e < 0);
+    }
+    if (V === 2) { // torre de pedestales
+      o += pedestal(t, 800, 800, 330, 90, c3) + pedestal(t, 800, 706, 236, 84, '#fff2e0') + pedestal(t, 800, 622, 150, 74, c1) + u.en(X(0), 624, 2.35, peque(t, q.con({ pose: 'parado', brazo: 'arriba', mira: .4 })), 0, e < 0);
+      return o + F(X(-560), 640, 2.2, bicho, 190, c2, e < 0, { pose: 'parado', brazo: 'arriba', mira: 1 }) + F(X(570), 760, 2.4, peque, 80, c2, e > 0, { pose: 'parado', brazo: 'cadera', mira: 1 }) + u.en(X(-255), 850, 1.35, bicho(t, { pose: 'corre', brazo: 'arriba', mira: 1 }), 0, e < 0) + u.en(X(262), 856, 1.45, bicho(t, { pose: 'parado', brazo: 'arriba', mira: 1 }), 0, e > 0);
+    }
+    o += F(X(-560), 700, 2.15, bicho, 120, c2, e < 0, { pose: 'parado', brazo: uno(t, ['cadera', 'arriba']), mira: 1 }) + F(X(560), 730, 2.1, peque, 90, c3, e > 0, { pose: 'parado', brazo: 'arriba', mira: 1 });
+    return o + F(X(215), 760, 2.55, bicho, 74, c3 === c1 ? '#fff2e0' : c1, e > 0, { pose: 'parado', brazo: uno(t, ['cadera', 'arriba', 'abre']), mira: .8 }) + F(X(-165), 812, 3.1, peque, 60, '#fff2e0', e < 0, q.con({ pose: 'parado', brazo: uno(t, ['cadera', 'arriba']), mira: .5 }));
+  }
+
   L.agrega('vinilo', {
+    escena: escena,
     tinta: 'none', grosor: 1, cel: cel, rostro: rostro, peque: peque, bicho: bicho, conPatas: conPatas, sombraPiso: function (w) { return '<ellipse cx="6" cy="4" rx="' + r(w * 1.2) + '" ry="12" fill="#2a0f2e" opacity=".22"/>'; },
     linea: function (c, w, s) { return '<g stroke="none">' + conLinea(s, u.osc(c, .1)) + '</g>'; },
     viejo: function (t, s) { return conLinea(this(t, s), OSCURO); }, cosa: function (t, f, a) { return conLinea(this(t, f, a), OSCURO); },

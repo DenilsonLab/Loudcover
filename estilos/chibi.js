@@ -73,7 +73,7 @@
     if (cap) q = capucha(t, ropa); else if (q[0] === 'bollos') q = [P(t, u.esponja(t, -52, -62, 26, 25, 9), pelo) + P(t, u.esponja(t, 52, -62, 26, 25, 9), pelo), q[1]]; else q = ['', q[1]];
     cb = q[0] + P(t, CAB, piel) + g(0, 8, cara(t, 29, 15.5, 21, o.mira || 0, { ceja: mezcla(pelo, INK, .5) })) + (cap ? p('M-60 -14Q-54 -54 0 -56T60 -14Q40 -22 30 -34Q10 -16 -20 -18Q-14 -24 -14 -32Q-34 -16 -60 -14Z', cel(t, pelo)) : P(t, q[1], pelo) + (o.gorro ? '' : lin('M-44 -46Q-24 -60 -4 -61M8 -61l9 2', 7, cla(pelo, .7))));
     if (o.gorro) cb += gorrito(t, o.gorro, uno(t, ROPA)); else if (!cap && !o.casco && t.azar() < .45) cb += g(44, -50, t.azar() < .5 ? P(t, 'M0 0Q-26 -20 -24 2Q-24 18 0 4Q24 18 24 0Q24 -20 0 0Z', otra) + OV(0, 1, 6, 6, otra) : [0, 1, 2, 3, 4].map(function (i) { return OV(Math.cos(i * 1.2566) * 9, Math.sin(i * 1.2566) * 9, 7, 7, '#fffaf2', ' stroke-width="3"'); }).join('') + OV(0, 0, 6, 6, '#ffd25e', SIN));
-    if (o.casco) cb += OV(0, -8, 92, 86, '#d9f4ff', ' fill-opacity=".2"') + lin('M-66 -44Q-52 -70 -22 -80M-76 -20l-1 6', 8, '#fffffe') + palo('M-44 66Q0 80 44 66', 11, '#f3eefc');
+    if (o.casco) cb += OV(0, -8, 92, 86, 'none') + lin('M-66 -44Q-52 -70 -22 -80M-76 -20l-1 6', 8, '#fffffe') + palo('M-44 66Q0 80 44 66', 11, '#f3eefc');
     s += g(0, -112, vivo(t, 'cabecea', cb)) + g(17, -50, br === 'arriba' || br === 'abre' ? vivo(t, 'saluda', brazo(t, br, manga, o.abrigo ? otra : piel)) : brazo(t, br, manga, o.abrigo ? otra : piel));
     return sombra(pose === 'salta' ? 36 : 48) + '<g transform="translate(0 ' + (pose === 'salta' ? -30 : 0) + ') scale(1.14)">' + vivo(t, pose === 'salta' ? 'flota' : 'respira', sticker(s)) + '</g>';
   }
@@ -99,7 +99,32 @@
   }
   function brillos(t, n, y0, y1, c) { var d = '', i, x, y, k; for (i = 0; i < n; i++) { x = t.azar() * W; y = entre(t, y0, y1); k = entre(t, 7, 17); d += 'M' + r(x) + ' ' + r(y - k) + 'Q' + r(x + k * .16) + ' ' + r(y - k * .16) + ' ' + r(x + k) + ' ' + r(y) + 'Q' + r(x + k * .16) + ' ' + r(y + k * .16) + ' ' + r(x) + ' ' + r(y + k) + 'Q' + r(x - k * .16) + ' ' + r(y + k * .16) + ' ' + r(x - k) + ' ' + r(y) + 'Q' + r(x - k * .16) + ' ' + r(y - k * .16) + ' ' + r(x) + ' ' + r(y - k) + 'Z'; } return vivo(t, 'titila', p(d, c, SIN)); }
 
+  // Hoja de stickers: el paisaje en una ventana redonda y todo lo demás pegado encima
+  function pegatina(t, k, c) {
+    var F = { nariz: 0 }, s = [
+      function () { return P(t, u.estrellita(62, 34, 5), '#ffd98a') + rostro(t, 0, 4, .5, '#ffd98a', 0, F); },
+      function () { return P(t, 'M0 54Q-76 6 -58 -32Q-34 -64 0 -28Q34 -64 58 -32Q76 6 0 54Z', '#ff9fb8') + lin('M-40 -22q6 -14 18 -14', 7, '#ffffff'); },
+      function () { return P(t, 'M0 60Q-62 30 -54 -14Q-30 -40 0 -30Q30 -40 54 -14Q62 30 0 60Z', '#ff8a94') + P(t, 'M0 -26L-32 -40L-20 -22L-36 -8L-8 -18L0 -4L8 -18L36 -8L20 -22L32 -40Z', '#a6e0c4') + lin('M-26 6v7M-6 14v7M16 6v7M-16 28v7M8 32v7M28 22v6', 5, '#fff4d8') ; },
+      function () { return P(t, 'M-70 30Q-96 -4 -62 -18Q-54 -56 -14 -46Q14 -74 42 -42Q86 -42 80 -4Q92 30 56 32Z', '#ffffff') + rostro(t, 0, -4, .5, '#ffffff', 0, F); },
+      function () { return lin('M-62 40A62 62 0 0 1 62 40', 40) + lin('M-70 40A70 70 0 0 1 70 40', 13, '#ff9fb8') + lin('M-57 40A57 57 0 0 1 57 40', 13, '#ffd98a') + lin('M-44 40A44 44 0 0 1 44 40', 13, '#8fc9f5') + P(t, 'M-88 48Q-96 26 -74 24Q-60 10 -46 26Q-26 28 -34 48ZM88 48Q96 26 74 24Q60 10 46 26Q26 28 34 48Z', '#ffffff'); },
+      function () { return P(t, 'M-30 -6L0 74L30 -6Z', '#f7c48a') + lin('M-20 14l30 24M-10 38l18 14M20 10l-26 32', 4) + P(t, 'M-40 0Q-52 -60 0 -62Q52 -60 40 0Q28 14 18 0Q8 14 -4 2Q-18 14 -26 0Q-34 10 -40 0Z', c) + rostro(t, 0, -28, .42, c, 0, F) + OV(0, -68, 11, 11, '#ff8a94'); },
+      function () { var i, d = ''; for (i = 0; i < 5; i++) d += OV(Math.cos(i * 1.257 - 1.57) * 34, Math.sin(i * 1.257 - 1.57) * 34, 26, 26, cel(t, c)); return d + OV(0, 0, 21, 21, '#ffd98a') + rostro(t, 0, -1, .3, '#ffd98a', 0, F); },
+      function () { return P(t, 'M0 -58Q14 -58 58 26Q62 48 40 48H-40Q-62 48 -58 26Q-14 -58 0 -58Z', '#ffffff') + P(t, 'M-26 48V20H26V48Z', '#4f4a6b') + rostro(t, 0, -8, .44, '#ffffff', 0, F); }
+    ][k](); return sticker(s);
+  }
+  function escena(t, c, noc, q) {
+    var b = noc ? '#8f93d8' : uno(t, ['#ffd3e0', '#cdeafc', '#d5f3e3', '#fff0c4', '#e4d8fb']), e = t.azar() < .5 ? 1 : -1, X = function (v) { return 800 + e * v; }, k = piso(t.azar() * 2), i, l = [], n, o, R = 372;
+    o = p('M0 0h1600v900H0Z', b, SIN) + p('M0 0h1600v900H0Z', def(t, 'papel', function (n) { var w = cla(b, .45), g = ' stroke="none" fill="' + w + '"'; return '<pattern id="' + n + '" width="120" height="120" patternUnits="userSpaceOnUse">' + (k ? '<path d="M0 0h60v120h-60ZM0 0h120v60h-120Z"' + g + ' opacity=".55"/>' : '<circle cx="30" cy="30" r="15"' + g + '/><circle cx="90" cy="90" r="15"' + g + '/>') + '</pattern>'; }), SIN);
+    o += OV(812, 446, R + 26, R + 26, '#b06a9a', SIN + ' opacity=".28"') + OV(800, 430, R + 24, R + 24, '#FFFFFF', SIN) + '<g clip-path="' + def(t, 'ventana', function (n) { return '<clipPath id="' + n + '"><circle cx="800" cy="430" r="' + R + '"/></clipPath>'; }) + '"><g transform="translate(-32 -78) scale(1.04)">' + q.fondo() + '</g></g>' + OV(800, 430, R, R, 'none', ' stroke-width="7"');
+    // Pegatinas alrededor, sin repetir
+    for (i = 0; i < 8; i++) l.splice(piso(t.azar() * (l.length + 1)), 0, i);
+    [[120, 150, 1.25], [330, 300, 1.05], [450, 92, .9], [1160, 100, .95], [1290, 290, 1.1], [1480, 140, 1.3], [70, 470, .9], [1540, 460, .95]].forEach(function (a, i) { o += u.en(a[0] + entre(t, -16, 16), a[1] + entre(t, -16, 16), a[2] * 1.12, vivo(t, i % 2 ? 'mece' : 'flota', pegatina(t, l[i], uno(t, ROPA))), entre(t, -18, 18)); });
+    o += u.en(X(-590), 850, 2.05, bicho(t, { pose: 'parado', brazo: 'arriba', mira: 1 }), e * -7, e < 0) + u.en(X(590), 850, 2, peque(t, { pose: 'salta', brazo: 'arriba', mira: 1 }), e * 8, e > 0);
+    return o + u.en(X(205), 872, 2.35, bicho(t, { pose: 'parado', brazo: uno(t, ['arriba', 'abre']), mira: 1 }), e * 5, e > 0) + u.en(X(-150), 880, 3.05, peque(t, q.con({ pose: uno(t, ['parado', 'salta']), brazo: uno(t, ['arriba', 'abre']), mira: .7 })), e * -4, e < 0);
+  }
+
   L.agrega('chibi', {
+    escena: escena,
     tinta: INK, grosor: 4.5, cel: cel, rostro: rostro, peque: peque, bicho: bicho, conPatas: conPatas, sombraPiso: sombra,
     linea: function (c, w, s) { return '<g stroke="' + mezcla(c, '#ffffff', .3) + '" stroke-width="' + r1(w * .7) + '">' + s + '</g>'; },
     viejo: function (t, s) { return sticker(this(t, s)); }, cosa: function (t, f, a) { return sticker(this(t, f, a)); },
