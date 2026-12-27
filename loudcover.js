@@ -4,7 +4,7 @@
    data-figura también acepta "caricatura" (un paisaje al azar) y "abstracta" (una trama al azar).
    En las caricaturas, data-paleta es el ambiente: 0 día, 1 atardecer, 2 noche, 3 caramelo.
    data-estilo cambia cómo se dibuja la caricatura: tele (el normal), contorno, plano, comic, lapiz, pizarra, recorte, duotono o azar.
-   Hay más estilos en archivos aparte, dentro de estilos/: noventa, retro y chibi.
+   Hay más estilos en archivos aparte, dentro de estilos/: noventa, retro, chibi, vinilo, gotico y editorial.
    data-animar le da movimiento.
    Desde código (también en Node): loudcover({ figura, semilla, paleta, estilo, animar }) devuelve el SVG como texto. */
 (function (raiz) {
@@ -713,10 +713,10 @@
   /* ───── Estilos en archivos aparte ─────
      Cada archivo de estilos/ llama a loudcover.agrega(nombre, {…}) y reemplaza las piezas de "tele" que quiera,
      usando el nombre de la función. Dentro de cada reemplazo, this es la función original. */
-  var K = null, EXTRAS = {}, OTROS = ['noventa', 'retro', 'chibi'];
+  var K = null, EXTRAS = {}, OTROS = ['noventa', 'retro', 'chibi', 'vinilo', 'gotico', 'editorial'];
   function gancho(n, f) { return function () { return (K && K[n] || f).apply(f, arguments); }; }
   rostro = gancho('rostro', rostro); cel = gancho('cel', cel); grad = gancho('grad', grad); linea = gancho('linea', linea); peque = gancho('peque', peque); bicho = gancho('bicho', bicho); conPatas = gancho('conPatas', conPatas); viejo = gancho('viejo', viejo); cosa = gancho('cosa', cosa); sombraPiso = gancho('sombraPiso', sombraPiso);
-  tela = gancho('tela', tela); tvCielo = gancho('tvCielo', tvCielo); tvNube = gancho('tvNube', tvNube); tvSuelo = gancho('tvSuelo', tvSuelo); tvAgua = gancho('tvAgua', tvAgua); tvMonte = gancho('tvMonte', tvMonte); tvMesa = gancho('tvMesa', tvMesa); tvMarco = gancho('tvMarco', tvMarco); tvArbol = gancho('tvArbol', tvArbol);
+  tela = gancho('tela', tela); tvCielo = gancho('tvCielo', tvCielo); tvNube = gancho('tvNube', tvNube); tvSuelo = gancho('tvSuelo', tvSuelo); tvAgua = gancho('tvAgua', tvAgua); tvMonte = gancho('tvMonte', tvMonte); tvMesa = gancho('tvMesa', tvMesa); tvMarco = gancho('tvMarco', tvMarco); tvArbol = gancho('tvArbol', tvArbol); tvPino = gancho('tvPino', tvPino); tvMata = gancho('tvMata', tvMata); tvCasa = gancho('tvCasa', tvCasa); tvEdificio = gancho('tvEdificio', tvEdificio); tvPalacio = gancho('tvPalacio', tvPalacio); tvCactus = gancho('tvCactus', tvCactus); tvPaleta = gancho('tvPaleta', tvPaleta);
 
   function loudcover(o) {
     o = o || {};
@@ -752,7 +752,7 @@
   loudcover.vigila = function (e) {
     if (!raiz.IntersectionObserver) return;
     ojo = ojo || new IntersectionObserver(function (l) { l.forEach(function (q) { q.target.classList.toggle('quieto-lc', !q.isIntersecting); if (q.isIntersecting) mide(q.target); }); });
-    ojo.unobserve(e); ojo.observe(e);
+    e.classList.remove('calmo-lc'); ojo.unobserve(e); ojo.observe(e); // dibujo nuevo, medida nueva
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = loudcover;
   else {

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Loudcover</title>
-<meta name="claude:search" content="Loudcover genera imágenes de portada en SVG: cada vez que se abre la página dibuja una distinta con ruido y azar. Tiene once paisajes de caricatura con personajes (campo, desierto, mar, nieve, espacio, ciudad, fondo del mar, dinosaurios, dulces, castillo y bosque) en cuatro ambientes y once estilos de dibujo (caricatura de los 90, cómic retro con semitonos, chibi con borde de sticker, tele, con personajes de serie animada armados al azar, contorno, plano, cómic, lápiz, pizarra, papel recortado y dos tintas), y seis tramas abstractas en ocho paletas. Puede animarse. Permite elegir figura, estilo, colores y movimiento, ver cuánto tarda y copiar el código o el SVG. Es un generador de fondos o banners aleatorios.">
+<meta name="claude:search" content="Loudcover genera imágenes de portada en SVG: cada vez que se abre la página dibuja una distinta con ruido y azar. Tiene once paisajes de caricatura con personajes (campo, desierto, mar, nieve, espacio, ciudad, fondo del mar, dinosaurios, dulces, castillo y bosque) en cuatro ambientes y catorce estilos de dibujo (caricatura de los 90, cómic retro con semitonos, chibi con borde de sticker, vinilo 3D, gótico de cuadro a cuadro, editorial en tinta y acuarela, tele, con personajes de serie animada armados al azar, contorno, plano, cómic, lápiz, pizarra, papel recortado y dos tintas), y seis tramas abstractas en ocho paletas. Puede animarse. Permite elegir figura, estilo, colores y movimiento, ver cuánto tarda y copiar el código o el SVG. Es un generador de fondos o banners aleatorios.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#171717);--ink:light-dark(#171717,#f3f3f3);--soft:light-dark(#565656,#b4b4b4);--line:light-dark(#cfcfcf,#474747)}
@@ -27,7 +27,7 @@ pre{margin:14px 0;padding:16px;overflow-x:auto;border:1px solid var(--line);font
 </style></head><body>
 <div id="tapa" data-loudcover></div>
 <script src="loudcover.js"></script>
-<script src="estilos/noventa.js"></script><script src="estilos/retro.js"></script><script src="estilos/chibi.js"></script>
+<script src="estilos/noventa.js"></script><script src="estilos/retro.js"></script><script src="estilos/chibi.js"></script><script src="estilos/vinilo.js"></script><script src="estilos/gotico.js"></script><script src="estilos/editorial.js"></script>
 <main>
 <div class="in"><div class="top"><h1>Loudcover</h1><div class="row"><button class="go" id="otra">Otra portada</button><button id="mov" aria-pressed="false">Animar</button><button id="svg">Copiar este SVG</button></div></div>
 <p id="dato" aria-live="polite"></p><p id="quieta" hidden>Tu equipo pide reducir el movimiento, así que aquí la portada queda quieta.</p></div>
@@ -43,7 +43,7 @@ pre{margin:14px 0;padding:16px;overflow-x:auto;border:1px solid var(--line);font
 <script>
 {
 const $=i=>document.getElementById(i),N={caricatura:'Caricatura al azar',campo:'Campo',desierto:'Desierto',mar:'Mar',nieve:'Nieve',espacio:'Espacio',ciudad:'Ciudad',submarino:'Fondo del mar',dinosaurios:'Dinosaurios',dulces:'Dulces',castillo:'Castillo',bosque:'Bosque',abstracta:'Abstracta al azar',papel:'Papel recortado',olas:'Olas',corrientes:'Corrientes',mosaico:'Mosaico',azulejos:'Azulejos',puntos:'Puntos'};
-const E={tele:'Tele',noventa:'Años 90',retro:'Cómic retro',chibi:'Chibi',contorno:'Contorno',plano:'Plano',comic:'Cómic',lapiz:'Lápiz',pizarra:'Pizarra',recorte:'Papel recortado',duotono:'Dos tintas'};
+const E={tele:'Tele',noventa:'Años 90',retro:'Cómic retro',chibi:'Chibi',vinilo:'Vinilo 3D',gotico:'Gótico',editorial:'Editorial',contorno:'Contorno',plano:'Plano',comic:'Cómic',lapiz:'Lápiz',pizarra:'Pizarra',recorte:'Papel recortado',duotono:'Dos tintas'};
 let fig='',pal='',est='tele',anim=false,svg='';
 const extra=()=>loudcover.extras.includes(est);
 const medir=(o)=>{const t=performance.now();svg=loudcover(o);$('tapa').innerHTML=svg;if(anim)loudcover.vigila($('tapa'));const ms=performance.now()-t,u=loudcover.ultima;

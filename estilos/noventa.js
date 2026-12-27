@@ -40,7 +40,7 @@
       function () { return p('M-37 -4L41 -11Q38 38 4 38Q-29 37 -37 -4Z', '#6f1530') + p('M-33 -2L37 -8L34 6L-29 10Z', '#fffff4', ' stroke-width="3"') + p('M-15 29Q3 14 24 26Q17 35 4 35Q-8 35 -15 29Z', '#f0697f', SIN); },
       function () { return p('M-34 2L34 -4L28 21L-27 24Z', '#fffff4') + lin('M-30 13L31 8M-17 1L-15 23M0 0V23M16 -2L15 22', 3); },
       function () { return lin('M-27 6Q2 18 29 2', 6) + p('M-13 12l3 -15l10 1l0 15ZM5 13l2 -14l10 -1l0 13Z', '#fffff4', ' stroke-width="4"'); }
-    ][k]();
+    ][o.pestanas !== undefined && u.luz(piel) < .62 && (k === 0 || k === 4) ? 1 : k]();
     return u.en(x, y, s, g(0, Q + (un ? 13 : 17), B) + e);
   }
 

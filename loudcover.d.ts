@@ -3,7 +3,7 @@ declare namespace loudcover {
   type Abstracta = 'papel' | 'olas' | 'corrientes' | 'mosaico' | 'azulejos' | 'puntos';
   type Estilo = 'tele' | 'contorno' | 'plano' | 'comic' | 'lapiz' | 'pizarra' | 'recorte' | 'duotono';
   /** Van en archivos aparte: hay que importar también 'loudcover/estilos/<nombre>.js'. */
-  type EstiloExtra = 'noventa' | 'retro' | 'chibi';
+  type EstiloExtra = 'noventa' | 'retro' | 'chibi' | 'vinilo' | 'gotico' | 'editorial';
   /** Para portadas que pones tú con innerHTML: pausa el movimiento fuera de la vista y lo detiene en equipos muy lentos. */
   function vigila(elemento: Element): void;
   interface Opciones {

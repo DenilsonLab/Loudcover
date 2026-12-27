@@ -10,6 +10,7 @@ Random SVG cover images, drawn in the browser. No dependencies, no image files.
 | | | |
 |---|---|---|
 | ![Ciudad, años 90](docs/noventa.svg) | ![Espacio, cómic retro](docs/retro.svg) | ![Bosque, chibi](docs/chibi.svg) |
+| ![Campo, vinilo 3D](docs/vinilo.svg) | ![Castillo, gótico](docs/gotico.svg) | ![Ciudad, editorial](docs/editorial.svg) |
 | ![Mar, tele](docs/mar.svg) | ![Dinosaurios, cómic](docs/dinosaurios.svg) | ![Castillo, lápiz](docs/castillo.svg) |
 | ![Fondo del mar, pizarra](docs/submarino.svg) | ![Bosque, papel recortado](docs/bosque.svg) | ![Ciudad, dos tintas](docs/ciudad.svg) |
 | ![Dulces, tele](docs/dulces.svg) | ![Espacio, tele](docs/espacio.svg) | ![Azulejos](docs/azulejos.svg) |
@@ -23,7 +24,7 @@ Random SVG cover images, drawn in the browser. No dependencies, no image files.
 Loudcover dibuja una imagen de portada distinta cada vez que se abre tu página. Usa ruido y azar para decidir las formas, los colores y los personajes, y entrega un SVG que llena el espacio que le des.
 
 - **Rápido:** calcular una portada toma normalmente menos de 1 ms.
-- **Liviano:** un solo archivo de unos 113 KB (36 KB comprimido con gzip). Los estilos extra van aparte y suman 7 a 8 KB cada uno.
+- **Liviano:** un solo archivo de unos 113 KB (36 KB comprimido con gzip). Los estilos extra van aparte y suman 7 a 10 KB cada uno.
 - **Repetible:** la misma semilla, con la misma figura, paleta y estilo, siempre da el mismo dibujo.
 
 El nombre juega con *cloud cover* (cielo nublado), *loud* (ruidoso) y *cover* (portada).
@@ -79,6 +80,9 @@ Todas son opcionales. Lo que no fijes sale al azar, menos el estilo, que es `tel
 | `noventa` | Dibujos animados de los 90 y 2000: formas angulosas, tinta gruesa y dispareja, sonrisas enormes y fondos con pincelada | `estilos/noventa.js` |
 | `retro` | Cómic antiguo: pincel negro, sombras en bloque, puntos de imprenta y pocos colores sobre papel amarillento | `estilos/retro.js` |
 | `chibi` | Cabeza grande y cuerpo chiquito, ojos brillantes, colores pastel y borde de sticker | `estilos/chibi.js` |
+| `vinilo` | Juguetes de vinilo o plastilina: sin líneas, con volumen, brillos y luz de estudio | `estilos/vinilo.js` |
+| `gotico` | Muñecos de cuadro a cuadro: figuras altas y flacas, ojos enormes, costuras, casas chuecas y colores apagados | `estilos/gotico.js` |
+| `editorial` | Caricatura de revista: tinta suelta, achurado y acuarela, con narices grandes y animales de traje | `estilos/editorial.js` |
 
 ```html
 <div data-loudcover data-estilo="chibi" data-animar style="height:60vh"></div>
@@ -177,7 +181,7 @@ Loudcover se hizo con ayuda de [Claude](https://claude.com/claude-code), la IA d
 Loudcover draws a different cover image every time your page opens. It uses noise and randomness to choose the shapes, colors and characters, and produces an SVG that fills the space you give it.
 
 - **Fast:** computing a cover usually takes less than 1 ms.
-- **Small:** a single file of about 113 KB (36 KB gzipped). Extra styles are separate files that add 7 to 8 KB each.
+- **Small:** a single file of about 113 KB (36 KB gzipped). Extra styles are separate files that add 7 to 10 KB each.
 - **Repeatable:** the same seed, with the same figure, palette and style, always gives the same drawing.
 
 The name plays on *cloud cover*, *loud* (as in noise) and *cover* image.
@@ -233,6 +237,9 @@ All of them are optional. Anything you leave out is picked at random, except the
 | `noventa` | 90s and 2000s TV cartoons: angular shapes, thick uneven ink, huge grins and brushed backgrounds | `estilos/noventa.js` |
 | `retro` | Vintage comic: black brush lines, block shadows, halftone dots and few colors on aged paper | `estilos/retro.js` |
 | `chibi` | Big head and tiny body, sparkling eyes, pastel colors and a sticker border | `estilos/chibi.js` |
+| `vinilo` | Vinyl or clay toys: no lines, with volume, highlights and studio light | `estilos/vinilo.js` |
+| `gotico` | Stop-motion puppets: tall thin figures, huge eyes, stitches, crooked houses and muted colors | `estilos/gotico.js` |
+| `editorial` | Magazine caricature: loose ink, hatching and watercolor, with big noses and animals in suits | `estilos/editorial.js` |
 
 ```html
 <div data-loudcover data-estilo="chibi" data-animar style="height:60vh"></div>
