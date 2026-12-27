@@ -1,11 +1,11 @@
 {
   "name": "loudcover",
-  "version": "1.5.0",
-  "description": "Random SVG cover images: cartoon landscapes and abstract patterns, with no dependencies",
+  "version": "2.0.0",
+  "description": "Random SVG cover images: illustrated landscapes and abstract patterns, with no dependencies",
   "main": "loudcover.js",
   "types": "loudcover.d.ts",
   "files": ["loudcover.js", "loudcover.d.ts", "estilos"],
-  "keywords": ["svg", "cover", "hero", "random", "generative", "noise", "cartoon", "background"],
+  "keywords": ["svg", "cover", "hero", "random", "generative", "noise", "landscape", "background"],
   "author": "DenilsonLab",
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/DenilsonLab/Loudcover.git" }

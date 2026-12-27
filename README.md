@@ -9,9 +9,9 @@ Random SVG cover images, drawn in the browser. No dependencies, no image files.
 
 | | | |
 |---|---|---|
-| ![Ciudad, años 90](docs/noventa.svg) | ![Espacio, cómic retro](docs/retro.svg) | ![Bosque, chibi](docs/chibi.svg) |
-| ![Campo, vinilo 3D](docs/vinilo.svg) | ![Castillo, gótico](docs/gotico.svg) | ![Ciudad, editorial](docs/editorial.svg) |
-| ![Mar, tele](docs/mar.svg) | ![Dinosaurios, cómic](docs/dinosaurios.svg) | ![Castillo, lápiz](docs/castillo.svg) |
+| ![Ciudad, años 90](docs/noventa.svg) | ![Espacio, cómic retro](docs/retro.svg) | ![Castillo, chibi](docs/chibi.svg) |
+| ![Mar, vinilo 3D](docs/vinilo.svg) | ![Bosque, gótico](docs/gotico.svg) | ![Campo, editorial](docs/editorial.svg) |
+| ![Mar, tele](docs/mar.svg) | ![Volcán, cómic](docs/volcan.svg) | ![Castillo, lápiz](docs/castillo.svg) |
 | ![Fondo del mar, pizarra](docs/submarino.svg) | ![Bosque, papel recortado](docs/bosque.svg) | ![Ciudad, dos tintas](docs/ciudad.svg) |
 | ![Dulces, tele](docs/dulces.svg) | ![Espacio, tele](docs/espacio.svg) | ![Azulejos](docs/azulejos.svg) |
 
@@ -21,11 +21,11 @@ Random SVG cover images, drawn in the browser. No dependencies, no image files.
 
 ### Qué es
 
-Loudcover dibuja una imagen de portada distinta cada vez que se abre tu página. Usa ruido y azar para decidir las formas, los colores y los personajes, y entrega un SVG que llena el espacio que le des.
+Loudcover dibuja una imagen de portada distinta cada vez que se abre tu página. Usa ruido y azar para decidir las formas, los colores y el paisaje, y entrega un SVG que llena el espacio que le des.
 
 - **Rápido:** calcular una portada toma normalmente entre 1 y 8 ms, según el estilo.
 - **Hecho a mano:** el mismo ruido mueve un poco cada trazo y arma el grano del papel, así nada queda recto ni liso.
-- **Liviano:** un solo archivo de unos 130 KB (42 KB comprimido con gzip). Los estilos extra van aparte y suman 8 a 12 KB cada uno.
+- **Liviano:** un solo archivo de unos 100 KB (33 KB comprimido con gzip). Los estilos extra van aparte y suman 3 a 6 KB comprimidos cada uno.
 - **Repetible:** la misma semilla, con la misma figura, paleta y estilo, siempre da el mismo dibujo.
 
 El nombre juega con *cloud cover* (cielo nublado), *loud* (ruidoso) y *cover* (portada).
@@ -48,7 +48,7 @@ Todas son opcionales. Lo que no fijes sale al azar, menos el estilo, que es `tel
 | Atributo | Qué hace | Ejemplo |
 |---|---|---|
 | `data-figura` | Elige qué se dibuja | `data-figura="mar"` |
-| `data-estilo` | Elige cómo se dibuja la caricatura | `data-estilo="comic"` |
+| `data-estilo` | Elige cómo se dibuja el paisaje | `data-estilo="comic"` |
 | `data-animar` | Le da movimiento | `data-animar` |
 | `data-paleta` | Elige los colores o el ambiente | `data-paleta="2"` |
 | `data-semilla` | Fija el dibujo, con un número desde 1 | `data-semilla="7"` |
@@ -57,14 +57,14 @@ Todas son opcionales. Lo que no fijes sale al azar, menos el estilo, que es `tel
 
 | Familia | Una al azar | Figuras |
 |---|---|---|
-| Paisajes de caricatura | `caricatura` | `campo`, `desierto`, `mar`, `nieve`, `espacio`, `ciudad`, `submarino`, `dinosaurios`, `dulces`, `castillo`, `bosque` |
+| Paisajes | `paisaje` | `campo`, `desierto`, `mar`, `nieve`, `espacio`, `ciudad`, `submarino`, `volcan`, `dulces`, `castillo`, `bosque` |
 | Tramas abstractas | `abstracta` | `papel`, `olas`, `corrientes`, `mosaico`, `azulejos`, `puntos` |
 
-**Valores de `data-estilo`** (solo para caricaturas)
+**Valores de `data-estilo`** (solo para paisajes)
 
 | Valor | Cómo se ve |
 |---|---|
-| `tele` | El normal. Como una serie animada: personajes inventados al azar, con cara, ropa y pose, sobre fondos pintados |
+| `tele` | El normal. Como el fondo de una serie animada: línea gruesa adelante y lejanía pintada |
 | `contorno` | Colores planos con línea oscura |
 | `plano` | Sin líneas |
 | `comic` | Línea gruesa, puntos de imprenta y rayos en el cielo |
@@ -74,16 +74,16 @@ Todas son opcionales. Lo que no fijes sale al azar, menos el estilo, que es `tel
 | `duotono` | Impreso con dos tintas |
 | `azar` | Uno distinto cada vez |
 
-**Estilos extra.** Cada uno tiene sus personajes y arma la escena a su manera, con el paisaje que elijas de fondo. Van en archivos aparte, para que tu página cargue solo el que usa:
+**Estilos extra.** Cada uno arma y pinta los mismos paisajes a su manera. Van en archivos aparte, para que tu página cargue solo el que usa:
 
 | Valor | Cómo se ve | Archivo |
 |---|---|---|
-| `noventa` | Dibujos animados de los 90 y 2000: cámara apenas chueca, personajes angulosos, tinta gruesa y dispareja y fondos con pincelada | `estilos/noventa.js` |
-| `retro` | Página de cómic antiguo sin texto: tres viñetas, línea de pincel, puntos de imprenta y pocos colores sobre papel crema | `estilos/retro.js` |
-| `chibi` | Stickers sobre un paisaje: cabezas grandes y cuerpos chiquitos, ojos brillantes, colores pastel y borde blanco | `estilos/chibi.js` |
-| `vinilo` | Muñecos de vinilo y plastilina al aire libre: formas redondas, volumen suave y marcas de dedos | `estilos/vinilo.js` |
-| `gotico` | Cuento de otoño con muñecos de cuadro a cuadro: ojos grandes, costuras, faroles y hojas que caen | `estilos/gotico.js` |
-| `editorial` | Lámina de libro: cabezas grandes, narices exageradas y animales de traje, en tinta y acuarela sobre papel | `estilos/editorial.js` |
+| `noventa` | Fondos de los dibujos animados de los 90 y 2000: cámara apenas chueca, formas angulosas, tinta gruesa y pincelada | `estilos/noventa.js` |
+| `retro` | Página de cómic antiguo sin texto: el paisaje en una viñeta grande y dos acercamientos, con puntos de imprenta y pocos colores | `estilos/retro.js` |
+| `chibi` | Paisaje pastel con pegatinas de borde blanco, arcoíris y brillos | `estilos/chibi.js` |
+| `vinilo` | Maqueta de vinilo y plastilina: formas redondas, casi sin líneas, con volumen suave | `estilos/vinilo.js` |
+| `gotico` | Cuento de otoño: cerros enroscados, casas chuecas, faroles y hojas que caen | `estilos/gotico.js` |
+| `editorial` | Lámina de libro en tinta y acuarela, con el papel a la vista en los bordes | `estilos/editorial.js` |
 
 ```html
 <div data-loudcover data-estilo="chibi" data-animar style="height:60vh"></div>
@@ -95,11 +95,11 @@ Si olvidas la última línea, `loudcover.js` busca el archivo en la carpeta `est
 
 **Movimiento**
 
-Con `data-animar` las nubes avanzan, las olas se mecen, los personajes saltan y parpadean, y los autos pasan. Las tramas abstractas también se mueven. Es solo CSS: se detiene cuando la portada no está a la vista, queda quieta si el equipo es muy lento y no se activa si la persona pidió menos movimiento en su equipo.
+Con `data-animar` las nubes avanzan, las olas y los árboles se mecen, el molino gira y los autos pasan. Las tramas abstractas también se mueven. Es solo CSS: se detiene cuando la portada no está a la vista, queda quieta si el equipo es muy lento y no se activa si la persona pidió menos movimiento en su equipo.
 
 **Valores de `data-paleta`**
 
-- En las caricaturas es el ambiente: `0` día, `1` atardecer, `2` noche, `3` caramelo. En `espacio` son cuatro combinaciones de colores.
+- En los paisajes es el ambiente: `0` día, `1` atardecer, `2` noche, `3` caramelo. En `espacio` son cuatro combinaciones de colores.
 - En las tramas abstractas es una de las ocho paletas, de `0` a `7`.
 
 Por ejemplo, un mar de noche, animado y siempre distinto:
@@ -122,7 +122,7 @@ import { useState } from 'react';
 import loudcover from 'loudcover';
 
 export function Portada() {
-  const [svg] = useState(() => loudcover({ figura: 'caricatura', animar: true }));
+  const [svg] = useState(() => loudcover({ figura: 'paisaje', animar: true }));
   return <div style={{ height: '60vh' }} dangerouslySetInnerHTML={{ __html: svg }} />;
 }
 ```
@@ -145,7 +145,7 @@ En Node, por ejemplo para guardar un archivo:
 const fs = require('fs');
 const loudcover = require('./loudcover.js');
 
-fs.writeFileSync('portada.svg', loudcover({ figura: 'caricatura' }));
+fs.writeFileSync('portada.svg', loudcover({ figura: 'paisaje' }));
 ```
 
 ### Probar la demo
@@ -179,11 +179,11 @@ Loudcover se hizo con ayuda de [Claude](https://claude.com/claude-code), la IA d
 
 ### What it is
 
-Loudcover draws a different cover image every time your page opens. It uses noise and randomness to choose the shapes, colors and characters, and produces an SVG that fills the space you give it.
+Loudcover draws a different cover image every time your page opens. It uses noise and randomness to choose the shapes, the colors and the landscape, and produces an SVG that fills the space you give it.
 
 - **Fast:** computing a cover usually takes 1 to 8 ms, depending on the style.
 - **Hand-drawn feel:** the same noise nudges every stroke and builds the paper grain, so nothing looks perfectly straight or flat.
-- **Small:** a single file of about 130 KB (42 KB gzipped). Extra styles are separate files that add 8 to 12 KB each.
+- **Small:** a single file of about 100 KB (33 KB gzipped). Extra styles are separate files that add 3 to 6 KB gzipped each.
 - **Repeatable:** the same seed, with the same figure, palette and style, always gives the same drawing.
 
 The name plays on *cloud cover*, *loud* (as in noise) and *cover* image.
@@ -206,7 +206,7 @@ All of them are optional. Anything you leave out is picked at random, except the
 | Attribute | What it does | Example |
 |---|---|---|
 | `data-figura` | Chooses what is drawn | `data-figura="mar"` |
-| `data-estilo` | Chooses how the cartoon is drawn | `data-estilo="comic"` |
+| `data-estilo` | Chooses how the landscape is drawn | `data-estilo="comic"` |
 | `data-animar` | Adds movement | `data-animar` |
 | `data-paleta` | Chooses the colors or the mood | `data-paleta="2"` |
 | `data-semilla` | Fixes the drawing (the seed), with a number from 1 up | `data-semilla="7"` |
@@ -215,14 +215,14 @@ All of them are optional. Anything you leave out is picked at random, except the
 
 | Family | Pick one at random | Figures |
 |---|---|---|
-| Cartoon landscapes | `caricatura` | `campo` (countryside), `desierto` (desert), `mar` (sea), `nieve` (snow), `espacio` (space), `ciudad` (city), `submarino` (under the sea), `dinosaurios` (dinosaurs), `dulces` (sweets), `castillo` (castle), `bosque` (forest) |
+| Landscapes | `paisaje` | `campo` (countryside), `desierto` (desert), `mar` (sea), `nieve` (snow), `espacio` (space), `ciudad` (city), `submarino` (under the sea), `volcan` (volcano), `dulces` (sweets), `castillo` (castle), `bosque` (forest) |
 | Abstract patterns | `abstracta` | `papel` (cut paper), `olas` (waves), `corrientes` (currents), `mosaico` (mosaic), `azulejos` (tiles), `puntos` (dots) |
 
-**Values for `data-estilo`** (cartoons only)
+**Values for `data-estilo`** (landscapes only)
 
 | Value | How it looks |
 |---|---|
-| `tele` | The default. Like an animated TV show: characters made up at random, with faces, clothes and poses, over painted backgrounds |
+| `tele` | The default. Like the background of an animated show: thick lines up front and a painted distance |
 | `contorno` | Flat colors with a dark outline |
 | `plano` | Flat, with no lines |
 | `comic` | Thick lines, print dots and rays in the sky |
@@ -232,16 +232,16 @@ All of them are optional. Anything you leave out is picked at random, except the
 | `duotono` | Printed with two inks |
 | `azar` | A different one each time |
 
-**Extra styles.** Each one has its own characters and stages the scene its own way, with the landscape you pick as the backdrop. They live in separate files, so your page only loads the one it uses:
+**Extra styles.** Each one stages and paints the same landscapes its own way. They live in separate files, so your page only loads the one it uses:
 
 | Value | What it looks like | File |
 |---|---|---|
-| `noventa` | 90s and 2000s TV cartoons: slightly tilted camera, angular characters, thick uneven ink and brushed backgrounds | `estilos/noventa.js` |
-| `retro` | Vintage comic page with no text: three panels, brush lines, halftone dots and few colors on cream paper | `estilos/retro.js` |
-| `chibi` | Stickers over a landscape: big heads and tiny bodies, sparkling eyes, pastel colors and white borders | `estilos/chibi.js` |
-| `vinilo` | Vinyl and clay toys outdoors: round shapes, soft volume and finger marks | `estilos/vinilo.js` |
-| `gotico` | Autumn tale with stop-motion puppets: big eyes, stitches, lanterns and falling leaves | `estilos/gotico.js` |
-| `editorial` | Book plate: big heads, exaggerated noses and animals in suits, in ink and watercolor on paper | `estilos/editorial.js` |
+| `noventa` | Backgrounds from 90s and 2000s cartoons: slightly tilted camera, angular shapes, thick ink and brush strokes | `estilos/noventa.js` |
+| `retro` | Vintage comic page with no text: the landscape in one big panel plus two close-ups, with halftone dots and few colors | `estilos/retro.js` |
+| `chibi` | Pastel landscape with white-bordered stickers, rainbows and sparkles | `estilos/chibi.js` |
+| `vinilo` | Vinyl and clay diorama: round shapes, almost no lines, soft volume | `estilos/vinilo.js` |
+| `gotico` | Autumn tale: curled hills, crooked houses, lanterns and falling leaves | `estilos/gotico.js` |
+| `editorial` | Book plate in ink and watercolor, with bare paper showing at the edges | `estilos/editorial.js` |
 
 ```html
 <div data-loudcover data-estilo="chibi" data-animar style="height:60vh"></div>
@@ -253,11 +253,11 @@ If you leave out the last line, `loudcover.js` looks for the file in the `estilo
 
 **Movement**
 
-With `data-animar`, clouds drift, waves sway, characters jump and blink, and cars drive by. Abstract patterns move too. It is only CSS: it stops when the cover is out of view, stays still if the device is very slow, and stays off for people who asked their device for less motion.
+With `data-animar`, clouds drift, waves and trees sway, the windmill turns and cars drive by. Abstract patterns move too. It is only CSS: it stops when the cover is out of view, stays still if the device is very slow, and stays off for people who asked their device for less motion.
 
 **Values for `data-paleta`**
 
-- For cartoons it is the mood: `0` day, `1` sunset, `2` night, `3` candy. For `espacio` they are four color schemes.
+- For landscapes it is the mood: `0` day, `1` sunset, `2` night, `3` candy. For `espacio` they are four color schemes.
 - For abstract patterns it is one of eight palettes, from `0` to `7`.
 
 For example, an animated sea at night that is different every time:
@@ -280,7 +280,7 @@ import { useState } from 'react';
 import loudcover from 'loudcover';
 
 export function Cover() {
-  const [svg] = useState(() => loudcover({ figura: 'caricatura', animar: true }));
+  const [svg] = useState(() => loudcover({ figura: 'paisaje', animar: true }));
   return <div style={{ height: '60vh' }} dangerouslySetInnerHTML={{ __html: svg }} />;
 }
 ```
@@ -303,7 +303,7 @@ In Node, for example to save a file:
 const fs = require('fs');
 const loudcover = require('./loudcover.js');
 
-fs.writeFileSync('cover.svg', loudcover({ figura: 'caricatura' }));
+fs.writeFileSync('cover.svg', loudcover({ figura: 'paisaje' }));
 ```
 
 ### Try the demo

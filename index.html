@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Loudcover</title>
-<meta name="claude:search" content="Loudcover genera imágenes de portada en SVG: cada vez que se abre la página dibuja una distinta con ruido y azar. Tiene once paisajes de caricatura con personajes (campo, desierto, mar, nieve, espacio, ciudad, fondo del mar, dinosaurios, dulces, castillo y bosque) en cuatro ambientes y catorce estilos de dibujo (caricatura de los 90, cómic retro con semitonos, chibi con borde de sticker, vinilo 3D, gótico de cuadro a cuadro, editorial en tinta y acuarela, tele, con personajes de serie animada armados al azar, contorno, plano, cómic, lápiz, pizarra, papel recortado y dos tintas), y seis tramas abstractas en ocho paletas. Puede animarse. Permite elegir figura, estilo, colores y movimiento, ver cuánto tarda y copiar el código o el SVG. Es un generador de fondos o banners aleatorios.">
+<meta name="claude:search" content="Loudcover genera imágenes de portada en SVG: cada vez que se abre la página dibuja una distinta con ruido y azar. Tiene once paisajes ilustrados, sin personajes (campo, desierto, mar, nieve, espacio, ciudad, fondo del mar, volcán, dulces, castillo y bosque), en cuatro ambientes y catorce estilos de dibujo (tele, años 90, cómic retro de tres viñetas, chibi con pegatinas, vinilo 3D, gótico de otoño, acuarela editorial, contorno, plano, cómic, lápiz, pizarra, papel recortado y dos tintas), y seis tramas abstractas en ocho paletas. Puede animarse. Permite elegir figura, estilo, colores y movimiento, ver cuánto tarda y copiar el código o el SVG. Es un generador de fondos o banners aleatorios.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#171717);--ink:light-dark(#171717,#f3f3f3);--soft:light-dark(#565656,#b4b4b4);--line:light-dark(#cfcfcf,#474747)}
@@ -32,17 +32,17 @@ pre{margin:14px 0;padding:16px;overflow-x:auto;border:1px solid var(--line);font
 <div class="in"><div class="top"><h1>Loudcover</h1><div class="row"><button class="go" id="otra">Otra portada</button><button id="mov" aria-pressed="false">Animar</button><button id="svg">Copiar este SVG</button></div></div>
 <p id="dato" aria-live="polite"></p><p id="quieta" hidden>Tu equipo pide reducir el movimiento, así que aquí la portada queda quieta.</p></div>
 <div class="in" id="sest"><h2>Estilo de dibujo</h2><p id="pest"></p><div class="fila" id="est"></div></div>
-<div class="in" id="figs"><h2>Paisajes de caricatura</h2><div class="fila" id="car"></div><h2 class="sig">Tramas abstractas</h2><div class="fila" id="abs"></div><button id="todas" data-f="" aria-pressed="true">Usar todas al azar</button></div>
+<div class="in" id="figs"><h2>Paisajes</h2><div class="fila" id="car"></div><h2 class="sig">Tramas abstractas</h2><div class="fila" id="abs"></div><button id="todas" data-f="" aria-pressed="true">Usar todas al azar</button></div>
 <div class="in"><h2 id="tpal">Colores</h2><div id="pals"></div></div>
 <div class="in" style="padding-bottom:56px"><h2>Ponla en tu página</h2>
-<p style="margin-top:8px;max-width:66ch">Guarda el código como loudcover.js y pega esto donde va la portada. Cada visita dibuja una distinta. Lo que elegiste arriba queda fijo aquí. Con <code>data-figura="caricatura"</code> salen solo paisajes, todos distintos.</p>
+<p style="margin-top:8px;max-width:66ch">Guarda el código como loudcover.js y pega esto donde va la portada. Cada visita dibuja una distinta. Lo que elegiste arriba queda fijo aquí. Con <code>data-figura="paisaje"</code> salen solo paisajes, todos distintos.</p>
 <p id="exp" style="margin-top:8px;max-width:66ch" hidden></p>
 <pre><code id="uso"></code></pre>
 <div class="row"><button class="go" id="js">Copiar loudcover.js</button><button id="ex" hidden></button><button id="html">Copiar el HTML</button><span id="aviso" aria-live="polite"></span></div></div>
 </main>
 <script>
 {
-const $=i=>document.getElementById(i),N={caricatura:'Caricatura al azar',campo:'Campo',desierto:'Desierto',mar:'Mar',nieve:'Nieve',espacio:'Espacio',ciudad:'Ciudad',submarino:'Fondo del mar',dinosaurios:'Dinosaurios',dulces:'Dulces',castillo:'Castillo',bosque:'Bosque',abstracta:'Abstracta al azar',papel:'Papel recortado',olas:'Olas',corrientes:'Corrientes',mosaico:'Mosaico',azulejos:'Azulejos',puntos:'Puntos'};
+const $=i=>document.getElementById(i),N={paisaje:'Paisaje al azar',campo:'Campo',desierto:'Desierto',mar:'Mar',nieve:'Nieve',espacio:'Espacio',ciudad:'Ciudad',submarino:'Fondo del mar',volcan:'Volcán',dulces:'Dulces',castillo:'Castillo',bosque:'Bosque',abstracta:'Abstracta al azar',papel:'Papel recortado',olas:'Olas',corrientes:'Corrientes',mosaico:'Mosaico',azulejos:'Azulejos',puntos:'Puntos'};
 const E={tele:'Tele',noventa:'Años 90',retro:'Cómic retro',chibi:'Chibi',vinilo:'Vinilo 3D',gotico:'Gótico',editorial:'Editorial',contorno:'Contorno',plano:'Plano',comic:'Cómic',lapiz:'Lápiz',pizarra:'Pizarra',recorte:'Papel recortado',duotono:'Dos tintas'};
 let fig='',pal='',est='tele',anim=false,svg='';
 const extra=()=>loudcover.extras.includes(est);
@@ -52,8 +52,8 @@ const medir=(o)=>{const t=performance.now();svg=loudcover(o);$('tapa').innerHTML
 // Cada miniatura es la portada actual en otro estilo
 const estilos=u=>{$('pest').textContent=u.estilo?'':'Ahora ves una trama abstracta. Al tocar un estilo cambia a un paisaje.';const o=u.estilo?{figura:u.figura,semilla:u.semilla,paleta:u.paleta}:{figura:'campo',semilla:u.semilla,paleta:0};
   $('est').innerHTML=Object.keys(E).map(x=>`<button data-e="${x}" aria-pressed="${x===est}"><i>${loudcover({...o,estilo:x})}</i>${E[x]}</button>`).join('')+`<button class="az" data-e="azar" aria-pressed="${est==='azar'}"><i>Al azar</i>Un estilo distinto cada vez</button>`;loudcover.ultima=u};
-const toon=f=>f==='caricatura'||loudcover.caricaturas.includes(f);
-const minis=()=>{const u=loudcover.ultima;for(const [id,l] of [['car',['caricatura',...loudcover.caricaturas]],['abs',['abstracta',...loudcover.abstractas]]])$(id).innerHTML=l.map((f,i)=>`<button data-f="${f}" aria-pressed="${f===fig}"><i>${loudcover({figura:f,paleta:pal!==''&&toon(f)===toon(fig)?pal:id==='car'?[1,0,1,0,2,0,3,0,2,3,0,0][i]:i,estilo:est==='azar'?'tele':est})}</i>${N[f]}</button>`).join('');loudcover.ultima=u};
+const toon=f=>f==='paisaje'||loudcover.paisajes.includes(f);
+const minis=()=>{const u=loudcover.ultima;for(const [id,l] of [['car',['paisaje',...loudcover.paisajes]],['abs',['abstracta',...loudcover.abstractas]]])$(id).innerHTML=l.map((f,i)=>`<button data-f="${f}" aria-pressed="${f===fig}"><i>${loudcover({figura:f,paleta:pal!==''&&toon(f)===toon(fig)?pal:id==='car'?[1,0,1,0,2,0,3,0,2,3,0,0][i]:i,estilo:est==='azar'?'tele':est})}</i>${N[f]}</button>`).join('');loudcover.ultima=u};
 const colores=()=>{const t=toon(fig);$('tpal').textContent=t?'Ambiente':'Colores';if(!fig){$('pals').innerHTML='<p>Elige un paisaje o una trama para fijar sus colores. Ahora también salen al azar.</p>';return}
   const l=t?loudcover.tonos[fig]||loudcover.tonos.campo:loudcover.paletas;$('pals').innerHTML=`<button class="t" data-p="" aria-pressed="${pal===''}">Al azar</button>`+l.map((c,i)=>`<button data-p="${i}"${t?'':` aria-label="Paleta ${i+1}"`} aria-pressed="${pal===String(i)}">${c.slice(0,5).map(x=>`<i style="background:${x}"></i>`).join('')}${t?`<b>${loudcover.ambientes[i]}</b>`:''}</button>`).join('')};
 // Si la portada quedó arriba, fuera de la vista, sube a mostrarla
