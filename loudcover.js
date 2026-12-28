@@ -1,12 +1,15 @@
 /* Loudcover: portadas SVG al azar, sin dependencias. Licencia MIT, (c) 2026 DenilsonLab.
-   Uso:  <div data-loudcover style="height:60vh"></div> y, justo después, este archivo como script.
-   Opcional en el div: data-figura="olas" data-semilla="7" data-paleta="2"
+   https://github.com/DenilsonLab/Loudcover
+   Uso:  <div data-loudcover style="height:60vh"></div> y este archivo como script, en cualquier parte de la página.
+   Lo que haya dentro del div (un título, un botón) queda encima del dibujo.
+   Opcional en el div: data-figura="olas" data-semilla="7" data-paleta="2". La semilla puede ser un número o un texto.
    data-figura también acepta "paisaje" (un paisaje al azar) y "abstracta" (una trama al azar).
    En los paisajes, data-paleta es el ambiente: 0 día, 1 atardecer, 2 noche, 3 caramelo.
    data-estilo cambia cómo se dibuja el paisaje: tele (el normal), contorno, plano, comic, lapiz, pizarra, recorte, duotono o azar.
    Hay más estilos en archivos aparte, dentro de estilos/: noventa, retro, chibi, vinilo, gotico y editorial.
    data-animar le da movimiento.
-   Desde código (también en Node): loudcover({ figura, semilla, paleta, estilo, animar }) devuelve el SVG como texto. */
+   Desde código: loudcover({ figura, semilla, paleta, estilo, animar }) devuelve el SVG como texto (también en Node),
+   y loudcover.pinta() dibuja las portadas que se agregaron a la página después de cargar. */
 (function (raiz) {
   var W = 1600, H = 900, PALETAS = [
     ['#0b3c49', '#16697a', '#489fb5', '#f2c14e', '#f78154'],
@@ -621,12 +624,23 @@
     tvAgua: function (t, y, c) { return agua(y, c); }, tvMonte: monte, tvMesa: mesa, tvArbol: arbol, tvPino: pino, tvMata: function (t, w, c) { return p(esponja(t, 0, -w * .3, w, w * .5, 8), c); }, tvCasa: casa, tvEdificio: function (t, w, h, c, noc) { return edificio(t, w, h, c, noc); }, tvPalacio: palacio, tvCactus: cactus, tvPaleta: paletaDulce
   };
 
+  // Avisa una vez por la consola cuando una opción no existe, y sigue con algo al azar
+  var dicho = {};
+  function avisa(m) { if (!dicho[m] && typeof console !== 'undefined') { dicho[m] = 1; console.warn('Loudcover: ' + m); } }
+  // Un número entero se usa tal cual. Un texto, como la dirección de un artículo, se convierte en número
+  function numero(v) {
+    var n = +v, i, h = 7; if (v === undefined || v === null || v === '' || v === false || n === 0) return 1 + piso(Math.random() * 999999); if (n > 0 && n < 1e9 && n === piso(n)) return n;
+    v = String(v); for (i = 0; i < v.length; i++) h = Math.imul(h, 31) + v.charCodeAt(i) | 0; return 1 + (h >>> 0) % 999999999;
+  }
+
   function loudcover(o) {
     o = o || {}; if (o.figura === 'caricatura' || o.figura === 'dinosaurios') o = Object.assign({}, o, { figura: o.figura === 'caricatura' ? 'paisaje' : 'volcan' }); // nombres de antes
-    var s = o.semilla ? +o.semilla : 1 + piso(Math.random() * 999999), t = herramientas(s), A = Object.keys(FIGURAS), E = Object.keys(TELE), n = o.figura === 'paisaje' ? E : o.figura === 'abstracta' ? A : A.concat(E), a = t.azar(), b = t.azar();
+    var s = numero(o.semilla), t = herramientas(s), A = Object.keys(FIGURAS), E = Object.keys(TELE), n = o.figura === 'paisaje' ? E : o.figura === 'abstracta' ? A : A.concat(E), a = t.azar(), b = t.azar();
     var f = A.concat(E).indexOf(o.figura) >= 0 ? o.figura : n[piso(a * n.length)], P = TONOS[f] || PALETAS;
-    var q = o.paleta === undefined || o.paleta === '' ? piso(b * P.length) : (+o.paleta || 0) % P.length, c = P[q];
+    var q = o.paleta === undefined || o.paleta === '' ? piso(b * P.length) : Math.abs(piso(+o.paleta) || 0) % P.length, c = P[q];
+    if (o.figura && f !== o.figura && o.figura !== 'paisaje' && o.figura !== 'abstracta') avisa('no existe la figura "' + o.figura + '". Las que hay: paisaje, abstracta, ' + A.concat(E).join(', '));
     var toon = !!TELE[f], an = !(o.animar === undefined || o.animar === null || o.animar === false || o.animar === 'no' || o.animar === 'false'), e = toon ? (ESTILOS.indexOf(o.estilo) >= 0 ? o.estilo : o.estilo === 'azar' ? ESTILOS[piso(t.h(3, 71) * ESTILOS.length)] : 'tele') : null, x;
+    if (toon && o.estilo && o.estilo !== 'azar' && e !== o.estilo) avisa(OTROS.indexOf(o.estilo) >= 0 ? 'para el estilo "' + o.estilo + '" falta cargar estilos/' + o.estilo + '.js' : 'no existe el estilo "' + o.estilo + '". Los que hay: ' + ESTILOS.concat(OTROS.filter(function (n) { return ESTILOS.indexOf(n) < 0; })).join(', ') + ', azar');
     t.anima = an; t.n = 0; t.est = e; t.defs = {}; t.nd = 0; t.pre = 'lc' + s + f.slice(0, 3) + q + (e === 'tele' ? 't' : e) + '-';
     K = e === 'tele' ? {} : EXTRAS[e] || null;
     if (K) {
@@ -667,15 +681,41 @@
     ojo = ojo || new IntersectionObserver(function (l) { l.forEach(function (q) { q.target.classList.toggle('quieto-lc', !q.isIntersecting); if (q.isIntersecting) mide(q.target); }); });
     e.classList.remove('calmo-lc'); ojo.unobserve(e); ojo.observe(e); // dibujo nuevo, medida nueva
   };
+  // Dibuja en un elemento. Si está vacío lo llena; si trae contenido, el dibujo va detrás y el contenido queda encima
+  function dibuja(e) {
+    var d = e.lcEn, s = loudcover(e.dataset);
+    if (!d || (d !== e && d.parentNode !== e)) {
+      d = e; if (e.firstElementChild || e.textContent.trim()) {
+        d = document.createElement('div'); d.setAttribute('aria-hidden', 'true'); d.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;overflow:hidden;border-radius:inherit';
+        if (raiz.getComputedStyle(e).position === 'static') e.style.position = 'relative'; e.style.isolation = 'isolate'; e.insertBefore(d, e.firstChild);
+      }
+      e.lcEn = d;
+    }
+    d.innerHTML = s; loudcover.vigila(e);
+  }
+  var espera = [], base = '', pedido = {};
+  function falta(e) { var n = e.dataset.estilo; return OTROS.indexOf(n) >= 0 && !EXTRAS[n] && pedido[n] !== 'no'; }
+  function sinDibujar(e) { return !e.lcEn && espera.indexOf(e) < 0; }
+  // pinta() dibuja lo que falta en la página; pinta(elemento) lo dibuja de nuevo. Los estilos extra que no estén, los busca al lado de este archivo
+  loudcover.pinta = function (e) {
+    if (typeof document === 'undefined') return;
+    (e ? [e] : [].slice.call(document.querySelectorAll('[data-loudcover],[data-portada]')).filter(sinDibujar)).forEach(function (e) { if (!falta(e)) dibuja(e); else if (espera.indexOf(e) < 0) espera.push(e); });
+    if (espera.length) cuando(busca);
+  };
+  loudcover.listo = function () { espera = espera.filter(function (e) { if (falta(e)) return true; dibuja(e); }); };
+  function busca() {
+    espera.forEach(function (e) {
+      var n = e.dataset.estilo, s; if (pedido[n]) return; pedido[n] = 'si'; function nada() { pedido[n] = 'no'; loudcover.listo(); }
+      if (!base) return nada(); s = document.createElement('script'); s.src = base + 'estilos/' + n + '.js'; s.onerror = nada; document.head.appendChild(s);
+    });
+  }
+  // Espera a que la página termine de leerse, junto con los scripts que trae
+  function cuando(f) { var ya; function g() { if (!ya) { ya = 1; f(); } } if (document.readyState === 'complete') return f(); document.addEventListener('DOMContentLoaded', g); raiz.addEventListener('load', g); }
+
   if (typeof module !== 'undefined' && module.exports) module.exports = loudcover;
+  else if (raiz.loudcover && raiz.loudcover.pinta) raiz.loudcover.pinta(); // el archivo está dos veces en la página
   else {
-    raiz.loudcover = loudcover;
-    var base = (document.currentScript && document.currentScript.src || '').replace(/[^\/]*$/, ''), cajas = [].slice.call(document.querySelectorAll('[data-loudcover],[data-portada]')), pinta = function (e) { e.innerHTML = loudcover(e.dataset); loudcover.vigila(e); };
-    var falta = function (e) { return OTROS.indexOf(e.dataset.estilo) >= 0 && !EXTRAS[e.dataset.estilo]; }, espera = cajas.filter(falta);
-    cajas.forEach(function (e) { if (!falta(e)) pinta(e); });
-    loudcover.listo = function () { espera = espera.filter(function (e) { if (falta(e)) return true; pinta(e); }); };
-    // Si la página pide un estilo y no trae su archivo, lo busca al lado de este. Si no llega, dibuja con tele
-    var busca = function () { var ya = {}; espera.forEach(function (e) { var n = e.dataset.estilo, s; if (ya[n]) return; ya[n] = 1; s = document.createElement('script'); s.src = base + 'estilos/' + n + '.js'; s.onerror = function () { espera = espera.filter(function (e) { if (e.dataset.estilo !== n) return true; pinta(e); }); }; document.head.appendChild(s); }); };
-    if (espera.length) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', busca); else busca(); }
+    raiz.loudcover = loudcover; base = (document.currentScript && document.currentScript.src || '').replace(/[?#].*$/, '').replace(/[^\/]*$/, '');
+    loudcover.pinta(); if (document.readyState !== 'complete') cuando(function () { loudcover.pinta(); }); // lo que ya está arriba sale al tiro; el resto, al terminar de leer la página
   }
 })(typeof window !== 'undefined' ? window : this);

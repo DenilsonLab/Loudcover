@@ -2,6 +2,7 @@
    Tinta gruesa y dispareja, formas angulosas, cámara apenas chueca y pincelada de gouache.
    Se carga después de loudcover.js y se usa con data-estilo="noventa". */
 (function (L) {
+  if (!L) { console.error('Loudcover: carga loudcover.js antes que los archivos de estilos/'); return; }
   var u = L.util, p = u.p, lin = u.lin, uno = u.uno, entre = u.entre, r = u.r, r1 = u.r1, SIN = u.SIN, W = u.W, H = u.H, mezcla = u.mezcla, osc = u.osc, cla = u.cla, vivo = u.vivo;
   var INK = '#3d2730';
   function g(x, y, s, giro, esp) { return '<g transform="translate(' + r1(x) + ' ' + r1(y) + ')' + (giro ? ' rotate(' + r(giro) + ')' : '') + (esp ? ' scale(-1 1)' : '') + '">' + s + '</g>'; }

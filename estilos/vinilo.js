@@ -2,6 +2,7 @@
    Casi sin líneas: el volumen sale de degradados con luz principal, sombra cálida y luz de borde.
    Se carga después de loudcover.js y se usa con data-estilo="vinilo". */
 (function (L) {
+  if (!L) { console.error('Loudcover: carga loudcover.js antes que los archivos de estilos/'); return; }
   var u = L.util, p = u.p, lin = u.lin, OV = u.OV, uno = u.uno, entre = u.entre, r = u.r, r1 = u.r1, SIN = u.SIN, W = u.W, vivo = u.vivo, mezcla = u.mezcla;
   var OSCURO = '#4b2238', ROPA = ['#ff6f59', '#ffc145', '#35b0ab', '#f0628a', '#5b7cfa', '#7bc86c', '#9a6ae0'];
   function def(t, k, f) { if (!t.defs[k]) { var n = t.pre + t.nd++; t.defs[k] = [n, f(n)]; } return 'url(#' + t.defs[k][0] + ')'; }

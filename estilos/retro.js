@@ -2,6 +2,7 @@
    Pincel negro grueso, sombras en bloque, tramas de puntos y pocos colores sobre papel amarillento.
    Se carga después de loudcover.js y se usa con data-estilo="retro". */
 (function (L) {
+  if (!L) { console.error('Loudcover: carga loudcover.js antes que los archivos de estilos/'); return; }
   var u = L.util, p = u.p, lin = u.lin, OV = u.OV, uno = u.uno, entre = u.entre, r = u.r, r1 = u.r1, SIN = u.SIN, W = u.W, H = u.H, vivo = u.vivo;
   var INK = '#3A2A28', PAPEL = '#F6E9C6', ROJO = '#D6382B', AMA = '#F3C233', AZUL = '#2A66A8', CELE = '#8CC5CF', NAVY = '#34487A', VERDE = '#3E8F66', CARNE = '#F2B98D', CAFE = '#9A5B36';
   // Toda la página usa solo estas tintas
