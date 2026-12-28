@@ -1,15 +1,18 @@
-/* Loudcover: portadas SVG al azar, sin dependencias. Licencia MIT, (c) 2026 DenilsonLab.
-   https://github.com/DenilsonLab/Loudcover
+/*! Loudcover: random SVG covers, no dependencies. MIT, (c) 2026 DenilsonLab. https://github.com/DenilsonLab/Loudcover */
+/* Portadas SVG al azar.
    Uso:  <div data-loudcover style="height:60vh"></div> y este archivo como script, en cualquier parte de la página.
    Lo que haya dentro del div (un título, un botón) queda encima del dibujo.
-   Opcional en el div: data-figura="olas" data-semilla="7" data-paleta="2". La semilla puede ser un número o un texto.
-   data-figura también acepta "paisaje" (un paisaje al azar) y "abstracta" (una trama al azar).
-   En los paisajes, data-paleta es el ambiente: 0 día, 1 atardecer, 2 noche, 3 caramelo.
-   data-estilo cambia cómo se dibuja el paisaje: tele (el normal), contorno, plano, comic, lapiz, pizarra, recorte, duotono o azar.
+   Cada opción tiene nombre en español y en inglés, y se puede usar cualquiera (la lista está en NOMBRES):
+     data-figura / data-scene            campo, mar, bosque... "paisaje" o "abstracta" para una al azar de esa familia
+     data-estilo / data-style            tele (el normal), contorno, plano, comic, lapiz, pizarra, recorte, duotono o azar
+     data-paleta / data-palette          en paisajes: 0 día, 1 atardecer, 2 noche, 3 caramelo. "auto" sigue la hora y "tema", el modo oscuro
+     data-colores / data-colors          los colores de tu marca: "#0b3c49, #f2c14e"
+     data-lado-texto / data-text-side    deja una zona tranquila para el título: izquierda, derecha, centro, arriba o abajo
+     data-semilla / data-seed            un número o un texto; la misma semilla da el mismo dibujo
+     data-animar / data-animate          movimiento
    Hay más estilos en archivos aparte, dentro de estilos/: noventa, retro, chibi, vinilo, gotico y editorial.
-   data-animar le da movimiento.
-   Desde código: loudcover({ figura, semilla, paleta, estilo, animar }) devuelve el SVG como texto (también en Node),
-   y loudcover.pinta() dibuja las portadas que se agregaron a la página después de cargar. */
+   Desde código: loudcover({ figura, estilo... }) devuelve el SVG como texto (también en Node), loudcover.pinta() dibuja
+   las portadas que se agregaron a la página después de cargar y loudcover.imagen() entrega un PNG o un JPG. */
 (function (raiz) {
   var W = 1600, H = 900, PALETAS = [
     ['#0b3c49', '#16697a', '#489fb5', '#f2c14e', '#f78154'],
@@ -228,7 +231,7 @@
         var o = relleno(m, luz(f) > .97 ? hoja : trama(f, hoja)); return w || tag !== 'path' ? o : o + relleno(m, 'none', ' stroke-width="1.8" transform="' + (g ? 'translate(4 -6)' : 'rotate(1.3) translate(2 -3)') + '"');
       });
     } else if (e === 'pizarra') {
-      fondo = ['#27473d', '#4a3430', '#1f2a44', '#45304f'][TONOS_I(c)]; tinta = '#f4f1e4'; ancho = 5;
+      fondo = ['#27473d', '#4a3430', '#1f2a44', '#45304f'][t.q]; tinta = '#f4f1e4'; ancho = 5;
       cada(function (m, f, sin, w) {
         if (f === 'none') return m.indexOf('dasharray') > 0 ? m : m.replace('/>', ' stroke-dasharray="16 2.5 9 2"/>'); if (f === TINTA) return relleno(m, tinta); if (f[0] !== '#') return relleno(m, 'none', m.indexOf('stroke=') > 0 ? '' : ' stroke-width="3"').replace('stroke="none"', 'stroke="' + tinta + '" stroke-dasharray="7 4"');
         if (sin) return f === '#fff' && /r[xy]="2"/.test(m) ? relleno(m, fondo) : /r[xy]="(210|330|620)"/.test(m) ? relleno(m, 'none').replace('stroke="none"', 'stroke="' + mezcla(f, fondo, .45) + '" stroke-dasharray="4 12"') : m.indexOf('<path') === 0 ? relleno(m, mezcla(f, fondo, f === '#ff6a3d' || f === '#ffc14d' ? .35 : .82)) : relleno(m, mezcla(f, '#ffffff', .3));
@@ -239,13 +242,12 @@
       return relleno(m, '#1a1233', ' stroke="none" opacity=".24" transform="translate(' + (g ? '0 -9' : '6 9') + ')"') + m.replace('/>', ' stroke="' + mezcla(f, '#ffffff', .55) + '" stroke-width="2.5"/>');
     });
     else if (e === 'duotono') {
-      var T = TINTAS[piso(t.h(7, 91) * TINTAS.length)], tono = function (h) { if (h === TINTA) return T[0]; var l = r(Math.min(1, Math.max(0, luz(h) * 1.25 - .12)) * 7) / 7; return l < .5 ? mezcla(T[0], T[1], .18 + l * 1.64) : mezcla(T[1], T[2], l * 2 - 1); };
+      var T = t.marca ? t.marca.tintas : TINTAS[piso(t.h(7, 91) * TINTAS.length)], tono = function (h) { if (h === TINTA) return T[0]; var l = r(Math.min(1, Math.max(0, luz(h) * 1.25 - .12)) * 7) / 7; return l < .5 ? mezcla(T[0], T[1], .18 + l * 1.64) : mezcla(T[1], T[2], l * 2 - 1); };
       s = s.replace(/#[0-9a-f]{3,6}/g, tono); fondo = tono(c[0]); tinta = T[0];
     }
-    k = ''; for (var q in defs) k += defs[q][1];
+    t.fondo = fondo; k = ''; for (var q in defs) k += defs[q][1];
     return (k ? '<defs>' + k + '</defs>' : '') + '<path fill="' + fondo + '" d="M0 0h1600v900H0Z"/>' + extra + '<g stroke="' + tinta + '" stroke-width="' + ancho + '" stroke-linejoin="round" stroke-linecap="round">' + s + '</g>';
   }
-  function TONOS_I(c) { for (var k in TONOS) { var i = TONOS[k].indexOf(c); if (i >= 0) return i; } return 0; }
 
   /* ───── Movimiento ───── Sólo CSS. Se detiene si la persona pidió menos movimiento */
   var CSS = '<style>[class^=lc-]{transform-box:fill-box;transform-origin:50% 50%;animation:0s ease-in-out infinite alternate}'
@@ -361,8 +363,12 @@
 
   /* ───── Piezas de paisaje ───── */
   // El sol va a un tercio del centro y lo principal al otro, para que en un celular se vean los dos
-  function solX(t) { return (t.sol = 800 + (t.azar() < .5 ? -1 : 1) * entre(t, 110, 250)); }
-  function focoX(t) { return 1600 - t.sol + entre(t, -30, 30); }
+  // Si hay que dejar espacio para un título, los dos se corren hacia el otro lado (o se abren, si va al centro)
+  function solX(t) {
+    var m = t.azar() < .5 ? -1 : 1, k = entre(t, 110, 250), l = t.lado;
+    return (t.sol = l === 'izquierda' ? 780 + k * .5 : l === 'derecha' ? 820 - k * .5 : l === 'centro' ? 800 + m * (k * .6 + 300) : 800 + m * k);
+  }
+  function focoX(t) { var j = entre(t, -30, 30); return t.lado === 'izquierda' ? t.sol + 290 + j : t.lado === 'derecha' ? t.sol - 290 + j : 1600 - t.sol + j; }
   // Dos cordilleras lejanas que se pierden en la bruma. Las cimas salen de los pliegues del ruido
   function lejania(t, c, y0, alto) {
     var o = '', i, x, n, d; for (i = 0; i < 2; i++) { d = 'M-40 760'; for (x = -40; x <= W + 40; x += 40) { n = 1 - Math.abs(2 * t.ruido(x / 210 + i * 40, 60 + i * 9) - 1); d += 'L' + x + ' ' + r(y0 + i * 34 - alto * (1 - i * .3) * (n * n * .78 + t.ruido(x / 62 + i * 13, 81) * .22)); } o += p(d + 'V760Z', mezcla(c[1], c[2], .26 + i * .2), SIN); } return o;
@@ -624,36 +630,110 @@
     tvAgua: function (t, y, c) { return agua(y, c); }, tvMonte: monte, tvMesa: mesa, tvArbol: arbol, tvPino: pino, tvMata: function (t, w, c) { return p(esponja(t, 0, -w * .3, w, w * .5, 8), c); }, tvCasa: casa, tvEdificio: function (t, w, h, c, noc) { return edificio(t, w, h, c, noc); }, tvPalacio: palacio, tvCactus: cactus, tvPaleta: paletaDulce
   };
 
+  /* ───── Opciones ───── */
+  // Nombres en inglés de cada opción y de sus valores
+  var OPCIONES = { scene: 'figura', style: 'estilo', palette: 'paleta', seed: 'semilla', animate: 'animar', colors: 'colores', textSide: 'ladoTexto', width: 'ancho', height: 'alto', format: 'formato' }, NOMBRES = {
+    figura: { landscape: 'paisaje', abstract: 'abstracta', countryside: 'campo', desert: 'desierto', sea: 'mar', snow: 'nieve', space: 'espacio', city: 'ciudad', underwater: 'submarino', volcano: 'volcan', candy: 'dulces', castle: 'castillo', forest: 'bosque', paper: 'papel', waves: 'olas', currents: 'corrientes', mosaic: 'mosaico', tiles: 'azulejos', dots: 'puntos', caricatura: 'paisaje', dinosaurios: 'volcan' },
+    estilo: { tv: 'tele', outline: 'contorno', flat: 'plano', pencil: 'lapiz', chalkboard: 'pizarra', cutout: 'recorte', duotone: 'duotono', random: 'azar', nineties: 'noventa', '90s': 'noventa', vinyl: 'vinilo', gothic: 'gotico' },
+    paleta: { day: 0, sunset: 1, night: 2, candy: 3, dia: 0, 'día': 0, atardecer: 1, noche: 2, caramelo: 3, theme: 'tema', hora: 'auto' },
+    ladoTexto: { left: 'izquierda', right: 'derecha', center: 'centro', top: 'arriba', bottom: 'abajo' }
+  }, LADOS = ['izquierda', 'derecha', 'centro', 'arriba', 'abajo'];
+  // Deja las opciones con su nombre en español, vengan como vengan
+  function traduce(o) {
+    var q = {}, k, n, v, m; for (k in o) { n = OPCIONES[k] || k; v = o[k]; if (v === undefined || v === null || (n !== 'animar' && v === '')) continue; m = NOMBRES[n]; if (m && typeof v === 'string') { v = v.trim().toLowerCase(); if (m.hasOwnProperty(v)) v = m[v]; } q[n] = v; } return q;
+  }
   // Avisa una vez por la consola cuando una opción no existe, y sigue con algo al azar
   var dicho = {};
   function avisa(m) { if (!dicho[m] && typeof console !== 'undefined') { dicho[m] = 1; console.warn('Loudcover: ' + m); } }
+  function noHay(que, what, v, l) { var m = NOMBRES[que], en = Object.keys(m).filter(function (k) { return l.indexOf(m[k]) >= 0 && k !== 'caricatura' && k !== 'dinosaurios'; }); avisa('unknown ' + what + ' "' + v + '". Options: ' + en.concat(l.filter(function (n) { return !en.some(function (k) { return m[k] === n; }); })).join(', ') + '. / No existe "' + v + '". Las que hay: ' + l.join(', ')); }
   // Un número entero se usa tal cual. Un texto, como la dirección de un artículo, se convierte en número
-  function numero(v) {
-    var n = +v, i, h = 7; if (v === undefined || v === null || v === '' || v === false || n === 0) return 1 + piso(Math.random() * 999999); if (n > 0 && n < 1e9 && n === piso(n)) return n;
-    v = String(v); for (i = 0; i < v.length; i++) h = Math.imul(h, 31) + v.charCodeAt(i) | 0; return 1 + (h >>> 0) % 999999999;
+  function revuelve(v) { var i, h = 7; for (i = 0; i < v.length; i++) h = Math.imul(h, 31) + v.charCodeAt(i) | 0; return 1 + (h >>> 0) % 999999999; }
+  function numero(v) { var n = +v; if (v === undefined || v === null || v === '' || v === false || n === 0) return 1 + piso(Math.random() * 999999); return n > 0 && n < 1e9 && n === piso(n) ? n : revuelve(String(v)); }
+  // "auto" sigue la hora del equipo y "tema", su modo claro u oscuro. Las tramas no tienen ambiente: se elige una de fondo claro u oscuro
+  function oscuro() { return !!(raiz && raiz.matchMedia && raiz.matchMedia('(prefers-color-scheme:dark)').matches); }
+  function paletaDe(v, P, b, toon) {
+    if (v === undefined) return piso(b * P.length); if (v !== 'auto' && v !== 'tema') return Math.abs(piso(+v) || 0) % P.length;
+    var h = new Date().getHours(), q = v === 'tema' ? (oscuro() ? 2 : 0) : h > 6 && h < 18 ? 0 : h === 6 || h === 18 || h === 19 ? 1 : 2, l; if (toon) return q;
+    l = P.map(function (c, i) { return i; }).filter(function (i) { return luz(P[i][0]) < .45 === (q === 2); }); return l.length ? l[piso(b * l.length)] : piso(b * P.length);
   }
 
-  function loudcover(o) {
-    o = o || {}; if (o.figura === 'caricatura' || o.figura === 'dinosaurios') o = Object.assign({}, o, { figura: o.figura === 'caricatura' ? 'paisaje' : 'volcan' }); // nombres de antes
-    var s = numero(o.semilla), t = herramientas(s), A = Object.keys(FIGURAS), E = Object.keys(TELE), n = o.figura === 'paisaje' ? E : o.figura === 'abstracta' ? A : A.concat(E), a = t.azar(), b = t.azar();
-    var f = A.concat(E).indexOf(o.figura) >= 0 ? o.figura : n[piso(a * n.length)], P = TONOS[f] || PALETAS;
-    var q = o.paleta === undefined || o.paleta === '' ? piso(b * P.length) : Math.abs(piso(+o.paleta) || 0) % P.length, c = P[q];
-    if (o.figura && f !== o.figura && o.figura !== 'paisaje' && o.figura !== 'abstracta') avisa('no existe la figura "' + o.figura + '". Las que hay: paisaje, abstracta, ' + A.concat(E).join(', '));
-    var toon = !!TELE[f], an = !(o.animar === undefined || o.animar === null || o.animar === false || o.animar === 'no' || o.animar === 'false'), e = toon ? (ESTILOS.indexOf(o.estilo) >= 0 ? o.estilo : o.estilo === 'azar' ? ESTILOS[piso(t.h(3, 71) * ESTILOS.length)] : 'tele') : null, x;
-    if (toon && o.estilo && o.estilo !== 'azar' && e !== o.estilo) avisa(OTROS.indexOf(o.estilo) >= 0 ? 'para el estilo "' + o.estilo + '" falta cargar estilos/' + o.estilo + '.js' : 'no existe el estilo "' + o.estilo + '". Los que hay: ' + ESTILOS.concat(OTROS.filter(function (n) { return ESTILOS.indexOf(n) < 0; })).join(', ') + ', azar');
-    t.anima = an; t.n = 0; t.est = e; t.defs = {}; t.nd = 0; t.pre = 'lc' + s + f.slice(0, 3) + q + (e === 'tele' ? 't' : e) + '-';
-    K = e === 'tele' ? {} : EXTRAS[e] || null;
-    if (K) {
-      if (q === 2) c = c.map(function (v) { return mezcla(v, f === 'bosque' ? '#74c4b4' : '#8f93d6', f === 'bosque' ? .5 : .24); }); // noche clara, no tenebrosa
-      x = (K.escena || entera)(t, c, q === 2, escenario(t, f, c, q === 2)); if (K.final) x = K.final(t, x, c, q === 2);
-      if (K.trazo !== 0) x = entinta(t, x, K.tinta && K.tinta !== 'none' ? K.tinta : LAPIZ, K.trazo || .3); x = pulso(x, K.pulso || 1.5, t.h(5, 9)) + textura(t.pre, K.grano || .24, K.mancha || .1);
-      x = '<defs>' + Object.keys(t.defs).map(function (k) { return t.defs[k][1]; }).join('') + '</defs><g stroke="' + (K.tinta || LAPIZ) + '" stroke-width="' + (K.grosor || 6) + '" stroke-linejoin="round" stroke-linecap="round">' + x + '</g>'; K = null;
-    }
-    else if (toon) { K = BASE; x = entera(t, c, q === 2, escenario(t, f, c, q === 2)); K = null; x = pulso(estilar(t, e, x, c, 'lc' + s + f.slice(0, 3) + q + e.charAt(0) + (e === 'plano' ? 'l' : '') + '-'), 1.5, t.h(5, 9)) + textura(t.pre, .24, .1); }
-    else x = '<path fill="' + c[0] + '" d="M0 0h1600v900H0Z"/>' + (an ? animarTrama(t, f, FIGURAS[f](t, c)) : FIGURAS[f](t, c));
-    loudcover.ultima = { figura: f, semilla: s, paleta: q, estilo: e, animar: an };
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true" style="display:block;background:' + c[0] + '">' + (an ? CSS : '') + x + '</svg>';
+  /* ───── Colores propios ─────
+     Cada color del dibujo conserva su claridad y toma el tono del color de la marca más parecido, medido en OKLab.
+     Así se mantienen luces, sombras y noche, y todo queda dentro de la marca. */
+  function aLab(c) {
+    var q = rgb(c).map(function (v) { v /= 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }), l = Math.cbrt(.4122214708 * q[0] + .5363325363 * q[1] + .0514459929 * q[2]), m = Math.cbrt(.2119034982 * q[0] + .6806995451 * q[1] + .1073969566 * q[2]), s = Math.cbrt(.0883024619 * q[0] + .2817188376 * q[1] + .6299787005 * q[2]);
+    return [.2104542553 * l + .793617785 * m - .0040720468 * s, 1.9779984951 * l - 2.428592205 * m + .4505937099 * s, .0259040371 * l + .7827717662 * m - .808675766 * s];
   }
+  // El color más vivo que existe con esa claridad y ese tono, sin pasarse de C
+  function deLab(L, C, u, v) {
+    var i, a, b, l, m, s, q; for (i = 0; i < 24; i++, C *= .9) {
+      a = C * u; b = C * v; l = Math.pow(L + .3963377774 * a + .2158037573 * b, 3); m = Math.pow(L - .1055613458 * a - .0638541728 * b, 3); s = Math.pow(L - .0894841775 * a - 1.291485548 * b, 3);
+      q = [4.0767416621 * l - 3.3077115913 * m + .2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - .3413193965 * s, -.0041960863 * l - .7034186147 * m + 1.707614701 * s]; if (Math.min(q[0], q[1], q[2]) > -.002 && Math.max(q[0], q[1], q[2]) < 1.002) break;
+    }
+    return '#' + q.map(function (v) { v = Math.min(1, Math.max(0, v)); return ('0' + Math.round(255 * (v <= .0031308 ? v * 12.92 : 1.055 * Math.pow(v, 1 / 2.4) - .055)).toString(16)).slice(-2); }).join('');
+  }
+  function marcaDe(v) {
+    var l = (Array.isArray(v) ? v.join(' ') : String(v)).toLowerCase().match(/rgba?\([^)]*\)|#?\b(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3})\b/g) || [], visto = {}, m;
+    l = l.map(function (c) { if (c[0] === 'r') return '#' + (c.match(/[\d.]+/g) || []).slice(0, 3).map(function (n) { return ('0' + Math.min(255, Math.round(+n)).toString(16)).slice(-2); }).join(''); c = c.replace('#', ''); return '#' + (c.length === 3 ? c.replace(/./g, '$&$&') : c.slice(0, 6)); }).filter(function (c) { return /^#[0-9a-f]{6}$/.test(c); }).slice(0, 8);
+    if (!l.length) { avisa('no colors found in "' + v + '". Use hex colors: "#0b3c49, #f2c14e". / No hay colores en "' + v + '". Escríbelos así: "#0b3c49, #f2c14e"'); return null; }
+    m = l.map(function (c) { var q = aLab(c), C = Math.sqrt(q[1] * q[1] + q[2] * q[2]) || 1e-6; return { hex: c, L: q[0], C: C, u: q[1] / C, v: q[2] / C }; });
+    var vivos = m.filter(function (k) { return k.C > .035; }), g = m.filter(function (k) { return k.C > .035; }).length ? vivos : m;
+    function tine(c, i) { // i: qué color de la marca usar; sin i, el de tono más parecido
+      var y = i === undefined ? c : c + i, q, C, k; if (visto[y]) return visto[y]; if (l.indexOf(c) >= 0 && i === undefined) return c;
+      q = aLab(c); C = Math.sqrt(q[1] * q[1] + q[2] * q[2]); k = i === undefined ? g.slice().sort(function (a, b) { return b.u * q[1] + b.v * q[2] - a.u * q[1] - a.v * q[2]; })[0] : m[Math.min(i, m.length - 1)];
+      return (visto[y] = deLab(q[0], k.C * Math.min(1, C / Math.min(.11, Math.max(.01, k.C * .8))), k.u, k.v));
+    }
+    function con(k, L, C) { return deLab(L, k.C * C, k.u, k.v); }
+    var a = m[0], z = m[m.length - 1], todo = l.concat([con(a, a.L > .6 ? .32 : .93, .5), con(z, .78, .8), con(z, .5, 1), con(a, a.L > .6 ? .5 : .7, .9)]);
+    return { id: revuelve(l.join('')).toString(36), lista: l, tine: tine, trama: todo.slice(0, 5), vivos: g.map(function (k) { return k.hex; }).concat(g.length < 3 ? [con(g[0], .82, .8), con(g[0], .62, 1)] : []), tintas: [con(a, .27, .7), (m[1] || a).hex, con(z, .95, .25)] };
+  }
+
+  // arma() hace el dibujo. sinVelo: la zona del título la pone pinta(), que conoce el tamaño real
+  function arma(o, sinVelo) {
+    o = traduce(o || {});
+    var s = numero(o.semilla), t = herramientas(s), A = Object.keys(FIGURAS), E = Object.keys(TELE), n = o.figura === 'paisaje' ? E : o.figura === 'abstracta' ? A : A.concat(E), a = t.azar(), b = t.azar();
+    var f = A.concat(E).indexOf(o.figura) >= 0 ? o.figura : n[piso(a * n.length)], P = TONOS[f] || PALETAS, toon = !!TELE[f], M = o.colores ? marcaDe(o.colores) : null, V = VIVOS, lado = LADOS.indexOf(o.ladoTexto) >= 0 ? o.ladoTexto : null;
+    if (M && !toon) P = [M.trama];
+    var q = paletaDe(o.paleta, P, b, toon), c = P[q];
+    if (M && toon) { c = c.map(function (v, i) { return M.tine(v, [0, 0, 1, 2, 2, 2][i]); }); VIVOS = M.vivos; }
+    if (o.figura && f !== o.figura && o.figura !== 'paisaje' && o.figura !== 'abstracta') noHay('figura', 'scene', o.figura, ['paisaje', 'abstracta'].concat(A, E));
+    if (o.ladoTexto && !lado) noHay('ladoTexto', 'text side', o.ladoTexto, LADOS);
+    var an = !(o.animar === undefined || o.animar === null || o.animar === false || o.animar === 'no' || o.animar === 'false'), e = toon ? (ESTILOS.indexOf(o.estilo) >= 0 ? o.estilo : o.estilo === 'azar' ? ESTILOS[piso(t.h(3, 71) * ESTILOS.length)] : 'tele') : null, x, y = (M ? 'm' + M.id : '') + (lado ? 'z' + lado.slice(0, 3) : '');
+    if (toon && o.estilo && o.estilo !== 'azar' && e !== o.estilo) { if (OTROS.indexOf(o.estilo) >= 0) avisa('style "' + o.estilo + '" needs its file. / Falta cargar estilos/' + o.estilo + '.js'); else noHay('estilo', 'style', o.estilo, ESTILOS.concat(OTROS.filter(function (n) { return ESTILOS.indexOf(n) < 0; }), 'azar')); }
+    t.anima = an; t.n = 0; t.est = e; t.defs = {}; t.nd = 0; t.q = q; t.marca = M; t.lado = lado; t.fondo = 0; t.pre = 'lc' + s + f.slice(0, 3) + q + y + (e === 'tele' ? 't' : e) + '-';
+    K = e === 'tele' ? {} : EXTRAS[e] || null;
+    try {
+      if (K) {
+        if (q === 2) c = c.map(function (v) { return mezcla(v, f === 'bosque' ? '#74c4b4' : '#8f93d6', f === 'bosque' ? .5 : .24); }); // noche clara, no tenebrosa
+        x = (K.escena || entera)(t, c, q === 2, escenario(t, f, c, q === 2)); if (K.final) x = K.final(t, x, c, q === 2);
+        if (K.trazo !== 0) x = entinta(t, x, K.tinta && K.tinta !== 'none' ? K.tinta : LAPIZ, K.trazo || .3); x = pulso(x, K.pulso || 1.5, t.h(5, 9)) + textura(t.pre, K.grano || .24, K.mancha || .1);
+        x = '<defs>' + Object.keys(t.defs).map(function (k) { return t.defs[k][1]; }).join('') + '</defs><g stroke="' + (K.tinta || LAPIZ) + '" stroke-width="' + (K.grosor || 6) + '" stroke-linejoin="round" stroke-linecap="round">' + x + '</g>';
+      }
+      else if (toon) { K = BASE; x = entera(t, c, q === 2, escenario(t, f, c, q === 2)); K = null; x = pulso(estilar(t, e, x, c, 'lc' + s + f.slice(0, 3) + q + y + e.charAt(0) + (e === 'plano' ? 'l' : '') + '-'), 1.5, t.h(5, 9)) + textura(t.pre, .24, .1); }
+      else x = '<path fill="' + c[0] + '" d="M0 0h1600v900H0Z"/>' + (an ? animarTrama(t, f, FIGURAS[f](t, c)) : FIGURAS[f](t, c));
+    } finally { K = null; VIVOS = V; }
+    var cielo0 = c[0]; if (M && toon) { x = x.replace(/#(?:[0-9a-f]{6}|[0-9a-f]{3})(?=["';\s)])/gi, function (h) { h = h.toLowerCase(); return M.tine(h.length < 7 ? h.replace(/[^#]/g, '$&$&') : h); }); cielo0 = M.tine(cielo0); }
+    var u = { figura: f, semilla: s, paleta: q, estilo: e, animar: an }; if (M) u.colores = M.lista.join(' ');
+    if (lado) {
+      y = /^#[0-9a-f]{6}$/.test(t.fondo) ? M ? M.tine(t.fondo) : t.fondo : cielo0; a = luz(y) < .42; u.ladoTexto = lado; u.velo = a ? mezcla(y, '#0c0a1e', .62) : mezcla(y, '#ffffff', .76); u.texto = a ? '#ffffff' : mezcla('#1d1838', y, .06);
+      if (!sinVelo) x += velo(t.pre + 'v', u.velo, lado);
+    }
+    loudcover.ultima = u;
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" aria-hidden="true" style="display:block;background:' + cielo0 + '">' + (an ? CSS : '') + x + '</svg>';
+  }
+  function loudcover(o) { return arma(o); }
+  // Bruma del color del cielo, para que el título se lea. Se apaga de a poco
+  var BRUMA = [[0, .9], [.5, .88], [.66, .72], [.82, .34], [1, 0]];
+  function velo(id, c, l) {
+    var g = BRUMA.map(function (a) { return '<stop offset="' + a[0] + '" stop-color="' + c + '" stop-opacity="' + a[1] + '"/>'; }).join(''), k = { izquierda: '0" y1="0" x2="1150" y2="0', derecha: '1600" y1="0" x2="450" y2="0', arriba: '0" y1="0" x2="0" y2="680', abajo: '0" y1="900" x2="0" y2="220' }[l];
+    return '<defs>' + (k ? '<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="' + k + '">' + g + '</linearGradient>' : '<radialGradient id="' + id + '" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(800 450) scale(800 430)">' + g + '</radialGradient>') + '</defs><path d="M0 0h1600v900H0Z" fill="url(#' + id + ')"/>';
+  }
+  // La misma bruma, pero medida sobre el elemento: en un celular ocupa casi todo el ancho
+  function veloCss(c, l) {
+    var q = rgb(c).join(','), h = l === 'izquierda' || l === 'derecha', m = l === 'centro', g = BRUMA.map(function (a) { return 'rgba(' + q + ',' + a[1] + ') ' + (h ? 'max(' + r(a[0] * 72) + '%,min(' + r(a[0] * 130) + '%,' + r(a[0] * 620) + 'px))' : r(a[0] * (m ? 100 : 76)) + '%'); }).join(',');
+    return m ? 'radial-gradient(closest-side,' + g + ')' : 'linear-gradient(' + { izquierda: 90, derecha: 270, arriba: 180, abajo: 0 }[l] + 'deg,' + g + ')';
+  }
+  loudcover.nombres = NOMBRES;
   loudcover.abstractas = Object.keys(FIGURAS); loudcover.caricaturas = loudcover.paisajes = Object.keys(TELE); loudcover.figuras = loudcover.abstractas.concat(loudcover.caricaturas);
   loudcover.paletas = PALETAS; loudcover.ambientes = AMBIENTES; loudcover.estilos = ESTILOS; loudcover.tonos = TONOS;
   loudcover.extras = OTROS; loudcover.agrega = function (n, k) { EXTRAS[n] = k; if (ESTILOS.indexOf(n) < 0) ESTILOS.push(n); if (loudcover.listo) loudcover.listo(n); };
@@ -681,41 +761,71 @@
     ojo = ojo || new IntersectionObserver(function (l) { l.forEach(function (q) { q.target.classList.toggle('quieto-lc', !q.isIntersecting); if (q.isIntersecting) mide(q.target); }); });
     e.classList.remove('calmo-lc'); ojo.unobserve(e); ojo.observe(e); // dibujo nuevo, medida nueva
   };
-  // Dibuja en un elemento. Si está vacío lo llena; si trae contenido, el dibujo va detrás y el contenido queda encima
-  function dibuja(e) {
-    var d = e.lcEn, s = loudcover(e.dataset);
+  // Dibuja en un elemento. Si está vacío lo llena; si trae contenido, el dibujo va detrás y el contenido queda encima.
+  // misma: conserva figura y semilla, para cambiar solo el ambiente
+  function dibuja(e, misma) {
+    var o = traduce(e.dataset), d = e.lcEn, s, u, v; if (misma && e.lcUltima) { o.figura = e.lcUltima.figura; o.semilla = e.lcUltima.semilla; }
+    s = arma(o, true); u = e.lcUltima = loudcover.ultima;
     if (!d || (d !== e && d.parentNode !== e)) {
       d = e; if (e.firstElementChild || e.textContent.trim()) {
         d = document.createElement('div'); d.setAttribute('aria-hidden', 'true'); d.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;overflow:hidden;border-radius:inherit';
-        if (raiz.getComputedStyle(e).position === 'static') e.style.position = 'relative'; e.style.isolation = 'isolate'; e.insertBefore(d, e.firstChild);
+        ponRelativo(e); e.style.isolation = 'isolate'; e.insertBefore(d, e.firstChild);
       }
       e.lcEn = d;
     }
-    d.innerHTML = s; loudcover.vigila(e);
+    d.innerHTML = s;
+    if (u.velo) {
+      ponRelativo(d); v = document.createElement('div'); v.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none'; v.style.background = veloCss(u.velo, u.ladoTexto) + ' center/' + (u.ladoTexto === 'centro' ? 'max(100%,760px) 112%' : '100% 100%') + ' no-repeat'; d.appendChild(v);
+      if (!e.style.color || e.lcColor) { e.style.color = u.texto; e.lcColor = true; }
+    } else if (e.lcColor) { e.style.color = ''; e.lcColor = false; }
+    loudcover.vigila(e); if (o.paleta === 'tema') sigueTema(e);
   }
-  var espera = [], base = '', pedido = {};
-  function falta(e) { var n = e.dataset.estilo; return OTROS.indexOf(n) >= 0 && !EXTRAS[n] && pedido[n] !== 'no'; }
+  function ponRelativo(e) { if (raiz.getComputedStyle(e).position === 'static') e.style.position = 'relative'; }
+  // Con paleta "tema", si la persona cambia a modo oscuro el mismo dibujo pasa a la noche
+  var conTema = [], oyeTema;
+  function sigueTema(e) {
+    if (conTema.indexOf(e) < 0) conTema.push(e); if (oyeTema || !raiz.matchMedia) return; oyeTema = raiz.matchMedia('(prefers-color-scheme:dark)');
+    if (oyeTema.addEventListener) oyeTema.addEventListener('change', function () { conTema = conTema.filter(function (e) { return document.contains(e) && traduce(e.dataset).paleta === 'tema'; }); conTema.forEach(function (e) { dibuja(e, true); }); });
+  }
+  var espera = [], base = '', cola = '.js', pedido = {};
+  function estiloDe(e) { return traduce(e.dataset).estilo; }
+  function falta(e) { var n = estiloDe(e); return OTROS.indexOf(n) >= 0 && !EXTRAS[n] && pedido[n] !== 'no'; }
   function sinDibujar(e) { return !e.lcEn && espera.indexOf(e) < 0; }
   // pinta() dibuja lo que falta en la página; pinta(elemento) lo dibuja de nuevo. Los estilos extra que no estén, los busca al lado de este archivo
-  loudcover.pinta = function (e) {
+  loudcover.pinta = loudcover.draw = function (e) {
     if (typeof document === 'undefined') return;
     (e ? [e] : [].slice.call(document.querySelectorAll('[data-loudcover],[data-portada]')).filter(sinDibujar)).forEach(function (e) { if (!falta(e)) dibuja(e); else if (espera.indexOf(e) < 0) espera.push(e); });
     if (espera.length) cuando(busca);
   };
+  loudcover.watch = loudcover.vigila;
   loudcover.listo = function () { espera = espera.filter(function (e) { if (falta(e)) return true; dibuja(e); }); };
   function busca() {
     espera.forEach(function (e) {
-      var n = e.dataset.estilo, s; if (pedido[n]) return; pedido[n] = 'si'; function nada() { pedido[n] = 'no'; loudcover.listo(); }
-      if (!base) return nada(); s = document.createElement('script'); s.src = base + 'estilos/' + n + '.js'; s.onerror = nada; document.head.appendChild(s);
+      var n = estiloDe(e), s; if (pedido[n]) return; pedido[n] = 'si'; function nada() { pedido[n] = 'no'; loudcover.listo(); }
+      if (!base) return nada();
+      function pide(c, f) { s = document.createElement('script'); s.src = base + 'estilos/' + n + c; s.onerror = f; document.head.appendChild(s); }
+      pide(cola, cola === '.js' ? nada : function () { pide('.js', nada); });
     });
   }
+  // Imagen, solo en el navegador. Recibe las mismas opciones más ancho, alto y formato ('png' o 'jpg'), y promete un Blob.
+  // El tamaño normal es el de las vistas previas en redes sociales
+  loudcover.imagen = loudcover.image = function (o) {
+    o = traduce(o || {}); var w = piso(+o.ancho) || 1200, h = piso(+o.alto) || 630, jpg = /^jpe?g$/i.test(o.formato);
+    return new Promise(function (ok, no) {
+      if (typeof document === 'undefined') throw new Error('loudcover.image() needs a browser. In Node use: npx loudcover cover.jpg / En Node usa: npx loudcover portada.jpg');
+      o.animar = false; var s = loudcover(o).replace('width="100%" height="100%"', 'width="' + w + '" height="' + h + '"'), i = new Image();
+      i.onerror = function () { no(new Error('Loudcover: the image could not be created. / No se pudo crear la imagen.')); };
+      i.onload = function () { (i.decode ? i.decode() : Promise.resolve()).then(function () { var l = document.createElement('canvas'); l.width = w; l.height = h; l.getContext('2d').drawImage(i, 0, 0, w, h); l.toBlob(function (b) { if (b) ok(b); else i.onerror(); }, jpg ? 'image/jpeg' : 'image/png', .85); }).catch(no); };
+      i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+    });
+  };
   // Espera a que la página termine de leerse, junto con los scripts que trae
   function cuando(f) { var ya; function g() { if (!ya) { ya = 1; f(); } } if (document.readyState === 'complete') return f(); document.addEventListener('DOMContentLoaded', g); raiz.addEventListener('load', g); }
 
   if (typeof module !== 'undefined' && module.exports) module.exports = loudcover;
   else if (raiz.loudcover && raiz.loudcover.pinta) raiz.loudcover.pinta(); // el archivo está dos veces en la página
   else {
-    raiz.loudcover = loudcover; base = (document.currentScript && document.currentScript.src || '').replace(/[?#].*$/, '').replace(/[^\/]*$/, '');
+    raiz.loudcover = loudcover; base = (document.currentScript && document.currentScript.src || '').replace(/[?#].*$/, ''); if (/\.min\.js$/.test(base)) cola = '.min.js'; base = base.replace(/[^\/]*$/, '');
     loudcover.pinta(); if (document.readyState !== 'complete') cuando(function () { loudcover.pinta(); }); // lo que ya está arriba sale al tiro; el resto, al terminar de leer la página
   }
 })(typeof window !== 'undefined' ? window : this);

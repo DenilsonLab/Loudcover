@@ -1,18 +1,24 @@
 {
   "name": "loudcover",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Random SVG cover images: illustrated landscapes and abstract patterns, with no dependencies",
   "main": "loudcover.js",
   "types": "loudcover.d.ts",
-  "jsdelivr": "loudcover.js",
-  "unpkg": "loudcover.js",
-  "files": ["loudcover.js", "loudcover.d.ts", "estilos"],
+  "jsdelivr": "loudcover.min.js",
+  "unpkg": "loudcover.min.js",
+  "bin": { "loudcover": "bin/loudcover.js" },
+  "files": ["loudcover.js", "loudcover.min.js", "loudcover.d.ts", "estilos", "bin"],
   "sideEffects": true,
-  "scripts": { "test": "node --test pruebas/loudcover.test.js" },
-  "keywords": ["svg", "cover", "hero", "random", "generative", "noise", "landscape", "background"],
+  "scripts": {
+    "test": "node --test pruebas/loudcover.test.js",
+    "min": "node herramientas/comprime.js",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": { "terser": "^5.44.0" },
+  "keywords": ["svg", "cover", "hero", "random", "generative", "noise", "landscape", "background", "og-image", "placeholder", "banner"],
   "author": "DenilsonLab <hello@denilson.me>",
   "license": "MIT",
-  "homepage": "https://github.com/DenilsonLab/Loudcover#readme",
+  "homepage": "https://denilsonlab.github.io/Loudcover/",
   "bugs": "https://github.com/DenilsonLab/Loudcover/issues",
   "repository": { "type": "git", "url": "git+https://github.com/DenilsonLab/Loudcover.git" }
 }

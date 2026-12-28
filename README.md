@@ -3,7 +3,7 @@
 Random SVG cover images, drawn in the browser. No dependencies, no image files.
 *Portadas SVG al azar, dibujadas en el navegador. Sin dependencias ni archivos de imagen.*
 
-**[English](#english)** | **[Español](#español)**
+**[English](#english)** | **[Español](#español)** | **[Demo](https://denilsonlab.github.io/Loudcover/)**
 
 ![Animated countryside](docs/animado.svg)
 
@@ -25,7 +25,8 @@ Loudcover draws a different cover image every time your page opens. It uses nois
 
 - **Fast:** computing a cover usually takes 1 to 8 ms, depending on the style.
 - **Hand-drawn feel:** the same noise nudges every stroke and builds the paper grain, so nothing looks perfectly straight or flat.
-- **Small:** a single file of about 100 KB (33 KB gzipped). Extra styles are separate files that add 3 to 6 KB gzipped each.
+- **Small:** a single file of 76 KB (31 KB gzipped). Extra styles are separate files that add 3 to 5 KB gzipped each.
+- **Yours:** it can use your brand colors, leave room for a title and follow the visitor's time of day or dark mode.
 - **Repeatable:** the same seed, with the same figure, palette and style, always gives the same drawing.
 
 The name plays on *cloud cover*, *loud* (as in noise) and *cover* image.
@@ -36,10 +37,10 @@ The name plays on *cloud cover*, *loud* (as in noise) and *cover* image.
 
 ```html
 <div data-loudcover style="height:60vh"></div>
-<script src="https://cdn.jsdelivr.net/npm/loudcover@2/loudcover.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/loudcover@2/loudcover.min.js"></script>
 ```
 
-Paste those two lines into your page and you are done. The file comes from npm through jsDelivr, a free service, and gets the improvements of version 2. To stay on a fixed version, write it in full: `loudcover@2.1.0`.
+Paste those two lines into your page and you are done. The file comes from npm through jsDelivr, a free service, and gets the improvements of version 2. To stay on a fixed version, write it in full: `loudcover@2.2.0`.
 
 **Downloading it**
 
@@ -47,11 +48,11 @@ Paste those two lines into your page and you are done. The file comes from npm t
 git clone https://github.com/DenilsonLab/Loudcover.git
 ```
 
-Copy `loudcover.js` into your project. If you want the extra styles, copy the `estilos` folder too and keep it next to the file.
+Copy `loudcover.min.js` into your project. If you want the extra styles, copy the `estilos` folder too and keep it next to the file.
 
 ```html
 <div data-loudcover style="height:60vh"></div>
-<script src="loudcover.js"></script>
+<script src="loudcover.min.js"></script>
 ```
 
 **With npm**
@@ -64,87 +65,105 @@ See below how to use it [in React, Next.js, Vue and others](#in-react-nextjs-vue
 
 ### A title on top
 
-Whatever you put inside the `div` sits on top of the drawing:
+Whatever you put inside the `div` sits on top of the drawing. `data-text-side` keeps one area calm, moves the main shapes away from it and picks a text color that reads well there:
 
 ```html
-<div data-loudcover data-figura="paisaje" style="height:60vh; display:grid; place-items:center">
-  <h1 style="background:#fff; color:#111; padding:.3em .6em">My page</h1>
+<div data-loudcover data-scene="landscape" data-text-side="left" style="height:60vh; display:flex; align-items:center; padding:2rem">
+  <h1>My page</h1>
 </div>
 ```
+
+It can be `left`, `right`, `center`, `top` or `bottom`. You place the text with your own CSS. If you set a `color` in the `style` of the `div`, yours is kept.
 
 The `div` needs a height, or something inside that gives it one. The script can go anywhere in the page, including the `<head>`. If you place it right after the `div`, the cover shows up together with the page.
 
 ### Options
 
-All of them are optional. Anything you leave out is picked at random, except the style, which is `tele`, and movement, which only appears if you ask for it. Names and values are in Spanish.
+All of them are optional. Anything you leave out is picked at random, except the style, which is `tv`, and movement, which only appears if you ask for it.
 
 | Attribute | What it does | Example |
 |---|---|---|
-| `data-figura` | Chooses what is drawn | `data-figura="mar"` |
-| `data-estilo` | Chooses how the landscape is drawn | `data-estilo="comic"` |
-| `data-animar` | Adds movement | `data-animar` |
-| `data-paleta` | Chooses the colors or the mood | `data-paleta="2"` |
-| `data-semilla` | Fixes the drawing, with a number from 1 or a text, such as an article name | `data-semilla="7"` |
+| `data-scene` | Chooses what is drawn | `data-scene="sea"` |
+| `data-style` | Chooses how the landscape is drawn | `data-style="comic"` |
+| `data-palette` | Chooses the mood or the colors | `data-palette="night"` |
+| `data-colors` | Paints it with your brand colors | `data-colors="#0b3c49, #f2c14e"` |
+| `data-text-side` | Leaves room for a title | `data-text-side="left"` |
+| `data-animate` | Adds movement | `data-animate` |
+| `data-seed` | Fixes the drawing, with a number from 1 or a text, such as an article name | `data-seed="7"` |
 
-**Values for `data-figura`**
+Every name also works in Spanish (`data-figura="mar"` is the same as `data-scene="sea"`), so pages made with earlier versions stay the same.
 
-| Family | Pick one at random | Figures |
+**Values for `data-scene`**
+
+| Family | Pick one at random | Scenes |
 |---|---|---|
-| Landscapes | `paisaje` | `campo` (countryside), `desierto` (desert), `mar` (sea), `nieve` (snow), `espacio` (space), `ciudad` (city), `submarino` (under the sea), `volcan` (volcano), `dulces` (sweets), `castillo` (castle), `bosque` (forest) |
-| Abstract patterns | `abstracta` | `papel` (cut paper), `olas` (waves), `corrientes` (currents), `mosaico` (mosaic), `azulejos` (tiles), `puntos` (dots) |
+| Landscapes | `landscape` | `countryside`, `desert`, `sea`, `snow`, `space`, `city`, `underwater`, `volcano`, `candy`, `castle`, `forest` |
+| Abstract patterns | `abstract` | `paper`, `waves`, `currents`, `mosaic`, `tiles`, `dots` |
 
-**Values for `data-estilo`** (landscapes only)
+**Values for `data-style`** (landscapes only)
 
 | Value | How it looks |
 |---|---|
-| `tele` | The default. Like the background of an animated show: thick lines up front and a painted distance |
-| `contorno` | Flat colors with a dark outline |
-| `plano` | Flat, with no lines |
+| `tv` | The default. Like the background of an animated show: thick lines up front and a painted distance |
+| `outline` | Flat colors with a dark outline |
+| `flat` | Flat, with no lines |
 | `comic` | Thick lines, print dots and rays in the sky |
-| `lapiz` | Colored pencil hatching on notebook paper |
-| `pizarra` | Chalk on a blackboard |
-| `recorte` | Cut paper with shadows |
-| `duotono` | Printed with two inks |
-| `azar` | A different one each time |
+| `pencil` | Colored pencil hatching on notebook paper |
+| `chalkboard` | Chalk on a blackboard |
+| `cutout` | Cut paper with shadows |
+| `duotone` | Printed with two inks |
+| `random` | A different one each time |
 
 **Extra styles.** Each one stages and paints the same landscapes its own way. They live in separate files, so your page only loads the one it uses:
 
 | Value | What it looks like | File |
 |---|---|---|
-| `noventa` | Backgrounds from 90s and 2000s cartoons: slightly tilted camera, angular shapes, thick ink and brush strokes | `estilos/noventa.js` |
+| `nineties` | Backgrounds from 90s and 2000s cartoons: slightly tilted camera, angular shapes, thick ink and brush strokes | `estilos/noventa.js` |
 | `retro` | Vintage comic page with no text: the landscape in one big panel plus two close-ups, with halftone dots and few colors | `estilos/retro.js` |
 | `chibi` | Pastel landscape with white-bordered stickers, rainbows and sparkles | `estilos/chibi.js` |
-| `vinilo` | Vinyl and clay diorama: round shapes, almost no lines, soft volume | `estilos/vinilo.js` |
-| `gotico` | Autumn tale: curled hills, crooked houses, lanterns and falling leaves | `estilos/gotico.js` |
+| `vinyl` | Vinyl and clay diorama: round shapes, almost no lines, soft volume | `estilos/vinilo.js` |
+| `gothic` | Autumn tale: curled hills, crooked houses, lanterns and falling leaves | `estilos/gotico.js` |
 | `editorial` | Book plate in ink and watercolor, with bare paper showing at the edges | `estilos/editorial.js` |
 
 ```html
-<div data-loudcover data-estilo="chibi" data-animar style="height:60vh"></div>
-<script src="loudcover.js"></script>
-<script src="estilos/chibi.js"></script>
+<div data-loudcover data-style="chibi" data-animate style="height:60vh"></div>
+<script src="loudcover.min.js"></script>
+<script src="estilos/chibi.min.js"></script>
 ```
 
-If you leave out the last line, `loudcover.js` looks for the file in the `estilos` folder next to it, but the cover takes a little longer to appear. `azar` also picks from the extra styles the page has loaded.
+If you leave out the last line, Loudcover looks for the file in the `estilos` folder next to it, but the cover takes a little longer to appear. `random` also picks from the extra styles the page has loaded.
 
 **Movement**
 
-With `data-animar`, clouds drift, waves and trees sway, the windmill turns and cars drive by. Abstract patterns move too. It is only CSS: it stops when the cover is out of view, stays still if the device is very slow, and stays off for people who asked their device for less motion.
+With `data-animate`, clouds drift, waves and trees sway, the windmill turns and cars drive by. Abstract patterns move too. It is only CSS: it stops when the cover is out of view, stays still if the device is very slow, and stays off for people who asked their device for less motion.
 
-**Values for `data-paleta`**
+**Values for `data-palette`**
 
-- For landscapes it is the mood: `0` day, `1` sunset, `2` night, `3` candy. For `espacio` they are four color schemes.
+- For landscapes it is the mood: `day`, `sunset`, `night` or `candy`. For `space` they are four color schemes.
 - For abstract patterns it is one of eight palettes, from `0` to `7`.
+- `auto` follows the visitor's clock: day from 7 to 17, sunset at 6, 18 and 19, and night the rest of the time.
+- `theme` follows their light or dark mode, and changes with it.
+
+With `auto` and `theme`, abstract patterns get a palette with a light or a dark background.
 
 For example, an animated sea at night that is different every time:
 
 ```html
-<div data-loudcover data-figura="mar" data-paleta="2" data-animar style="height:60vh"></div>
-<script src="loudcover.js"></script>
+<div data-loudcover data-scene="sea" data-palette="night" data-animate style="height:60vh"></div>
+<script src="loudcover.min.js"></script>
+```
+
+**Your brand colors**
+
+`data-colors` takes from one to eight colors, in hex or `rgb()`. Each part of the drawing keeps its light or shade and takes on the closest of your colors, so day, night and all the styles still work. With a single color, everything is drawn in its shades.
+
+```html
+<div data-loudcover data-colors="#0b3c49, #f2c14e, #f78154" style="height:60vh"></div>
 ```
 
 ### In React, Next.js, Vue and others
 
-Install it with npm and call `loudcover.pinta(element)` once the element is on the page. For example, in React or Next.js:
+Install it with npm and call `loudcover.draw(element)` once the element is on the page. For example, in React or Next.js:
 
 ```jsx
 'use client'; // only needed in Next.js
@@ -153,9 +172,9 @@ import loudcover from 'loudcover';
 
 export function Cover({ children }) {
   const ref = useRef(null);
-  useEffect(() => loudcover.pinta(ref.current), []);
+  useEffect(() => loudcover.draw(ref.current), []);
   return (
-    <div ref={ref} data-loudcover data-figura="paisaje" data-animar style={{ height: '60vh' }}>
+    <div ref={ref} data-loudcover data-scene="landscape" data-animate style={{ height: '60vh' }}>
       {children}
     </div>
   );
@@ -164,42 +183,49 @@ export function Cover({ children }) {
 
 In Vue, call it in `onMounted`; in Svelte, in `onMount`. TypeScript types are included.
 
-For an extra style, import it once with `import 'loudcover/estilos/chibi.js';` and set `data-estilo="chibi"`.
+For an extra style, import it once with `import 'loudcover/estilos/chibi.js';` and set `data-style="chibi"`.
 
 If you want the cover drawn on the server, call `loudcover()` there: it returns the SVG as text. It adds 5 to 200 KB to the HTML, depending on the figure and style.
 
 ### From JavaScript
 
-If you add covers after the page has loaded, `loudcover.pinta()` draws the missing ones. With an element, `loudcover.pinta(element)` draws it again:
+If you add covers after the page has loaded, `loudcover.draw()` draws the missing ones. With an element, `loudcover.draw(element)` draws it again:
 
 ```js
-button.onclick = () => loudcover.pinta(document.querySelector('#cover'));
+button.onclick = () => loudcover.draw(document.querySelector('#cover'));
 ```
 
-The `loudcover()` function returns the SVG as text. If you insert it yourself with movement, call `loudcover.vigila(element)` afterwards so it pauses out of view:
+The `loudcover()` function returns the SVG as text. If you insert it yourself with movement, call `loudcover.watch(element)` afterwards so it pauses out of view:
 
 ```js
-document.querySelector('#cover').innerHTML = loudcover({ figura: 'campo', semilla: 7, estilo: 'lapiz', animar: true });
+document.querySelector('#cover').innerHTML = loudcover({ scene: 'countryside', seed: 7, style: 'pencil', animate: true });
 ```
 
-In Node, for example to save a file:
+### An image for social media
+
+When someone shares a link, sites show the image named in `og:image`. This command creates it as a 1200 × 630 JPG, and with the article name as the seed each article gets its own:
+
+```bash
+npx -p loudcover -p sharp loudcover cover.jpg --scene landscape --seed my-first-article --colors "#0b3c49,#f2c14e"
+```
+
+The file name decides the format: `.jpg`, `.png` or `.svg`. PNG and JPG use the `sharp` package; SVG needs nothing else. `npx loudcover --help` lists the options.
+
+In the browser, `loudcover.image()` gives you the same as a file:
 
 ```js
-const fs = require('fs');
-const loudcover = require('./loudcover.js');
-
-fs.writeFileSync('cover.svg', loudcover({ figura: 'paisaje' }));
+const file = await loudcover.image({ scene: 'sea', seed: 'my-first-article', format: 'jpg' });
 ```
 
 ### If something does not show up
 
-- Open the browser console: a misspelled figure or style, or a missing file, is reported there.
+- Open the browser console: a misspelled scene or style, or a missing file, is reported there.
 - Check that the `div` has a height.
 - If your site uses a strict security policy (CSP), the movement needs `style-src 'unsafe-inline'` and the paper grain needs `img-src data:`. Without them, the cover is still drawn.
 
 ### Try the demo
 
-`index.html` lets you choose a figure, style, colors and movement, and copy the code. The page is in Spanish. Open it with a local server:
+Go to [denilsonlab.github.io/Loudcover](https://denilsonlab.github.io/Loudcover/) to choose a scene, style, colors and movement, and copy the code. To open `index.html` on your computer, use a local server:
 
 ```bash
 npx serve .
@@ -209,8 +235,10 @@ npx serve .
 
 | Path | Contents |
 |---|---|
-| `loudcover.js` | The generator. It is the only file you need |
+| `loudcover.min.js` | The generator, compressed. It is the only file you need |
+| `loudcover.js` | The same code, readable. Changes are made here, followed by `npm install` and `npm run min` |
 | `estilos/` | The extra styles |
+| `bin/` | The command that saves covers as files |
 | `loudcover.d.ts` | The TypeScript types |
 | `pruebas/` | The automated tests: `npm test` |
 | `index.html` | The demo page |
@@ -235,7 +263,8 @@ Loudcover dibuja una imagen de portada distinta cada vez que se abre tu página.
 
 - **Rápido:** calcular una portada toma normalmente entre 1 y 8 ms, según el estilo.
 - **Hecho a mano:** el mismo ruido mueve un poco cada trazo y arma el grano del papel, así nada queda recto ni liso.
-- **Liviano:** un solo archivo de unos 100 KB (33 KB comprimido con gzip). Los estilos extra van aparte y suman 3 a 6 KB comprimidos cada uno.
+- **Liviano:** un solo archivo de 76 KB (31 KB comprimido con gzip). Los estilos extra van aparte y suman 3 a 5 KB comprimidos cada uno.
+- **A tu medida:** puede usar los colores de tu marca, dejar espacio para un título y seguir la hora o el modo oscuro de quien visita.
 - **Repetible:** la misma semilla, con la misma figura, paleta y estilo, siempre da el mismo dibujo.
 
 El nombre juega con *cloud cover* (cielo nublado), *loud* (ruidoso) y *cover* (portada).
@@ -246,10 +275,10 @@ El nombre juega con *cloud cover* (cielo nublado), *loud* (ruidoso) y *cover* (p
 
 ```html
 <div data-loudcover style="height:60vh"></div>
-<script src="https://cdn.jsdelivr.net/npm/loudcover@2/loudcover.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/loudcover@2/loudcover.min.js"></script>
 ```
 
-Pega esas dos líneas en tu página y listo. El archivo sale de npm a través de jsDelivr, un servicio gratuito, y recibe las mejoras de la versión 2. Para quedarte con una versión fija, escríbela completa: `loudcover@2.1.0`.
+Pega esas dos líneas en tu página y listo. El archivo sale de npm a través de jsDelivr, un servicio gratuito, y recibe las mejoras de la versión 2. Para quedarte con una versión fija, escríbela completa: `loudcover@2.2.0`.
 
 **Descargándolo**
 
@@ -257,11 +286,11 @@ Pega esas dos líneas en tu página y listo. El archivo sale de npm a través de
 git clone https://github.com/DenilsonLab/Loudcover.git
 ```
 
-Copia `loudcover.js` a tu proyecto. Si vas a usar los estilos extra, copia también la carpeta `estilos` y déjala al lado.
+Copia `loudcover.min.js` a tu proyecto. Si vas a usar los estilos extra, copia también la carpeta `estilos` y déjala al lado.
 
 ```html
 <div data-loudcover style="height:60vh"></div>
-<script src="loudcover.js"></script>
+<script src="loudcover.min.js"></script>
 ```
 
 **Con npm**
@@ -274,13 +303,15 @@ Más abajo está cómo usarlo [en React, Next.js, Vue y otros](#en-react-nextjs-
 
 ### Un título encima
 
-Lo que pongas dentro del `div` queda encima del dibujo:
+Lo que pongas dentro del `div` queda encima del dibujo. `data-lado-texto` deja una zona tranquila, aleja de ahí las figuras principales y elige un color de texto que se lea bien:
 
 ```html
-<div data-loudcover data-figura="paisaje" style="height:60vh; display:grid; place-items:center">
-  <h1 style="background:#fff; color:#111; padding:.3em .6em">Mi página</h1>
+<div data-loudcover data-figura="paisaje" data-lado-texto="izquierda" style="height:60vh; display:flex; align-items:center; padding:2rem">
+  <h1>Mi página</h1>
 </div>
 ```
+
+Puede ser `izquierda`, `derecha`, `centro`, `arriba` o `abajo`. El texto lo ubicas tú con tu CSS. Si pones un `color` en el `style` del `div`, se respeta el tuyo.
 
 El `div` necesita una altura o algo adentro que se la dé. El script puede ir en cualquier parte de la página, también en el `<head>`. Si lo dejas justo después del `div`, la portada aparece junto con la página.
 
@@ -292,9 +323,13 @@ Todas son opcionales. Lo que no fijes sale al azar, menos el estilo, que es `tel
 |---|---|---|
 | `data-figura` | Elige qué se dibuja | `data-figura="mar"` |
 | `data-estilo` | Elige cómo se dibuja el paisaje | `data-estilo="comic"` |
+| `data-paleta` | Elige el ambiente o los colores | `data-paleta="noche"` |
+| `data-colores` | Lo pinta con los colores de tu marca | `data-colores="#0b3c49, #f2c14e"` |
+| `data-lado-texto` | Deja espacio para un título | `data-lado-texto="izquierda"` |
 | `data-animar` | Le da movimiento | `data-animar` |
-| `data-paleta` | Elige los colores o el ambiente | `data-paleta="2"` |
 | `data-semilla` | Fija el dibujo, con un número desde 1 o un texto, como el nombre de un artículo | `data-semilla="7"` |
+
+Todos los nombres funcionan también en inglés: `data-scene="sea"` es lo mismo que `data-figura="mar"`.
 
 **Valores de `data-figura`**
 
@@ -330,11 +365,11 @@ Todas son opcionales. Lo que no fijes sale al azar, menos el estilo, que es `tel
 
 ```html
 <div data-loudcover data-estilo="chibi" data-animar style="height:60vh"></div>
-<script src="loudcover.js"></script>
-<script src="estilos/chibi.js"></script>
+<script src="loudcover.min.js"></script>
+<script src="estilos/chibi.min.js"></script>
 ```
 
-Si olvidas la última línea, `loudcover.js` busca el archivo en la carpeta `estilos` que está a su lado, pero la portada tarda un poco más en aparecer. `azar` elige también entre los estilos extra que la página haya cargado.
+Si olvidas la última línea, Loudcover busca el archivo en la carpeta `estilos` que está a su lado, pero la portada tarda un poco más en aparecer. `azar` elige también entre los estilos extra que la página haya cargado.
 
 **Movimiento**
 
@@ -342,14 +377,26 @@ Con `data-animar` las nubes avanzan, las olas y los árboles se mecen, el molino
 
 **Valores de `data-paleta`**
 
-- En los paisajes es el ambiente: `0` día, `1` atardecer, `2` noche, `3` caramelo. En `espacio` son cuatro combinaciones de colores.
+- En los paisajes es el ambiente: `dia`, `atardecer`, `noche` o `caramelo`, o su número, de `0` a `3`. En `espacio` son cuatro combinaciones de colores.
 - En las tramas abstractas es una de las ocho paletas, de `0` a `7`.
+- `auto` sigue el reloj de quien visita: día de 7 a 17, atardecer a las 6, 18 y 19, y noche el resto del tiempo.
+- `tema` sigue su modo claro u oscuro, y cambia junto con él.
+
+Con `auto` y `tema`, las tramas abstractas usan una paleta de fondo claro u oscuro.
 
 Por ejemplo, un mar de noche, animado y siempre distinto:
 
 ```html
-<div data-loudcover data-figura="mar" data-paleta="2" data-animar style="height:60vh"></div>
-<script src="loudcover.js"></script>
+<div data-loudcover data-figura="mar" data-paleta="noche" data-animar style="height:60vh"></div>
+<script src="loudcover.min.js"></script>
+```
+
+**Los colores de tu marca**
+
+`data-colores` recibe de uno a ocho colores, en hex o `rgb()`. Cada parte del dibujo conserva su luz o su sombra y toma el más parecido de tus colores, así que el día, la noche y todos los estilos siguen funcionando. Con un solo color, todo se dibuja en sus tonos.
+
+```html
+<div data-loudcover data-colores="#0b3c49, #f2c14e, #f78154" style="height:60vh"></div>
 ```
 
 ### En React, Next.js, Vue y otros
@@ -392,13 +439,20 @@ La función `loudcover()` devuelve el SVG como texto. Si lo pones tú con movimi
 document.querySelector('#portada').innerHTML = loudcover({ figura: 'campo', semilla: 7, estilo: 'lapiz', animar: true });
 ```
 
-En Node, por ejemplo para guardar un archivo:
+### Una imagen para redes sociales
+
+Cuando alguien comparte un enlace, los sitios muestran la imagen indicada en `og:image`. Este comando la crea en JPG de 1200 × 630, y con el nombre del artículo como semilla cada artículo tiene la suya:
+
+```bash
+npx -p loudcover -p sharp loudcover portada.jpg --figura paisaje --semilla mi-primer-articulo --colores "#0b3c49,#f2c14e"
+```
+
+El nombre del archivo decide el formato: `.jpg`, `.png` o `.svg`. Para PNG y JPG usa el paquete `sharp`; para SVG no necesita nada más. `npx loudcover --help` muestra las opciones.
+
+En el navegador, `loudcover.imagen()` entrega lo mismo como archivo:
 
 ```js
-const fs = require('fs');
-const loudcover = require('./loudcover.js');
-
-fs.writeFileSync('portada.svg', loudcover({ figura: 'paisaje' }));
+const archivo = await loudcover.imagen({ figura: 'mar', semilla: 'mi-primer-articulo', formato: 'jpg' });
 ```
 
 ### Si algo no aparece
@@ -409,7 +463,7 @@ fs.writeFileSync('portada.svg', loudcover({ figura: 'paisaje' }));
 
 ### Probar la demo
 
-`index.html` permite elegir figura, estilo, colores y movimiento, y copiar el código. Ábrela con un servidor local:
+Entra a [denilsonlab.github.io/Loudcover](https://denilsonlab.github.io/Loudcover/) para elegir figura, estilo, colores y movimiento, y copiar el código. Para abrir `index.html` en tu computador, usa un servidor local:
 
 ```bash
 npx serve .
@@ -419,8 +473,10 @@ npx serve .
 
 | Ruta | Contenido |
 |---|---|
-| `loudcover.js` | El generador. Es lo único que necesitas |
+| `loudcover.min.js` | El generador, comprimido. Es lo único que necesitas |
+| `loudcover.js` | El mismo código, legible. Los cambios se hacen aquí, seguidos de `npm install` y `npm run min` |
 | `estilos/` | Los estilos extra |
+| `bin/` | El comando que guarda portadas en archivos |
 | `loudcover.d.ts` | Los tipos para TypeScript |
 | `pruebas/` | Las pruebas automáticas: `npm test` |
 | `index.html` | La página de demostración |
