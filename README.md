@@ -36,10 +36,10 @@ The name plays on *cloud cover*, *loud* (as in noise) and *cover* image.
 
 ```html
 <div data-loudcover style="height:60vh"></div>
-<script src="https://cdn.jsdelivr.net/gh/DenilsonLab/Loudcover@main/loudcover.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/loudcover@2/loudcover.js"></script>
 ```
 
-Paste those two lines into your page and you are done. The file comes from this repository through jsDelivr, a free service, and it is always the latest version. To stay on a fixed one, replace `main` with a full commit hash.
+Paste those two lines into your page and you are done. The file comes from npm through jsDelivr, a free service, and gets the improvements of version 2. To stay on a fixed version, write it in full: `loudcover@2.1.0`.
 
 **Downloading it**
 
@@ -57,7 +57,7 @@ Copy `loudcover.js` into your project. If you want the extra styles, copy the `e
 **With npm**
 
 ```bash
-npm install github:DenilsonLab/Loudcover
+npm install loudcover
 ```
 
 See below how to use it [in React, Next.js, Vue and others](#in-react-nextjs-vue-and-others).
@@ -246,10 +246,10 @@ El nombre juega con *cloud cover* (cielo nublado), *loud* (ruidoso) y *cover* (p
 
 ```html
 <div data-loudcover style="height:60vh"></div>
-<script src="https://cdn.jsdelivr.net/gh/DenilsonLab/Loudcover@main/loudcover.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/loudcover@2/loudcover.js"></script>
 ```
 
-Pega esas dos líneas en tu página y listo. El archivo sale de este repositorio a través de jsDelivr, un servicio gratuito, y siempre trae la última versión. Para quedarte con una fija, cambia `main` por el código completo de un commit.
+Pega esas dos líneas en tu página y listo. El archivo sale de npm a través de jsDelivr, un servicio gratuito, y recibe las mejoras de la versión 2. Para quedarte con una versión fija, escríbela completa: `loudcover@2.1.0`.
 
 **Descargándolo**
 
@@ -267,7 +267,7 @@ Copia `loudcover.js` a tu proyecto. Si vas a usar los estilos extra, copia tambi
 **Con npm**
 
 ```bash
-npm install github:DenilsonLab/Loudcover
+npm install loudcover
 ```
 
 Más abajo está cómo usarlo [en React, Next.js, Vue y otros](#en-react-nextjs-vue-y-otros).
