@@ -27,7 +27,7 @@ Loudcover draws a different cover image every time your page opens. It uses nois
 - **Hand-drawn feel:** the same noise nudges every stroke and builds the paper grain, so nothing looks perfectly straight or flat.
 - **Small:** a single file of 76 KB (31 KB gzipped). Extra styles are separate files that add 3 to 5 KB gzipped each.
 - **Yours:** it can use your brand colors, leave room for a title and follow the visitor's time of day or dark mode.
-- **Repeatable:** the same seed, with the same figure, palette and style, always gives the same drawing.
+- **Repeatable:** the same seed, with the same scene, palette and style, always gives the same drawing.
 
 The name plays on *cloud cover*, *loud* (as in noise) and *cover* image.
 
@@ -100,7 +100,9 @@ Every name also works in Spanish (`data-figura="mar"` is the same as `data-scene
 | Landscapes | `landscape` | `countryside`, `desert`, `sea`, `snow`, `space`, `city`, `underwater`, `volcano`, `candy`, `castle`, `forest` |
 | Abstract patterns | `abstract` | `paper`, `waves`, `currents`, `mosaic`, `tiles`, `dots` |
 
-**Values for `data-style`** (landscapes only)
+**Values for `data-style`**
+
+Styles only change the landscapes. Add `data-scene="landscape"`, or a specific one, so an abstract pattern does not come up.
 
 | Value | How it looks |
 |---|---|
@@ -118,15 +120,15 @@ Every name also works in Spanish (`data-figura="mar"` is the same as `data-scene
 
 | Value | What it looks like | File |
 |---|---|---|
-| `nineties` | Backgrounds from 90s and 2000s cartoons: slightly tilted camera, angular shapes, thick ink and brush strokes | `estilos/noventa.js` |
-| `retro` | Vintage comic page with no text: the landscape in one big panel plus two close-ups, with halftone dots and few colors | `estilos/retro.js` |
-| `chibi` | Pastel landscape with white-bordered stickers, rainbows and sparkles | `estilos/chibi.js` |
-| `vinyl` | Vinyl and clay diorama: round shapes, almost no lines, soft volume | `estilos/vinilo.js` |
-| `gothic` | Autumn tale: curled hills, crooked houses, lanterns and falling leaves | `estilos/gotico.js` |
-| `editorial` | Book plate in ink and watercolor, with bare paper showing at the edges | `estilos/editorial.js` |
+| `nineties` | Backgrounds from 90s and 2000s cartoons: slightly tilted camera, angular shapes, thick ink and brush strokes | `estilos/noventa.min.js` |
+| `retro` | Vintage comic page with no text: the landscape in one big panel plus two close-ups, with halftone dots and few colors | `estilos/retro.min.js` |
+| `chibi` | Pastel landscape with white-bordered stickers, rainbows and sparkles | `estilos/chibi.min.js` |
+| `vinyl` | Vinyl and clay diorama: round shapes, almost no lines, soft volume | `estilos/vinilo.min.js` |
+| `gothic` | Autumn tale: curled hills, crooked houses, lanterns and falling leaves | `estilos/gotico.min.js` |
+| `editorial` | Book plate in ink and watercolor, with bare paper showing at the edges | `estilos/editorial.min.js` |
 
 ```html
-<div data-loudcover data-style="chibi" data-animate style="height:60vh"></div>
+<div data-loudcover data-scene="landscape" data-style="chibi" data-animate style="height:60vh"></div>
 <script src="loudcover.min.js"></script>
 <script src="estilos/chibi.min.js"></script>
 ```
@@ -185,7 +187,7 @@ In Vue, call it in `onMounted`; in Svelte, in `onMount`. TypeScript types are in
 
 For an extra style, import it once with `import 'loudcover/estilos/chibi.js';` and set `data-style="chibi"`.
 
-If you want the cover drawn on the server, call `loudcover()` there: it returns the SVG as text. It adds 5 to 200 KB to the HTML, depending on the figure and style.
+If you want the cover drawn on the server, call `loudcover()` there: it returns the SVG as text. It adds 5 to 200 KB to the HTML, depending on the scene and style.
 
 ### From JavaScript
 
@@ -338,7 +340,9 @@ Todos los nombres funcionan también en inglés: `data-scene="sea"` es lo mismo 
 | Paisajes | `paisaje` | `campo`, `desierto`, `mar`, `nieve`, `espacio`, `ciudad`, `submarino`, `volcan`, `dulces`, `castillo`, `bosque` |
 | Tramas abstractas | `abstracta` | `papel`, `olas`, `corrientes`, `mosaico`, `azulejos`, `puntos` |
 
-**Valores de `data-estilo`** (solo para paisajes)
+**Valores de `data-estilo`**
+
+El estilo solo cambia los paisajes. Agrega `data-figura="paisaje"`, o uno en particular, para que no salga una trama abstracta.
 
 | Valor | Cómo se ve |
 |---|---|
@@ -356,15 +360,15 @@ Todos los nombres funcionan también en inglés: `data-scene="sea"` es lo mismo 
 
 | Valor | Cómo se ve | Archivo |
 |---|---|---|
-| `noventa` | Fondos de los dibujos animados de los 90 y 2000: cámara apenas chueca, formas angulosas, tinta gruesa y pincelada | `estilos/noventa.js` |
-| `retro` | Página de cómic antiguo sin texto: el paisaje en una viñeta grande y dos acercamientos, con puntos de imprenta y pocos colores | `estilos/retro.js` |
-| `chibi` | Paisaje pastel con pegatinas de borde blanco, arcoíris y brillos | `estilos/chibi.js` |
-| `vinilo` | Maqueta de vinilo y plastilina: formas redondas, casi sin líneas, con volumen suave | `estilos/vinilo.js` |
-| `gotico` | Cuento de otoño: cerros enroscados, casas chuecas, faroles y hojas que caen | `estilos/gotico.js` |
-| `editorial` | Lámina de libro en tinta y acuarela, con el papel a la vista en los bordes | `estilos/editorial.js` |
+| `noventa` | Fondos de los dibujos animados de los 90 y 2000: cámara apenas chueca, formas angulosas, tinta gruesa y pincelada | `estilos/noventa.min.js` |
+| `retro` | Página de cómic antiguo sin texto: el paisaje en una viñeta grande y dos acercamientos, con puntos de imprenta y pocos colores | `estilos/retro.min.js` |
+| `chibi` | Paisaje pastel con pegatinas de borde blanco, arcoíris y brillos | `estilos/chibi.min.js` |
+| `vinilo` | Maqueta de vinilo y plastilina: formas redondas, casi sin líneas, con volumen suave | `estilos/vinilo.min.js` |
+| `gotico` | Cuento de otoño: cerros enroscados, casas chuecas, faroles y hojas que caen | `estilos/gotico.min.js` |
+| `editorial` | Lámina de libro en tinta y acuarela, con el papel a la vista en los bordes | `estilos/editorial.min.js` |
 
 ```html
-<div data-loudcover data-estilo="chibi" data-animar style="height:60vh"></div>
+<div data-loudcover data-figura="paisaje" data-estilo="chibi" data-animar style="height:60vh"></div>
 <script src="loudcover.min.js"></script>
 <script src="estilos/chibi.min.js"></script>
 ```
