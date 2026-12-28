@@ -10,7 +10,7 @@
   "sideEffects": true,
   "scripts": { "test": "node --test pruebas/loudcover.test.js" },
   "keywords": ["svg", "cover", "hero", "random", "generative", "noise", "landscape", "background"],
-  "author": "DenilsonLab",
+  "author": "DenilsonLab <hello@denilson.me>",
   "license": "MIT",
   "homepage": "https://github.com/DenilsonLab/Loudcover#readme",
   "bugs": "https://github.com/DenilsonLab/Loudcover/issues",
